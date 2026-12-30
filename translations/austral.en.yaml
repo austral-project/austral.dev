@@ -138,7 +138,7 @@ website:
     maintenance: { visitors: Visitors, you: You, waiting: Waiting page, site: Site open }
     page_builder: { title: Our recipes, block: Christmas desserts, added: Added by the AI, item_1: Yule log, item_2: Gingerbread, item_3: Shortbread }
     login: { methods: Way to log in to show, passkey: Touch the sensor, scan: Scan with your phone, number: Which number do you see?, code: Enter your code, mail: Your login code, done: Welcome Camille }
-    api: { admin: Back office, field: Title, title: Winter recipes, before: Autumn recipes, save: Save, fronts: Example of code to show }
+    api: { admin: Back office, field: Title, title: Winter recipes, path: /recipes, before: Autumn recipes, save: Save, fronts: Example of code to show }
 
 # Names of the renders of the documentation on the page of the caches of cache-bundle
 cache:

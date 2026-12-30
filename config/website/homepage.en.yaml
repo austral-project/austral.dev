@@ -1,0 +1,383 @@
+# First content of austral.dev in English (App\Website\ContentInstaller): the same sections as homepage.fr.yaml, in the same order.
+# Links: "page" is the key of a page of the documentation, "website" the one of a page of this site, "url" another address. Captures: assets/website/captures.
+- component: site-hero
+  values:
+    title: Write a class. Austral builds the back office.
+    text: >-
+      Austral adds a complete back office to your Symfony project. For a business application, a client area, a shop
+      or a website. Open source, MIT license.
+    primary: { label: Start a project, page: demarrer/installer }
+    secondary: { label: See the code, url: 'https://github.com/austral-project' }
+    command: { language: bash, code: composer create-project austral/skeleton my-project 4.x-dev }
+    code:
+      language: php
+      code: |
+        #[AsAdminModule(
+          name: 'Recipes',
+          entityManager: RecipeEntityManager::class,
+          entity: Recipe::class,
+        )]
+        final class RecipeAdmin extends Admin
+    image: { file: en/list.webp, alt: "The list of recipes in the back office" }
+    image_dark: { file: en/list-dark.webp }
+
+- component: site-steps
+  anchor: back-office
+  values:
+    menu: Back office
+    title: You describe, Austral displays
+    text: One PHP class per type of content. No controller, no template, no JavaScript to write.
+    steps:
+      - title: A module and its list
+        text: >-
+          An attribute puts the recipes in the menu. Each column fits on one line. The level and the publication can be
+          changed without opening the record.
+        code:
+          language: php
+          code: |
+            #[AsAdminModule(
+              name: 'Recipes',
+              entityManager: RecipeEntityManager::class,
+              entity: Recipe::class,
+              sortable: true,
+            )]
+            final class RecipeAdmin extends Admin
+            {
+              public function configureListMapper(ListAdminEvent $event): void
+              {
+                $event->getMapper()
+                  ->add(new ValueColumn('title'))
+                  ->add(new ValueColumn('category'))
+                  ->add(new ChoicesColumn('level', $this->levels($event)))
+                  ->add(new SwitchColumn(
+                    'isPublished',
+                    $event->toggle('isPublished'),
+                  ));
+              }
+        image: { file: en/module.webp, alt: "The list of recipes: title, category, level, publication" }
+        image_dark: { file: en/module-dark.webp }
+      - title: Filters
+        text: The search ignores case. The address keeps the filters, so you can share it.
+        code:
+          language: php
+          code: |
+            public function configureFilterMapper(FilterAdminEvent $event): void
+            {
+              $event->getMapper()->filter()
+                ->add(new SearchFilter('search', [
+                  'properties' => ['title', 'content'],
+                ]))
+                ->add(new EntityFilter('category', ['class' => Category::class]))
+                ->add(new BooleanFilter('isPublished'));
+            }
+        image: { file: en/filters.webp, alt: "The list filtered on the published desserts" }
+        image_dark: { file: en/filters-dark.webp }
+      - title: A form
+        text: >-
+          About twenty types of fields, groups, a right-hand column. The constraints come from your entity and from your
+          options.
+        code:
+          language: php
+          code: |
+            public function configureFormMapper(FormAdminEvent $event): void
+            {
+              $mapper = $event->getMapper();
+              $mapper->addFieldset('recipe', 'fieldset.recipe')
+                ->add(TextField::create('title', ['required' => true]))
+                ->add(TextareaField::create('content'))
+                ->addGroup('details')
+                  ->add(NumberField::create('servings', ['min' => 1]))
+                  ->add(SelectField::create('level', $this->choices()));
+
+              $mapper
+                ->addFieldset('publication', false, Fieldset::POSITION_RIGHT)
+                ->add(EntityField::create('category', Category::class))
+                ->add(SwitchField::create('isPublished'));
+            }
+        image: { file: en/form.webp, alt: "The form of a recipe, with its category and its publication on the right" }
+        image_dark: { file: en/form-dark.webp }
+
+- component: site-feature
+  anchor: lists
+  values:
+    title: Twenty records to change? A single action
+    text: >-
+      <p>Select rows, then publish or delete them together. Drag them to sort them, duplicate a record, export the
+      filtered list to CSV, JSON or Excel.</p><p>People only see the actions they are allowed to use.</p>
+    link: { label: Everything a list can do, page: admin-bundle/liste }
+    image: { file: en/batch.webp, alt: "Three recipes selected in the list, with the actions to apply to them" }
+    image_dark: { file: en/batch-dark.webp }
+    color: pink
+    side: right
+
+- component: site-terminal
+  anchor: generate
+  values:
+    title: A new type of content, one command
+    text: >-
+      Answer the questions: fields, translation, files. You get the entity, its back office module and its texts. This
+      code is yours, it no longer depends on the generator.
+    link: { label: Generate an entity, page: maker-bundle/entite }
+    code: { language: bash, code: php bin/console austral:make:entity Recipe --admin }
+    files: |
+      src/Entity/Recipe.php
+      src/Repository/RecipeRepository.php
+      src/EntityManager/RecipeEntityManager.php
+      src/Admin/RecipeAdmin.php
+      translations/austral.en.yaml
+      translations/austral.fr.yaml
+    color: yellow
+
+- component: site-compare
+  anchor: design
+  values:
+    menu: Interface
+    title: Light by day, dark by night
+    text: One design system for the whole back office, with its Twig components and its Storybook.
+    link: { label: See the design system, url: 'https://design.austral.dev' }
+    before: { file: en/list.webp, alt: "The back office in the light theme" }
+    after: { file: en/list-dark.webp, alt: "The back office in the dark theme" }
+
+- component: site-demo
+  anchor: demo
+  values:
+    menu: Demo
+    title: The best way is to try it
+    text: Open a real back office in your browser. Nothing to install.
+    link: { label: Open the demo, url: 'https://demo.austral.dev' }
+    image: { file: en/module.webp, alt: "The back office of the demo: the list of recipes" }
+    image_dark: { file: en/module-dark.webp }
+
+- component: site-conversation
+  anchor: ai
+  values:
+    menu: AI
+    title: Ask, and the page builds itself
+    text: >-
+      Claude, ChatGPT or another AI works directly in your back office, through the MCP server of the site. You write one
+      sentence, it does the rest.
+    link: { label: Connect an AI, page: mcp-bundle/modules }
+    messages:
+      - { author: user, text: "Add our three Christmas desserts below the introduction of the homepage." }
+      - { author: tool, text: "recipes_list { search: \"Christmas\" }" }
+      - { author: tool, text: "pages_blocks_update { op: \"add\", component: \"recipes\" }" }
+      - { author: assistant, text: "Done: the yule log, the gingerbread and the shortbread are below the introduction." }
+    points:
+      - { title: It composes your pages, text: "It adds, moves and fills in the blocks. It also imports an image from its address." }
+      - { title: It creates your components, text: "As an option: their fields, their variants, their styles. You write the template." }
+      - { title: "Your rights, never more", text: "It sees and edits what you can see and edit. You choose which modules are open." }
+      - { title: No half-done work, text: "One error in the page, and nothing is saved. The AI reads the error and tries again." }
+
+- component: site-security
+  anchor: security
+  values:
+    menu: Security
+    title: One touch, and you are signed in
+    text: And a stolen password is no longer enough. Choose a method to see it.
+    link: { label: Protect sign-ins, page: security-bundle/passkeys }
+    methods:
+      - { title: Passkey, scene: passkey, text: "Your fingerprint, your face or the code of your device. No password to type." }
+      - { title: Phone, scene: phone, text: "No passkey on this computer? Scan the code and use the one on your phone. You add it there in the same way." }
+      - { title: App, scene: app, text: "A code that changes every 30 seconds, in the app of your choice." }
+      - { title: Email, scene: email, text: "A code sent at each sign-in. Nothing to install." }
+    points:
+      - { title: Required for those you choose, text: "Require protection for administrators, by role." }
+      - { title: Backup codes, text: "A lost phone does not lock you out." }
+      - { title: Sessions get closed, text: "A new password signs out the other devices." }
+      - { title: Everyone in their place, text: "A module, a record, a site or a language: each group has its limits." }
+
+- component: site-tiles
+  anchor: production
+  values:
+    menu: Production
+    title: What you always end up adding, already there
+    tiles:
+      - { title: Rights and teams, scene: rights, text: "A module, a record, a site or a language: people see what concerns them.", color: blue }
+      - { title: Trash, scene: trash, text: "A deleted item can be restored, alone or in a group.", color: pink }
+      - { title: Activity log, scene: activity, text: "Who changed what, and when.", color: green }
+      - { title: Error tracking, scene: errors, text: "Grouped and followed, without an external service.", color: yellow }
+      - { title: Emails, scene: email, text: "Your logo, your texts, and the history of what was sent.", color: purple }
+      - { title: Cache, scene: cache, text: "It clears itself when content changes. You see what it keeps, and clear it in one click.", color: green }
+      - { title: Maintenance, scene: maintenance, text: "A waiting page for visitors, the site for you. When it is back, the page reloads itself.", color: yellow }
+      - { title: Real time, scene: live, text: "Notifications, and who is on the same record as you.", color: blue }
+
+- component: site-feature
+  anchor: emails
+  values:
+    title: Your emails, with your own look
+    text: >-
+      <p>Choose a layout, write your text, add a button. The email takes shape next to it as you write, with the logo of
+      the site.</p><p>The forgotten password, the sign-in link and the security alerts can be edited too. If your version
+      has a problem, the original one is sent instead.</p>
+    link: { label: The emails, page: email-bundle/administration }
+    image: { file: en/emails.webp, alt: "The form of an email, with the choice of layout, the text and the preview on the right" }
+    image_dark: { file: en/emails-dark.webp }
+    color: purple
+    side: right
+
+- component: site-tiles
+  anchor: uses
+  values:
+    menu: Uses
+    title: What can you build with Austral?
+    text: >-
+      Austral brings the back office, the accounts, the rights, the files and the emails. You write what is specific to
+      your project, in Symfony.
+    tiles:
+      - { title: Business applications, scene: cases, text: "Case tracking, internal management, customer relations. Your entities and your rules, in a back office that is ready to use.", color: blue }
+      - { title: Client areas and SaaS, scene: clients, text: "Accounts, groups and rights are there. You decide what each client sees.", color: yellow }
+      - { title: Shops, scene: order, text: "Catalog, pages and emails are ready. You add the cart and the payment of your choice.", color: pink }
+      - { title: Bookings, scene: booking, text: "Your time slots and your rules, with a confirmation by email.", color: purple }
+      - { title: Websites and portals, scene: page, text: "Pages made of blocks, on one or several domains.", color: green }
+
+- component: site-feature
+  anchor: content
+  values:
+    menu: Public site
+    title: Pages are built with your blocks
+    text: >-
+      <p>You create the components in the back office and their template in the project. Editors assemble them, move them
+      and fill them in.</p><p>This page is made that way: each section is a block.</p>
+    link: { label: Content blocks, page: content-block-bundle/composants }
+    image: { file: en/blocks.webp, alt: "The block editor of a page" }
+    image_dark: { file: en/blocks-dark.webp }
+    color: blue
+    side: left
+
+- component: site-feature
+  anchor: edit
+  values:
+    title: Fix the page you are looking at
+    text: >-
+      <p>When you are signed in to the back office, you see a button on the site. It opens a short form, and the page
+      reloads with the new content.</p><p>The other visitors see nothing and load nothing more.</p>
+    link: { label: Edit from the site, page: admin-bundle/modifier-depuis-le-site }
+    image: { file: en/quick-edit.webp, alt: "The quick edit form open on a page of the site" }
+    image_dark: { file: en/quick-edit-dark.webp }
+    color: yellow
+    side: right
+
+- component: site-feature
+  anchor: site
+  values:
+    title: SEO is part of the record
+    text: >-
+      <p>Each page has its address, its title and its description, with the Google preview. An address that changes creates
+      its redirection.</p><p>Several sites and several languages share the same installation: this page and the
+      documentation are two of them.</p>
+    link: { label: Addresses and SEO, page: seo-bundle/administration }
+    image: { file: en/seo.webp, alt: "The SEO settings of a page, with the Google preview" }
+    image_dark: { file: en/seo-dark.webp }
+    color: green
+    side: left
+
+- component: site-tiles
+  anchor: sites
+  values:
+    title: A public site, if you want one
+    text: Several domains, several languages, images and protected pages, in the same back office.
+    tiles:
+      - { title: Several sites, scene: sites, text: "One installation, several domains. Each one has its pages and its addresses.", color: blue }
+      - { title: Several languages, scene: languages, text: "A page is published language by language.", color: yellow }
+      - { title: Cropped images, scene: crop, text: "One crop per screen. The original is kept, the thumbnails are created for you.", color: pink }
+      - { title: Protected pages, scene: password, text: "One password per page, which can expire. The pages below it follow.", color: purple }
+      - { title: AI robots, scene: robots, text: "Let them quote you, refuse the training. One setting is enough.", color: green }
+
+- component: site-api
+  anchor: api
+  values:
+    menu: API
+    title: "Next.js or Nuxt? Keep your front end"
+    text: >-
+      Your teams write in Austral. Your site reads the pages, their blocks, their SEO and their images as JSON.
+    link: { label: Discover the API, page: api-bundle }
+    fronts:
+      - title: Next.js
+        code:
+          language: js
+          code: |
+            // app/[[...slug]]/page.jsx
+            export default async function Page({ params }) {
+              const { slug = [] } = await params;
+              const response = await fetch(`${process.env.AUSTRAL_API_URL}/pages?url=/${slug.join('/')}`, {
+                headers: { Authorization: `Bearer ${process.env.AUSTRAL_API_TOKEN}` },
+              });
+              const { data } = await response.json();
+
+              return <main><h1>{data.title}</h1><Blocks blocks={data.blocks?.master ?? []} /></main>;
+            }
+      - title: Nuxt
+        code:
+          language: js
+          code: |
+            // server/api/page.get.js: the token stays on the server
+            export default defineEventHandler(async (event) => {
+              const { australUrl, australToken } = useRuntimeConfig(event);
+              const { data } = await $fetch(`${australUrl}/pages`, {
+                query: { url: getQuery(event).url },
+                headers: { Authorization: `Bearer ${australToken}` },
+              });
+
+              return data;
+            });
+
+            // pages/[...slug].vue
+            const { data: page } = await useFetch('/api/page', { query: { url: useRoute().path } });
+    points:
+      - { title: Always up to date, text: "Content changes, your front end is told and builds the page again." }
+      - { title: Drafts too, text: "A token shows the page before it is published, to you only." }
+      - { title: Your own content, text: "One PHP class, and your recipes have their address in the API." }
+      - { title: Closed by default, text: "One token to read, another one for the drafts. Nothing goes out without your consent." }
+
+- component: site-feature
+  anchor: api-explorer
+  values:
+    title: Try the API without writing a line
+    text: >-
+      <p>The back office shows every address of your API, your own content included. Choose, click, and the real response
+      appears.</p><p>Copy the call into your terminal, or download the OpenAPI description to generate the TypeScript
+      client of your front end.</p>
+    link: { label: Explore the API, page: api-bundle/explorer }
+    image: { file: en/explorer.webp, alt: "The Explore the API page, with its addresses and the JSON response of the recipes" }
+    image_dark: { file: en/explorer-dark.webp }
+    color: purple
+    side: right
+
+- component: site-bundles
+  anchor: bundles
+  values:
+    menu: Bundles
+    title: Take only what you need
+    text: Austral is a set of Symfony bundles. Most of them work without the back office.
+
+- component: site-roadmap
+  anchor: roadmap
+  values:
+    menu: Roadmap
+    title: What comes next?
+    text: "What is moving forward, what is planned and what we are considering. The order and the content can change."
+
+- component: site-faq
+  anchor: questions
+  values:
+    title: Before you start
+    link: { label: All the questions, website: austral-faq }
+    scope: highlighted
+
+- component: site-start
+  anchor: start
+  values:
+    title: Your first back office
+    text: PHP 8.4, Symfony 7.4. Austral 4.0 is in development, these commands install the current version.
+    code:
+      language: bash
+      code: |
+        composer create-project austral/skeleton my-project 4.x-dev
+        cd my-project
+        php bin/console doctrine:migrations:diff
+        php bin/console doctrine:migrations:migrate
+        php bin/console austral:security:user --root --create \
+          --email=you@example.com
+        npm install && npm run build
+    primary: { label: Follow the guide, page: demarrer/installer }
+    secondary: { label: All the documentation, page: demarrer }

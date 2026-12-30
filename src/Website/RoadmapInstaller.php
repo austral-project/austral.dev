@@ -23,7 +23,9 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * Roadmap Installer.
  *
- * Creates the first items to come from config/website/roadmap.<language>.yaml, then changed in the back office.
+ * Creates the first items to come from config/website/roadmap.<language>.yaml, then changed in the back office. The
+ * files have the same items in the same order: another language is given to those that exist, as long as there are as many of
+ * them as in its file.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -69,17 +71,22 @@ final readonly class RoadmapInstaller
    *
    * @param string $language
    *
-   * @return int number of items created, 0 when there are items already or no file in this language
+   * @return int number of items created or translated, 0 without file in this language
    */
   public function install(string $language): int
   {
     $file = \sprintf('%s/roadmap.%s.yaml', $this->directory, $language);
-    if (!is_file($file) || $this->items->countAll() > 0)
+    if (!is_file($file))
     {
       return 0;
     }
+    $groups = Yaml::parseFile($file);
+    if ($this->items->countAll() > 0)
+    {
+      return $this->translate(array_merge([], ...array_values($groups)), $language);
+    }
     $position = 0;
-    foreach (Yaml::parseFile($file) as $status => $rows)
+    foreach ($groups as $status => $rows)
     {
       foreach ($rows as $row)
       {
@@ -94,5 +101,34 @@ final readonly class RoadmapInstaller
     }
 
     return $position;
+  }
+  /**
+   * translate
+   *
+   * @param list<array{title: string, text: string}> $rows
+   * @param string                                   $language
+   *
+   * @return int number of items translated, 0 when they are not those of the file any more
+   */
+  private function translate(array $rows, string $language): int
+  {
+    $items = $this->entityManager->getRepository(RoadmapItem::class)->findBy([], ['position' => 'ASC']);
+    if (\count($rows) !== \count($items))
+    {
+      return 0;
+    }
+    $translated = 0;
+    foreach ($items as $index => $item)
+    {
+      if (null === $item->getTranslateByLanguage($language))
+      {
+        $item->setCurrentLanguage($language);
+        $item->createNewTranslateByLanguage();
+        $this->items->update($item->setTitle($rows[$index]['title'])->setText($rows[$index]['text']));
+        ++$translated;
+      }
+    }
+
+    return $translated;
   }
 }

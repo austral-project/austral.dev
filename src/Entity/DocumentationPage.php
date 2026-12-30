@@ -69,6 +69,11 @@ class DocumentationPage extends Entity implements DocumentInterface, WebsitePage
   }
 
   /**
+   * Language of the keys, those of the files (App\Documentation\DocumentationFiles).
+   */
+  private const string KEYNAME_LANGUAGE = 'fr';
+
+  /**
    * @var string
    */
   #[ORM\Id]
@@ -193,13 +198,14 @@ class DocumentationPage extends Entity implements DocumentInterface, WebsitePage
 
   /**
    * getPathSource
-   * Last segment of its URL: the end of its key ("admin-bundle/droits"), as the name of its file.
+   * Last segment of its URL: the end of its key ("admin-bundle/droits"), as the name of its file. The keys are in French: in
+   * another language, its title.
    *
    * @return string
    */
   public function getPathSource(): string
   {
-    return basename((string) $this->keyname);
+    return self::KEYNAME_LANGUAGE === ($this->getLanguageCurrent() ?? self::KEYNAME_LANGUAGE) ? basename((string) $this->keyname) : (string) $this->getTitle();
   }
 
   /**

@@ -1,0 +1,4 @@
+# First content of the page of the sitemap in English (App\Website\ContentInstaller): its title is the one of the page.
+- component: site-sitemap
+  values:
+    text: Every page of austral.dev, then the other Austral sites.

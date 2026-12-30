@@ -66,7 +66,8 @@ final readonly class DocumentationFiles
 
   /**
    * paths
-   * The files, the first one of each folder before the others.
+   * The files, those of the default language before the other languages of their folder, and the first one of each folder before
+   * the others: a file finds the page it needs.
    *
    * @return list<string>
    *
@@ -83,7 +84,12 @@ final readonly class DocumentationFiles
     {
       $paths[] = str_replace('\\', '/', $file->getRelativePathname());
     }
-    usort($paths, static fn (string $a, string $b): int => [\dirname($a), self::INDEX !== basename($a), $a] <=> [\dirname($b), self::INDEX !== basename($b), $b]);
+    $order = function (string $path): array {
+      $folder = strstr($path, '/', true);
+
+      return [$folder, !\in_array(\dirname($path), [$folder, $folder.'/'.$this->defaultLanguage], true), \dirname($path), self::INDEX !== basename($path), $path];
+    };
+    usort($paths, static fn (string $a, string $b): int => $order($a) <=> $order($b));
 
     return $paths;
   }

@@ -1,0 +1,6 @@
+# Links of doc.austral.dev to the other sites, in English (App\Website\SiteInstaller)
+- component: site-links
+  values:
+    links:
+      - link: { label: Austral, website: austral-homepage }
+      - link: { label: Design, url: 'https://design.austral.dev' }

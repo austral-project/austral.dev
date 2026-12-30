@@ -21,6 +21,7 @@ use App\Entity\Bundle;
 use App\Entity\BundleTranslate;
 use App\Entity\DocumentationPage;
 use App\EntityManager\BundleEntityManager;
+use App\Website\PageLanguages;
 use Austral\WebsiteBundle\EntityManager\PageEntityManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -54,8 +55,10 @@ final class DocumentationInstallCommand extends Command
    * @param PageEntityManager     $pages
    * @param BundleEntityManager   $bundles
    * @param BundleSummaries       $bundleSummaries
+   * @param PageLanguages         $pageLanguages
    * @param string                $version
    * @param array<string, string> $pictos             picto of the bundles by folder
+   * @param list<string>          $languages          languages of the documentation
    */
   public function __construct(
     private readonly ComponentInstaller $componentInstaller,
@@ -63,10 +66,13 @@ final class DocumentationInstallCommand extends Command
     private readonly PageEntityManager $pages,
     private readonly BundleEntityManager $bundles,
     private readonly BundleSummaries $bundleSummaries,
+    private readonly PageLanguages $pageLanguages,
     #[Autowire('%app.documentation.version%')]
     private readonly string $version,
     #[Autowire('%app.documentation.pictos%')]
     private readonly array $pictos,
+    #[Autowire('%app.documentation.languages%')]
+    private readonly array $languages,
   ) {
     parent::__construct();
   }
@@ -83,7 +89,8 @@ final class DocumentationInstallCommand extends Command
     }
     $domainId = $this->documentationSite->getId();
     $keyname = 'version-'.str_replace('.', '-', $this->version);
-    if ([] === ($this->pages->getRepository()?->selectByKeynames([$keyname], [$domainId]) ?? []))
+    $page = $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
+    if (null === $page)
     {
       $homepage = $this->pages->getRepository()?->retrieveHomepage([$domainId]);
       $page = $this->pages->create();
@@ -96,6 +103,10 @@ final class DocumentationInstallCommand extends Command
         ->setEntityExtends(Bundle::class.','.DocumentationPage::class);
       $this->pages->update($page);
       $io->writeln(\sprintf('Page <info>%s</info> created.', $this->version));
+    }
+    foreach ($page instanceof Page ? $this->pageLanguages->add($page, array_fill_keys($this->languages, $this->version)) : [] as $language)
+    {
+      $io->writeln(\sprintf('Language <info>%s</info> added to the page %s.', $language, $this->version));
     }
     foreach ($this->bundles->getRepository()?->findBy(['picto' => null]) ?? [] as $bundle)
     {

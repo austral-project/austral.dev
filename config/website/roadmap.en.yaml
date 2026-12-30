@@ -1,0 +1,30 @@
+# First items to come in English (App\Website\RoadmapInstaller): the same items as roadmap.fr.yaml, in the same order.
+in_progress:
+  - title: Accessibility
+    text: A back office that everyone can use, with a keyboard or a screen reader. We check every screen ourselves, against the criteria of the RGAA, the French accessibility standard based on WCAG.
+    bundles: [ design-bundle, admin-bundle ]
+  - title: Moving data from 3.1
+    text: A tool that converts the database of a 3.1 project to 4.0.
+planned:
+  - title: Signing in with a company account
+    text: Sign-in through an OpenID Connect provider, which can also give the groups of the user.
+    bundles: [ security-bundle ]
+  - title: Translating with an AI
+    text: The connected AI reads a piece of content, translates it and saves it in another language.
+    bundles: [ mcp-bundle, entity-translate-bundle ]
+  - title: Reviewing the work of the AI
+    text: A log of what it changed, and changes kept as drafts until you approve them.
+    bundles: [ mcp-bundle, activity-bundle ]
+considered:
+  - title: Scheduled publishing
+    text: A draft, a review, a publication date, and a way back to an earlier version.
+    bundles: [ website-bundle, content-block-bundle ]
+  - title: Media library
+    text: Every file in one place, on the server or in S3 storage.
+    bundles: [ entity-file-bundle ]
+  - title: Text correction by an AI
+    text: The AI suggests a correction in the form, and you accept or refuse it.
+    bundles: [ form-bundle, admin-bundle ]
+  - title: Cookie consent
+    text: Videos and analytics only load once the visitor has agreed.
+    bundles: [ http-bundle ]

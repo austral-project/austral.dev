@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Entity\Austral\WebsiteBundle\Page;
+use App\Website\PageLanguages;
 use Austral\DomainBundle\Bridge\Seo\DomainUrlContextProvider;
 use Austral\DomainBundle\Entity\Interfaces\DomainInterface;
 use Austral\DomainBundle\EntityManager\DomainEntityManager;
@@ -30,7 +31,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 /**
  * Austral Install Command.
  *
- * Creates the two sites of the project, austral.dev and doc.austral.dev, each one with its homepage. On an environment
+ * Creates the two sites of the project, austral.dev and doc.austral.dev, each one with its homepage in every language. On an environment
  * that is not the production (AUSTRAL_HTTP_ENV), --site-host and --doc-host are the hosts of the two sites there: a
  * virtual domain for each one. Run it again at any time: what exists is not changed, except the hosts of the options. A
  * site that has no title suffix gets the one of the project.
@@ -53,12 +54,16 @@ final class InstallCommand extends Command
    *
    * @param DomainEntityManager<object> $domains
    * @param PageEntityManager           $pages
-   * @param string                      $environment environment of the site (AUSTRAL_HTTP_ENV)
+   * @param PageLanguages               $pageLanguages
+   * @param string                      $environment   environment of the site (AUSTRAL_HTTP_ENV)
+   * @param list<string>                $languages     languages of the sites
    */
   public function __construct(
     private readonly DomainEntityManager $domains,
     private readonly PageEntityManager $pages,
+    private readonly PageLanguages $pageLanguages,
     #[Autowire('%env(AUSTRAL_HTTP_ENV)%')] private readonly string $environment,
+    #[Autowire('%app.documentation.languages%')] private readonly array $languages,
   ) {
     parent::__construct();
   }
@@ -224,7 +229,7 @@ final class InstallCommand extends Command
 
   /**
    * createHomepage
-   * The homepage of a site, when it has none.
+   * The homepage of a site, when it has none, and its languages. Its name is the one of the site.
    *
    * @param DomainInterface<object> $site
    * @param string                  $keyname  keyname of the site
@@ -237,18 +242,22 @@ final class InstallCommand extends Command
   private function createHomepage(DomainInterface $site, string $keyname, string $name, string $template, SymfonyStyle $io): void
   {
     $domainId = (string) $site->getId();
-    if (null !== $this->pages->getRepository()?->retrieveHomepage([$domainId]))
+    $page = $this->pages->getRepository()?->retrieveHomepage([$domainId]);
+    if (null === $page)
     {
-      return;
+      $page = $this->pages->create();
+      \assert($page instanceof Page);
+      $page->setDomainId($domainId);
+      $page->setName($name);
+      $page->setKeyname($keyname.'-homepage')
+        ->setIsHomepage(true)
+        ->setTemplate($template);
+      $this->pages->update($page);
+      $io->writeln(\sprintf('Homepage of <info>%s</info> created.', $name));
     }
-    $page = $this->pages->create();
-    \assert($page instanceof Page);
-    $page->setDomainId($domainId);
-    $page->setName($name);
-    $page->setKeyname($keyname.'-homepage')
-      ->setIsHomepage(true)
-      ->setTemplate($template);
-    $this->pages->update($page);
-    $io->writeln(\sprintf('Homepage of <info>%s</info> created.', $name));
+    foreach ($page instanceof Page ? $this->pageLanguages->add($page, array_fill_keys($this->languages, $name)) : [] as $language)
+    {
+      $io->writeln(\sprintf('Language <info>%s</info> added to the homepage of %s.', $language, $name));
+    }
   }
 }

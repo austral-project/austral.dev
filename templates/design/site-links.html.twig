@@ -1,6 +1,10 @@
-{# Links of a navigation (module "Navigations", key "sites" by default: the other sites), then the social networks of the site: items of
-   a list <ul>. navigation: another key #}
+{# Links of a navigation (module "Navigations", key "sites" by default: the other sites), then the social networks of the site and the same
+   page in the other languages: items of a list <ul>. navigation: another key #}
 {{ austral_navigation(navigation ?? 'sites') }}
 {% for network in austral_social_networks() %}
   <li><twig:Austral:Button href="{{ network.url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ network.name }}"/></li>
+{% endfor %}
+{% for language, url in site_languages() %}
+  {# Its code, to stay short in a header, and its name for a screen reader #}
+  <li><twig:Austral:Button href="{{ url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ language|upper }}" aria-label="{{ {fr: 'Français (FR)', en: 'English (EN)'}[language] ?? language|upper }}" lang="{{ language }}" hreflang="{{ language }}"/></li>
 {% endfor %}

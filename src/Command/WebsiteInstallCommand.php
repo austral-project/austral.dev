@@ -18,6 +18,7 @@ use App\Website\ComponentInstaller;
 use App\Website\ContentInstaller;
 use App\Website\Exception\WebsiteException;
 use App\Website\FaqInstaller;
+use App\Website\PageLanguages;
 use App\Website\RoadmapInstaller;
 use Austral\ContentBlockBundle\Entity\Interfaces\ComponentsInterface;
 use Austral\DomainBundle\EntityManager\DomainEntityManager;
@@ -58,6 +59,7 @@ final class WebsiteInstallCommand extends Command
    * @param PageEntityManager   $pages
    * @param FaqInstaller        $faqInstaller
    * @param RoadmapInstaller    $roadmapInstaller
+   * @param PageLanguages       $pageLanguages
    * @param TranslatorInterface $translator
    */
   public function __construct(
@@ -67,6 +69,7 @@ final class WebsiteInstallCommand extends Command
     private readonly PageEntityManager $pages,
     private readonly FaqInstaller $faqInstaller,
     private readonly RoadmapInstaller $roadmapInstaller,
+    private readonly PageLanguages $pageLanguages,
     private readonly TranslatorInterface $translator,
   ) {
     parent::__construct();
@@ -124,7 +127,7 @@ final class WebsiteInstallCommand extends Command
           $items = $this->roadmapInstaller->install((string) $language);
           if ($items > 0)
           {
-            $io->writeln(\sprintf('Roadmap <info>%s</info>: %d item(s) created.', $language, $items));
+            $io->writeln(\sprintf('Roadmap <info>%s</info>: %d item(s) created or translated.', $language, $items));
           }
         }
         $isInstalled = $translate instanceof ComponentsInterface && ($isReset ? $this->contentInstaller->reset($translate, (string) $language) : $this->contentInstaller->install($translate, (string) $language));
@@ -150,7 +153,7 @@ final class WebsiteInstallCommand extends Command
 
   /**
    * installFaq
-   * The first questions, and the page that shows all of them, under the homepage. Before the content of the homepage, which has
+   * The first questions, and the page that shows all of them in the languages of the homepage, under it. Before the content of the homepage, which has
    * a link to this page.
    *
    * @param PageInterface $homepage
@@ -166,23 +169,34 @@ final class WebsiteInstallCommand extends Command
     $questions = $this->faqInstaller->install($language);
     if ($questions > 0)
     {
-      $io->writeln(\sprintf('FAQ <info>%s</info>: %d question(s) created.', $language, $questions));
+      $io->writeln(\sprintf('FAQ <info>%s</info>: %d question(s) created or translated.', $language, $questions));
     }
-    if (null !== $this->pages->getRepository()?->findOneBy(['keyname' => self::FAQ]))
+    $names = [];
+    foreach (array_keys($homepage->getTranslatesByLanguage()) as $code)
     {
-      return;
+      $names[(string) $code] = $this->translator->trans('website.faq.title', [], 'austral', (string) $code);
     }
-    $page = $this->pages->create();
+    $page = $this->pages->getRepository()?->findOneBy(['keyname' => self::FAQ]);
+    $added = [];
+    if (null === $page)
+    {
+      $page = $this->pages->create();
+      \assert($page instanceof Page);
+      $added[] = (string) $page->getLanguageCurrent();
+      $page->setDomainId($homepage->getDomainId());
+      $page->setName($names[$added[0]] ?? $this->translator->trans('website.faq.title', [], 'austral'));
+      $page->setKeyname(self::FAQ)->setParent($homepage);
+      $this->pages->update($page);
+    }
     \assert($page instanceof Page);
-    $page->setDomainId($homepage->getDomainId());
-    $page->setName($this->translator->trans('website.faq.title', [], 'austral', $language));
-    $page->setKeyname(self::FAQ)->setParent($homepage);
-    $this->pages->update($page);
-    $translate = $page->getTranslateByLanguage($language) ?? $page->getTranslateReferent();
-    if ($translate instanceof ComponentsInterface)
+    foreach ([...$added, ...$this->pageLanguages->add($page, $names)] as $code)
     {
-      $this->contentInstaller->install($translate, $language, 'faq');
+      $translate = $page->getTranslateByLanguage($code);
+      if ($translate instanceof ComponentsInterface)
+      {
+        $this->contentInstaller->install($translate, $code, 'faq');
+      }
+      $io->writeln(\sprintf('Page <info>%s</info> created (%s).', self::FAQ, $code));
     }
-    $io->writeln('Page <info>'.self::FAQ.'</info> created.');
   }
 }

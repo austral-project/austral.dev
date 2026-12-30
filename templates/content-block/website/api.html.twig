@@ -13,7 +13,7 @@
     <span class="api-wire"></span>
     <div class="api-card api-json">
       <p>GET /api/v1/pages</p>
-      <code>{<br>&nbsp;&nbsp;"path": "/recettes",<br>&nbsp;&nbsp;"title": <mark>"{{ (texts ~ 'title')|trans({}, 'austral') }}"</mark>,<br>&nbsp;&nbsp;"blocks": { … },<br>&nbsp;&nbsp;"seo": { … }<br>}</code>
+      <code>{<br>&nbsp;&nbsp;"path": "{{ (texts ~ 'path')|trans({}, 'austral') }}",<br>&nbsp;&nbsp;"title": <mark>"{{ (texts ~ 'title')|trans({}, 'austral') }}"</mark>,<br>&nbsp;&nbsp;"blocks": { … },<br>&nbsp;&nbsp;"seo": { … }<br>}</code>
     </div>
     <span class="api-wire"></span>
     <div class="browser">

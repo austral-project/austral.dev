@@ -138,7 +138,7 @@ website:
     maintenance: { visitors: Visiteurs, you: Vous, waiting: Page d'attente, site: Site ouvert }
     page_builder: { title: Nos recettes, block: Desserts de Noël, added: Ajouté par l'IA, item_1: Bûche, item_2: Pain d'épices, item_3: Sablés }
     login: { methods: Méthode de connexion à montrer, passkey: Posez votre doigt, scan: Scannez avec votre téléphone, number: Quel nombre voyez-vous ?, code: Entrez votre code, mail: Votre code de connexion, done: Bienvenue Camille }
-    api: { admin: Administration, field: Titre, title: Recettes d'hiver, before: Recettes d'automne, save: Enregistrer, fronts: Exemple de code à montrer }
+    api: { admin: Administration, field: Titre, title: Recettes d'hiver, path: /recettes, before: Recettes d'automne, save: Enregistrer, fronts: Exemple de code à montrer }
 
 # Names of the renders of the documentation on the page of the caches of cache-bundle
 cache:

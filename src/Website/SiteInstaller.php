@@ -41,7 +41,8 @@ use Symfony\Component\Yaml\Yaml;
  *
  * What the two sites share out of their sections, described in config/website/sites.yaml: the logo, the social networks, the
  * variables, the navigations, the title, the summary and the description of the pages, the sitemap, the error pages. Everything is
- * then changed in the back office: what exists, or has a value, is never changed.
+ * then changed in the back office: what exists, or has a value, is never changed. The texts are given by language: a language
+ * that a page, a navigation or a variable does not have is added.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -62,10 +63,10 @@ final readonly class SiteInstaller
    * @param ConfigEntityManager         $variables
    * @param ComponentInstaller          $componentInstaller
    * @param ContentInstaller            $contentInstaller
+   * @param PageLanguages               $pageLanguages
    * @param Mapping                     $mapping
    * @param FileUploader                $fileUploader
    * @param string                      $directory
-   * @param string                      $language           language of the content
    * @param list<string>                $languages          languages of the sites
    */
   public function __construct(
@@ -76,10 +77,10 @@ final readonly class SiteInstaller
     private ConfigEntityManager $variables,
     private ComponentInstaller $componentInstaller,
     private ContentInstaller $contentInstaller,
+    private PageLanguages $pageLanguages,
     private Mapping $mapping,
     private FileUploader $fileUploader,
     #[Autowire('%kernel.project_dir%')] private string $directory,
-    #[Autowire('%kernel.default_locale%')] private string $language,
     #[Autowire('%app.documentation.languages%')] private array $languages,
   ) {
   }
@@ -111,7 +112,10 @@ final readonly class SiteInstaller
       }
       foreach ($site['pages'] + $site['errors'] as $page => $values)
       {
-        $done[] = $this->page((string) $domain->getId(), (string) $page, $values);
+        foreach ($this->languages as $language)
+        {
+          $done[] = $this->page((string) $domain->getId(), (string) $page, $language, $values);
+        }
       }
     }
     foreach ($content['social_networks'] as $keyname => $values)
@@ -161,121 +165,136 @@ final readonly class SiteInstaller
    * navigation
    * The links of a header or of a footer.
    *
-   * @param string                               $domainId
-   * @param string                               $site
-   * @param string                               $keyname
-   * @param array{name: string, content: string} $values   content: name of the file, without its language
+   * @param string                                              $domainId
+   * @param string                                              $site
+   * @param string                                              $keyname
+   * @param array{name: array<string, string>, content: string} $values   name by language; content: name of the file, without its language
    *
-   * @return string|null null when the navigation exists
+   * @return string|null null when the navigation exists in every language
    *
    * @throws WebsiteException when the component of the links is missing
    */
   private function navigation(string $domainId, string $site, string $keyname, array $values): ?string
   {
-    if (null !== $this->entityManager->getRepository(Navigation::class)->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]))
+    $navigation = $this->entityManager->getRepository(Navigation::class)->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
+    if (null === $navigation)
     {
-      return null;
+      $navigation = new Navigation();
+      $navigation->setKeyname($keyname)->setTemplatePath(self::NAVIGATION_TEMPLATE)->setDomainId($domainId);
     }
-    $navigation = new Navigation();
-    $navigation->setCurrentLanguage($this->language);
-    $navigation->setKeyname($keyname)->setTemplatePath(self::NAVIGATION_TEMPLATE)->setDomainId($domainId);
-    $translate = $navigation->createNewTranslateByLanguage();
-    \assert($translate instanceof NavigationTranslate);
-    $translate->setName($values['name'])->setIsEnabled(true);
-    $this->entityManager->persist($navigation);
-    $this->entityManager->flush();
-    $this->contentInstaller->install($translate, $this->language, $values['content']);
+    $languages = array_filter($this->languages, static fn (string $language): bool => isset($values['name'][$language]) && null === $navigation->getTranslateByLanguage($language));
+    foreach ($languages as $language)
+    {
+      $navigation->setCurrentLanguage($language);
+      $translate = $navigation->createNewTranslateByLanguage();
+      \assert($translate instanceof NavigationTranslate);
+      $translate->setName($values['name'][$language])->setIsEnabled(true);
+      $this->entityManager->persist($navigation);
+      $this->entityManager->flush();
+      $this->contentInstaller->install($translate, $language, $values['content']);
+    }
 
-    return \sprintf('navigation %s of %s', $keyname, $site);
+    return [] !== $languages ? \sprintf('navigation %s of %s (%s)', $keyname, $site, implode(', ', $languages)) : null;
   }
 
   /**
    * createPage
    * Under the homepage. An error page is out of the search engines and of the sitemap.
    *
-   * @param string      $domainId
-   * @param string      $keyname
-   * @param string      $name
-   * @param string|null $content  name of the file of its content, without its language
-   * @param bool        $isError
+   * @param string                $domainId
+   * @param string                $keyname
+   * @param array<string, string> $names    by language
+   * @param string|null           $content  name of the file of its content, without its language
+   * @param bool                  $isError
    *
-   * @return string|null null when the page exists
+   * @return string|null null when the page exists in every language
    *
    * @throws WebsiteException when a component is missing
    */
-  private function createPage(string $domainId, string $keyname, string $name, ?string $content, bool $isError): ?string
+  private function createPage(string $domainId, string $keyname, array $names, ?string $content, bool $isError): ?string
   {
-    if (null !== $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]))
+    $page = $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
+    $languages = [];
+    if (null === $page)
     {
-      return null;
+      $homepage = $this->pages->getRepository()?->retrieveHomepage([$domainId]);
+      $page = $this->pages->create();
+      \assert($page instanceof Page && $homepage instanceof Page);
+      $page->setDomainId($domainId);
+      $languages[] = (string) $page->getLanguageCurrent();
+      $page->setName($names[$languages[0]] ?? (string) reset($names));
+      $page->setKeyname($keyname)
+        ->setParent($homepage)
+        ->setTemplate($homepage->getTemplate());
+      $this->pages->update($page);
     }
-    $homepage = $this->pages->getRepository()?->retrieveHomepage([$domainId]);
-    $page = $this->pages->create();
-    \assert($page instanceof Page && $homepage instanceof Page);
-    $page->setDomainId($domainId);
-    $page->setName($name);
-    $page->setKeyname($keyname)
-      ->setParent($homepage)
-      ->setTemplate($homepage->getTemplate());
-    $this->pages->update($page);
+    \assert($page instanceof Page);
+    $languages = [...$languages, ...$this->pageLanguages->add($page, $names)];
     foreach ($isError ? $this->urls($page) : [] as $url)
     {
-      $url->setIsIndex(false)->setInSitemap(false);
+      if (\in_array($url->getLanguage(), $languages, true))
+      {
+        $url->setIsIndex(false)->setInSitemap(false);
+      }
     }
     $this->entityManager->flush();
-    $translate = $page->getTranslateByLanguage($this->language) ?? $page->getTranslateReferent();
-    if (null !== $content && $translate instanceof ComponentsInterface)
+    foreach (null !== $content ? $languages : [] as $language)
     {
-      $this->contentInstaller->install($translate, $this->language, $content);
+      $translate = $page->getTranslateByLanguage($language);
+      if ($translate instanceof ComponentsInterface)
+      {
+        $this->contentInstaller->install($translate, $language, $content);
+      }
     }
 
-    return 'page '.$keyname;
+    return [] !== $languages ? \sprintf('page %s (%s)', $keyname, implode(', ', $languages)) : null;
   }
 
   /**
    * page
-   * The title (H1), the summary and the description for the search engines of a page, those that are empty.
+   * The title (H1), the summary and the description for the search engines of a page in a language, those that are empty.
    *
-   * @param string                                                                    $domainId
-   * @param string                                                                    $keyname
-   * @param array{name?: string, h1?: string, summary?: string, description?: string} $values
+   * @param string                               $domainId
+   * @param string                               $keyname
+   * @param string                               $language
+   * @param array<string, array<string, string>> $values   texts by language: h1, summary, description
    *
-   * @return string|null null when nothing was changed, or without this page
+   * @return string|null null when nothing was changed, or without this page in this language
    */
-  private function page(string $domainId, string $keyname, array $values): ?string
+  private function page(string $domainId, string $keyname, string $language, array $values): ?string
   {
     $page = $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
-    if (!$page instanceof Page)
+    if (!$page instanceof Page || null === $page->getTranslateByLanguage($language))
     {
       return null;
     }
-    $page->setCurrentLanguage($this->language);
+    $page->setCurrentLanguage($language);
     $done = [];
-    if (isset($values['h1']) && '' === trim((string) $page->getRefH1()))
+    if (isset($values['h1'][$language]) && '' === trim((string) $page->getRefH1()))
     {
-      $page->setRefH1($values['h1']);
+      $page->setRefH1($values['h1'][$language]);
       $done[] = 'title';
     }
-    if (isset($values['summary']) && '' === trim((string) $page->getSummary()))
+    if (isset($values['summary'][$language]) && '' === trim((string) $page->getSummary()))
     {
-      $page->setSummary($values['summary']);
+      $page->setSummary($values['summary'][$language]);
       $done[] = 'summary';
     }
     if ([] !== $done)
     {
       $this->pages->update($page);
     }
-    foreach (isset($values['description']) ? $this->urls($page) : [] as $url)
+    foreach (isset($values['description'][$language]) ? $this->urls($page) : [] as $url)
     {
-      if ($this->language === $url->getLanguage() && '' === trim((string) $url->getSeoDescription()))
+      if ($language === $url->getLanguage() && '' === trim((string) $url->getSeoDescription()))
       {
-        $url->setSeoDescription($values['description']);
+        $url->setSeoDescription($values['description'][$language]);
         $done[] = 'description';
       }
     }
     $this->entityManager->flush();
 
-    return [] !== $done ? \sprintf('%s of the page %s', implode(', ', $done), $keyname) : null;
+    return [] !== $done ? \sprintf('%s of the page %s (%s)', implode(', ', $done), $keyname, $language) : null;
   }
 
   /**
@@ -296,22 +315,29 @@ final readonly class SiteInstaller
    * @param string                                          $keyname
    * @param array{name: string, picto: string, url: string} $values
    *
-   * @return string|null null when it exists
+   * @return string|null null when it exists in every language
    */
   private function socialNetwork(string $keyname, array $values): ?string
   {
-    if (null !== $this->socialNetworks->getRepository()?->findOneBy(['keyname' => $keyname]))
+    $socialNetwork = $this->socialNetworks->getRepository()?->findOneBy(['keyname' => $keyname]);
+    $isCreated = null === $socialNetwork;
+    $socialNetwork ??= $this->socialNetworks->create();
+    \assert($socialNetwork instanceof SocialNetwork);
+    if ($isCreated)
+    {
+      $socialNetwork->setName($values['name'])
+        ->setKeyname($keyname)
+        ->setGraphicItemIcon($values['picto'])
+        ->setIsActive(true)
+        ->setDomainId(DomainsManagement::DOMAIN_ID_FOR_ALL_DOMAINS);
+    }
+    $languages = array_filter($this->languages, static fn (string $language): bool => $isCreated || null === $socialNetwork->getTranslateByLanguage($language));
+    if ([] === $languages)
     {
       return null;
     }
-    $socialNetwork = $this->socialNetworks->create();
-    \assert($socialNetwork instanceof SocialNetwork);
-    $socialNetwork->setName($values['name'])
-      ->setKeyname($keyname)
-      ->setGraphicItemIcon($values['picto'])
-      ->setIsActive(true);
     // Its address is the same in every language, and a social network without address in a language is not shown
-    foreach ($this->languages as $language)
+    foreach ($languages as $language)
     {
       $socialNetwork->setCurrentLanguage($language);
       if (null === $socialNetwork->getTranslateByLanguage($language))
@@ -320,34 +346,46 @@ final readonly class SiteInstaller
       }
       $socialNetwork->setUrl($values['url']);
     }
-    $socialNetwork->setDomainId(DomainsManagement::DOMAIN_ID_FOR_ALL_DOMAINS);
     $this->socialNetworks->update($socialNetwork);
 
-    return 'social network '.$keyname;
+    return \sprintf('social network %s (%s)', $keyname, implode(', ', $languages));
   }
 
   /**
    * variable
    *
-   * @param string                            $keyname
-   * @param array{name: string, text: string} $values
+   * @param string                                           $keyname
+   * @param array{name: string, text: array<string, string>} $values  text by language
    *
-   * @return string|null null when it exists
+   * @return string|null null when it exists in every language
    */
   private function variable(string $keyname, array $values): ?string
   {
-    if (null !== $this->variables->getRepository()?->findOneBy(['keyname' => $keyname]))
-    {
-      return null;
-    }
-    $variable = $this->variables->create();
+    $variable = $this->variables->getRepository()?->findOneBy(['keyname' => $keyname]);
+    $isCreated = null === $variable;
+    $variable ??= $this->variables->create();
     \assert($variable instanceof Config);
-    $variable->setName($values['name'])
-      ->setKeyname($keyname)
-      ->setType(ConfigType::Text->value)
-      ->setContentText($values['text']);
-    $this->variables->update($variable);
+    if ($isCreated)
+    {
+      $variable->setName($values['name'])
+        ->setKeyname($keyname)
+        ->setType(ConfigType::Text->value);
+    }
+    $languages = array_filter(array_keys($values['text']), static fn (string $language): bool => $isCreated || null === $variable->getTranslateByLanguage($language));
+    foreach ($languages as $language)
+    {
+      $variable->setCurrentLanguage($language);
+      if (null === $variable->getTranslateByLanguage($language))
+      {
+        $variable->createNewTranslateByLanguage();
+      }
+      $variable->setContentText($values['text'][$language]);
+    }
+    if ([] !== $languages)
+    {
+      $this->variables->update($variable);
+    }
 
-    return 'variable '.$keyname;
+    return [] !== $languages ? \sprintf('variable %s (%s)', $keyname, implode(', ', $languages)) : null;
   }
 }

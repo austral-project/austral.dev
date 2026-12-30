@@ -1,0 +1,336 @@
+# First questions of the FAQ in English (App\Website\FaqInstaller): the same questions as questions.fr.yaml, in the same order.
+# highlighted: also on the homepage. bundles: also at the end of their documentation.
+# pages: links to the documentation under the answer (without page: to the bundles). The answers are in HTML.
+- category: Discover Austral
+  questions:
+    - question: "How much does Austral cost?"
+      highlighted: true
+      answer: >-
+        <p>Nothing. Austral is open source, under the MIT license, for a personal project as well as a commercial one.</p>
+    - question: "Is Austral only for building websites?"
+      highlighted: true
+      pages: [ demarrer/organiser-le-projet ]
+      answer: >-
+        <p>No. The public site is optional: the back office works on its own, for a business application, a client area or an internal tool.</p><p>Austral does not provide the business logic itself, such as a cart, a payment or the separation of the data of your clients. You write it in your project, as in any Symfony application.</p>
+    - question: "Do I have to change the way I write Symfony?"
+      highlighted: true
+      pages: [ demarrer/organiser-le-projet ]
+      answer: >-
+        <p>No. Your project remains a Symfony project: your entities, your controllers, your <code>security.yaml</code> file and your migrations are yours.</p>
+    - question: "Do I have to install every bundle?"
+      highlighted: true
+      pages: [ demarrer ]
+      answer: >-
+        <p>No. Each bundle has its role and most of them work without the back office. You can take only the forms, the lists or the translations.</p>
+    - question: "Do I have to write JavaScript?"
+      bundles: [ admin-bundle ]
+      pages: [ admin-bundle/personnaliser ]
+      answer: >-
+        <p>No. The list, the filters and the form are described in PHP, and the back office is already interactive. You can add your own components to it if you need to.</p>
+    - question: "Is Austral 4.0 finished?"
+      highlighted: true
+      answer: >-
+        <p>Not yet. It is in development and its code can change before the final version. The commands on this site install the current version.</p>
+- category: Install
+  questions:
+    - question: "What do I need to host it?"
+      highlighted: true
+      pages: [ demarrer/mise-en-production ]
+      answer: >-
+        <p>PHP 8.4 and a database: MariaDB, MySQL or PostgreSQL. The starter project also contains a <code>Dockerfile</code> and a <code>compose.yaml</code> to build the production images.</p>
+    - question: "Can I add it to an existing Symfony project?"
+      bundles: [ admin-bundle ]
+      answer: >-
+        <p>Yes, if it uses PHP 8.4 and Symfony 7.4. The bundles are installed with Composer, one by one. For a new project, start from <code>austral/skeleton</code> instead.</p>
+    - question: "Can I try it without installing PHP?"
+      pages: [ demarrer/installer ]
+      answer: >-
+        <p>Yes, with Docker. PHP, Composer, Node.js and the database run in containers, and the files created stay in your folder.</p>
+    - question: "How do I go from version 3.1 to 4.0?"
+      answer: >-
+        <p>The bundles that change have an <code>UPGRADE-4.0.md</code> file, with the differences and the commands to run. Back up your database before you start.</p>
+- category: Content and public site
+  questions:
+    - question: "Is the public site required?"
+      bundles: [ website-bundle ]
+      pages: [ demarrer/site-public ]
+      answer: >-
+        <p>No. The starter project installs the back office alone. One command adds the public site on the day you need it.</p>
+    - question: "Can the site be built with Next.js or Nuxt?"
+      highlighted: true
+      bundles: [ api-bundle ]
+      pages: [ api-bundle, api-bundle/previsualisation-et-webhook ]
+      answer: >-
+        <p>Yes. An API gives the pages, their blocks, their SEO and their images as JSON. It is closed by default: your front end reads it with a token, and another token can show the drafts. Your site is told when content changes.</p>
+    - question: "Does the API open my content to everyone?"
+      bundles: [ api-bundle ]
+      pages: [ api-bundle, api-bundle/reference ]
+      answer: >-
+        <p>No. Without a token, the API gives nothing. You create one token per front end, with an end date, and you revoke it whenever you want. Drafts need one more right, and you choose which settings of the site the API gives.</p>
+    - question: "Can I manage several sites and several languages?"
+      bundles: [ domain-bundle, entity-translate-bundle ]
+      pages: [ website-bundle/langues-et-domaines, domain-bundle/domaines ]
+      answer: >-
+        <p>Yes, with a single installation. Each site has its domain, its pages and its addresses. A page is published language by language.</p>
+    - question: "What happens when I change the address of a page?"
+      bundles: [ seo-bundle ]
+      pages: [ seo-bundle/adresses ]
+      answer: >-
+        <p>The old address redirects to the new one. The links already shared keep working, including those of the pages placed below it.</p>
+    - question: "Can I edit a page without opening the back office?"
+      bundles: [ admin-bundle ]
+      pages: [ admin-bundle/modifier-depuis-le-site ]
+      answer: >-
+        <p>Yes. Once signed in, you see a button on the site. It opens a short form, and the page reloads with the new content.</p>
+    - question: "Can I get a deleted item back?"
+      bundles: [ trash-bundle ]
+      pages: [ trash-bundle/corbeille, trash-bundle/objets-lies ]
+      answer: >-
+        <p>Yes. The trash keeps the content you have chosen to put in it, and restores it with its links.</p>
+    - question: "Can an editor break the layout?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/composants, content-block-bundle/editeur ]
+      answer: >-
+        <p>No. Editors choose blocks that you have prepared and fill in their fields, without touching the code. You also decide which blocks an area accepts, and how many.</p>
+    - question: "Can I show the same content on several pages?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/bibliotheques-et-navigations ]
+      answer: >-
+        <p>Yes, with a library: a group of blocks that you write once and place wherever you want. A change shows everywhere.</p>
+    - question: "Are the blocks only for the site?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/templates, api-bundle/lire-les-contenus ]
+      answer: >-
+        <p>No. The same blocks can also produce an email, or JSON for an application. Each way of displaying them is a channel, with its own templates.</p>
+    - question: "Do I have to prepare the images before uploading them?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/images ]
+      answer: >-
+        <p>No. The original is kept, and the thumbnails are created on demand, at the size your template asks for.</p>
+    - question: "Can a photo be cropped differently on a phone?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/recadrage ]
+      answer: >-
+        <p>Yes. In the back office, you choose an area of the image for the computer, the tablet and the phone. Without a crop, the whole image is shown.</p>
+    - question: "Can I keep a file for certain people?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/fichiers-prives ]
+      answer: >-
+        <p>Yes. A private file is stored outside the public folder, and you decide who can open it. Its thumbnails are protected too.</p>
+    - question: "Can the text of an email be changed without a developer?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/administration, email-bundle/modeles ]
+      answer: >-
+        <p>Yes. The subject, the text and the addresses are in a template, with one text per language. It is edited in the back office: the preview follows your typing, and you can send a test.</p>
+    - question: "Can we put our logo in the emails?"
+      bundles: [ email-bundle, design-bundle ]
+      pages: [ design-bundle/emails, email-bundle/emails-systeme ]
+      answer: >-
+        <p>Yes. Three layouts are provided, with the logo and the name of the site, and you can add your own. The security emails, such as the forgotten password, use them too, and their texts are edited in the back office.</p>
+    - question: "How do I know whether an email was sent?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/historique ]
+      answer: >-
+        <p>Each email is recorded in a history, with its status and the error message if it failed. “Sent” does not mean “received”: the server of the recipient can still refuse it.</p>
+    - question: "Is Elasticsearch required?"
+      bundles: [ elastic-search-bundle ]
+      answer: >-
+        <p>No. It is an optional search engine for your site. Even when it is installed, the bundle sends nothing until you enable it.</p>
+    - question: "Do I have to index again after each change?"
+      bundles: [ elastic-search-bundle ]
+      pages: [ elastic-search-bundle/indexer ]
+      answer: >-
+        <p>No. You create the index once, then each save and each deletion updates it. Create it again only if you change the type of a field.</p>
+    - question: "Does the search take accents into account?"
+      bundles: [ elastic-search-bundle ]
+      pages: [ elastic-search-bundle/rechercher ]
+      answer: >-
+        <p>No, and it is on purpose: “ete” finds “Été”. Capital letters do not matter either, and the first three letters of a word are enough.</p>
+- category: Interface
+  questions:
+    - question: "Can the back office have our colors?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/theme, admin-bundle/personnaliser ]
+      answer: >-
+        <p>Yes. You copy the color file of the theme into your project, you edit it and you run the build again. You do not touch the styles of the components.</p>
+    - question: "Is there a dark mode?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/theme ]
+      answer: >-
+        <p>Yes, for the whole interface. It can be chosen, or follow the setting of the device.</p>
+    - question: "Can the design system be used on the public site?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/composants, design-bundle/assets ]
+      answer: >-
+        <p>Yes. Buttons, titles, dialogs and forms are Twig components that you can use anywhere. This site and its documentation are made with them.</p>
+    - question: "How many icons are provided?"
+      bundles: [ graphic-items-bundle ]
+      pages: [ graphic-items-bundle/choisir ]
+      answer: >-
+        <p>More than 450 Austral icons, and more than 3,300 brand logos with Simple Icons. A search helps you find them in the back office.</p>
+    - question: "Can I add my own icons?"
+      bundles: [ graphic-items-bundle ]
+      pages: [ graphic-items-bundle/bibliotheques ]
+      answer: >-
+        <p>Yes, in two ways: a folder of SVG files shipped with your code, or an upload from the back office, without a developer.</p>
+- category: Artificial intelligence
+  questions:
+    - question: "Do I need an API key to connect an AI?"
+      highlighted: true
+      bundles: [ mcp-bundle ]
+      pages: [ mcp-bundle/jetons, mcp-bundle/oauth ]
+      answer: >-
+        <p>No. The AI stays with the user, who connects it with their own account. No module is open to it at the start: you are the one who chooses.</p>
+    - question: "What can the AI do in my back office?"
+      bundles: [ mcp-bundle, content-block-bundle ]
+      pages: [ mcp-bundle/modules, content-block-bundle/blocs-et-ia, mcp-bundle/securite ]
+      answer: >-
+        <p>Read and edit the content of the modules you open, and compose their pages: add, move or fill in blocks. It has the rights of the user who connected it, never more, and its values go through the same checks as those of the form.</p>
+    - question: "Can AI robots read my site?"
+      bundles: [ seo-bundle ]
+      pages: [ seo-bundle/sitemap-et-robots ]
+      answer: >-
+        <p>You decide. There are three settings: allow everything, allow search and citation but refuse training, or refuse everything. Without a setting, everything is allowed.</p>
+- category: Security and monitoring
+  questions:
+    - question: "How do I limit what each person can do?"
+      bundles: [ security-bundle ]
+      pages: [ security-bundle/administration, admin-bundle/droits ]
+      answer: >-
+        <p>You put administrators in groups, and you tick the rights of each group, module by module. A right can also apply to a single record.</p>
+    - question: "Can a team be limited to a single site?"
+      bundles: [ domain-bundle, security-bundle ]
+      pages: [ domain-bundle/administration, security-bundle/administration ]
+      answer: >-
+        <p>Yes. In the record of a group, you choose its sites and its languages. Its members only see the matching content, in the lists as well as in the forms.</p>
+    - question: "Is there two-factor authentication?"
+      bundles: [ security-bundle ]
+      pages: [ security-bundle/double-authentification, security-bundle/passkeys, security-bundle/connexion-par-telephone ]
+      answer: >-
+        <p>Yes, with an app or by email, with backup codes. You can also allow signing in with a passkey: a fingerprint, a face or the code of the device, with no password to type. A computer without a passkey can use the one on the phone, by scanning a code. Each option is enabled in the configuration.</p>
+    - question: "How do I add my phone to sign in?"
+      bundles: [ admin-bundle, security-bundle ]
+      pages: [ admin-bundle/connexion, security-bundle/connexion-par-telephone ]
+      answer: >-
+        <p>From your computer, in “My account”. You scan a code with the phone, you choose on the screen the number it shows, then you confirm with your fingerprint or your face. You do not have to sign in on the phone.</p>
+    - question: "Can we know who changed some content?"
+      bundles: [ activity-bundle ]
+      pages: [ activity-bundle/journal, activity-bundle/donnees ]
+      answer: >-
+        <p>Yes. The activity log keeps who did what, when, and the values before and after.</p>
+    - question: "Do I need an external service to track errors?"
+      bundles: [ log-bundle ]
+      pages: [ log-bundle/suivre, log-bundle/enregistrer ]
+      answer: >-
+        <p>No. Austral records the errors of the site, groups those that repeat and follows them until they are fixed.</p>
+    - question: "Which security headers are added?"
+      bundles: [ http-bundle ]
+      pages: [ http-bundle/securite ]
+      answer: >-
+        <p>Four, as soon as it is installed. They prevent a file from being read as a script, limit the address sent to other sites, turn off the camera, the microphone and the location, and keep the browser on HTTPS. You can change them.</p>
+    - question: "Will the Content Security Policy block my scripts?"
+      bundles: [ http-bundle ]
+      pages: [ http-bundle/securite ]
+      answer: >-
+        <p>Not at first. The Austral recipe enables it in report mode: it reports the problems and blocks nothing. You enforce it when there are no more alerts.</p>
+    - question: "Do the emails sent keep personal data?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/historique ]
+      answer: >-
+        <p>Not by default. The history is anonymous: neither the address of the recipient nor the values of the message are saved.</p>
+- category: Develop with Austral
+  questions:
+    - question: "Does Austral replace Doctrine?"
+      bundles: [ entity-bundle ]
+      pages: [ entity-bundle/entites, entity-bundle/entity-manager ]
+      answer: >-
+        <p>No, it uses it. Your entities remain Doctrine entities, with their attributes and their migrations. Austral adds one entity manager per entity, which dispatches events.</p>
+    - question: "How do I run something when an entity is saved?"
+      bundles: [ entity-bundle ]
+      pages: [ entity-bundle/evenements ]
+      answer: >-
+        <p>With an event. Austral dispatches one on creation, save, duplication and deletion: your class listens to the one it needs.</p>
+    - question: "Does the generated code depend on maker-bundle?"
+      bundles: [ maker-bundle ]
+      pages: [ maker-bundle/entite, maker-bundle/module-admin ]
+      answer: >-
+        <p>No. The bundle is only used in development. The files written are yours, and you edit them freely.</p>
+    - question: "Can I run the command again to add a field?"
+      bundles: [ maker-bundle ]
+      pages: [ maker-bundle/module-admin ]
+      answer: >-
+        <p>No. It creates the files and refuses to overwrite those that exist. To add a field later, use <code>make:entity</code> from Symfony.</p>
+    - question: "Are Austral forms Symfony forms?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/champs, form-bundle/mise-en-page ]
+      answer: >-
+        <p>Yes. form-bundle describes the fields and their layout in one place, then builds a Symfony form.</p>
+    - question: "Do I have to write every validation rule?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/traitement ]
+      answer: >-
+        <p>No. The form reads the Doctrine definition of the entity and adds the obvious rules: required field, length, unique value, size of a file. You only write your own.</p>
+    - question: "Can I change the form of another bundle?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/personnaliser ]
+      answer: >-
+        <p>Yes. An event gives you its finished description: you can add, change or remove a field, without copying the bundle.</p>
+    - question: "Can a list be shown outside the back office?"
+      bundles: [ list-bundle ]
+      answer: >-
+        <p>Yes. You describe the columns and the buttons, you give your items, and the list is shown with the Austral theme or with your own.</p>
+    - question: "Does list-bundle run the queries for me?"
+      bundles: [ list-bundle ]
+      pages: [ admin-bundle/liste, list-bundle/colonnes ]
+      answer: >-
+        <p>No, it shows the items you give it. In the back office, admin-bundle loads the entities, filters them and splits them into pages.</p>
+    - question: "Can a filtered list be shared?"
+      bundles: [ filter-bundle ]
+      answer: >-
+        <p>Yes. The filters are in the address of the page: you can send it to a colleague or keep it as a bookmark.</p>
+    - question: "Can I filter on a related entity?"
+      bundles: [ filter-bundle ]
+      pages: [ filter-bundle/requete ]
+      answer: >-
+        <p>Yes, by writing the path, such as <code>category.name</code>. An item that matches several times appears only once, and the number of results stays right.</p>
+    - question: "Do I have to deal with contracts in my project?"
+      bundles: [ contracts ]
+      pages: [ contracts/interfaces ]
+      answer: >-
+        <p>Almost never. This package is installed with the others. You will mostly use it if you write a bundle: its interfaces avoid depending directly on another bundle.</p>
+    - question: "Do I have to install tools-bundle?"
+      bundles: [ tools-bundle ]
+      pages: [ tools-bundle/commandes, tools-bundle/twig ]
+      answer: >-
+        <p>No, it is installed with the other bundles. It contains the tools they share: a base for your commands, Twig filters and the monitoring of the worker.</p>
+- category: Going live
+  questions:
+    - question: "Do I have to clear the cache when I edit content?"
+      bundles: [ cache-bundle ]
+      pages: [ cache-bundle/rendus, cache-bundle/administration ]
+      answer: >-
+        <p>No. When an entity is saved, everything that depends on it is removed from the cache. After a deployment, run <code>austral:cache:rebuild</code>: the cache does not know that a template has changed.</p><p>The back office also has a page that shows what is kept, with buttons to clear it.</p>
+    - question: "Can the site be closed during an update?"
+      bundles: [ http-bundle, domain-bundle ]
+      pages: [ http-bundle/maintenance ]
+      answer: >-
+        <p>Yes. Visitors see a waiting page, which you can adapt to your brand. When you are signed in to the back office, you see the normal site. With several sites, you can close only one of them.</p><p>To restore or migrate the database, a command closes everything, back office included. In both cases, the waiting page reloads itself when the site is back.</p>
+    - question: "Which cache should I choose with several servers?"
+      bundles: [ cache-bundle ]
+      answer: >-
+        <p>Redis. The default setting keeps the files on each server: a page edited on one would stay old on the others.</p>
+    - question: "Which messages can Austral send?"
+      bundles: [ notify-bundle ]
+      pages: [ notify-bundle/notifications ]
+      answer: >-
+        <p>Emails, SMS, chat messages, and live messages in the open pages of the back office. They are sent right away or in the background.</p>
+    - question: "Is the Mercure server required?"
+      bundles: [ notify-bundle ]
+      pages: [ notify-bundle/temps-reel ]
+      answer: >-
+        <p>Only for real time. Without it, turn this part off in the configuration: emails, SMS and chat messages still work.</p>
+    - question: "What happens if the worker is stopped?"
+      bundles: [ tools-bundle ]
+      pages: [ tools-bundle/worker-messenger, demarrer/mise-en-production ]
+      answer: >-
+        <p>Nothing stays stuck: emails and notifications are sent right away, without going through it. If the site and the worker are in two containers, give them a shared cache, so that the site knows the worker is running.</p>

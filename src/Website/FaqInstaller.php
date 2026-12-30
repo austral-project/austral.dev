@@ -27,7 +27,8 @@ use Symfony\Component\Yaml\Yaml;
  * Faq Installer.
  *
  * The first questions of the FAQ, from config/website/questions.<language>.yaml. As soon as there is a question or a category,
- * the FAQ is the one of the back office: nothing is added.
+ * the FAQ is the one of the back office: no question is added. The files have the same questions in the same order: another
+ * language is given to those that exist, as long as there are as many of them as in its file.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -79,17 +80,22 @@ final readonly class FaqInstaller
    *
    * @param string $language
    *
-   * @return int number of questions created
+   * @return int number of questions created or translated
    */
   public function install(string $language): int
   {
     $file = \sprintf('%s/questions.%s.yaml', $this->directory, $language);
-    if (!is_file($file) || $this->categories->countAll() + $this->questions->countAll() > 0)
+    if (!is_file($file))
     {
       return 0;
     }
+    $groups = Yaml::parseFile($file);
+    if ($this->categories->countAll() + $this->questions->countAll() > 0)
+    {
+      return $this->translate($groups, $language);
+    }
     $position = 0;
-    foreach (Yaml::parseFile($file) as $index => $group)
+    foreach ($groups as $index => $group)
     {
       $category = new FaqCategory();
       $category->setCurrentLanguage($language);
@@ -115,5 +121,45 @@ final readonly class FaqInstaller
     }
 
     return $position;
+  }
+  /**
+   * translate
+   *
+   * @param list<array{category: string, questions: list<array{question: string, answer: string}>}> $groups
+   * @param string                                                                                  $language
+   *
+   * @return int number of questions translated, 0 when they are not those of the file any more
+   */
+  private function translate(array $groups, string $language): int
+  {
+    $categories = $this->entityManager->getRepository(FaqCategory::class)->findBy([], ['position' => 'ASC']);
+    $questions = $this->entityManager->getRepository(FaqQuestion::class)->findBy([], ['position' => 'ASC']);
+    $rows = array_merge([], ...array_column($groups, 'questions'));
+    if (\count($groups) !== \count($categories) || \count($rows) !== \count($questions))
+    {
+      return 0;
+    }
+    foreach ($categories as $index => $category)
+    {
+      if (null === $category->getTranslateByLanguage($language))
+      {
+        $category->setCurrentLanguage($language);
+        $category->createNewTranslateByLanguage();
+        $this->categories->update($category->setTitle($groups[$index]['category']));
+      }
+    }
+    $translated = 0;
+    foreach ($questions as $index => $question)
+    {
+      if (null === $question->getTranslateByLanguage($language))
+      {
+        $question->setCurrentLanguage($language);
+        $question->createNewTranslateByLanguage();
+        $this->questions->update($question->setQuestion($rows[$index]['question'])->setAnswer($rows[$index]['answer']));
+        ++$translated;
+      }
+    }
+
+    return $translated;
   }
 }

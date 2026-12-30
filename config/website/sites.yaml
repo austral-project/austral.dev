@@ -1,43 +1,63 @@
 # What the two sites share out of their sections (App\Website\SiteInstaller), created by app:sites:install, then changed in the back
-# office. content: file of the links of a navigation, or of the sections of a page (<content>.<language>.yaml).
+# office. The texts are given by language. content: file of the links of a navigation, or of the sections of a page
+# (<content>.<language>.yaml).
 sites:
   austral:
     logo: vendor/austral/design-bundle/public/images/logo-app.png
     navigations:
-      sites: { name: Autres sites d'Austral, content: navigation-austral }
-      footer: { name: Pied de page, content: navigation-austral-footer }
+      sites:
+        name: { fr: Autres sites d'Austral, en: Other Austral sites }
+        content: navigation-austral
+      footer:
+        name: { fr: Pied de page, en: Footer }
+        content: navigation-austral-footer
     pages:
       austral-homepage:
-        description: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site. Libre, sous licence MIT.
+        description:
+          fr: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site. Libre, sous licence MIT.
+          en: Austral adds a complete back office to a Symfony project, for a business application, a client area, a shop or a website. Open source, MIT license.
       austral-faq:
-        description: "Les réponses aux questions sur Austral : installation, contenus, sécurité, référencement, multi-sites, mise en ligne et évolution des projets."
+        description:
+          fr: "Les réponses aux questions sur Austral : installation, contenus, sécurité, référencement, multi-sites, mise en ligne et évolution des projets."
+          en: "Answers to the questions about Austral: installation, content, security, SEO, multiple sites, going live and keeping projects up to date."
       austral-sitemap:
-        name: Plan du site
+        name: { fr: Plan du site, en: Sitemap }
         content: sitemap
-        description: "Toutes les pages du site Austral : l'accueil et ses sections, les questions fréquentes, et les autres sites, dont la documentation."
+        description:
+          fr: "Toutes les pages du site Austral : l'accueil et ses sections, les questions fréquentes, et les autres sites, dont la documentation."
+          en: "Every page of the Austral site: the homepage and its sections, the frequent questions, and the other sites, including the documentation."
     errors:
-      error-404:
-        name: Page introuvable
-        h1: Cette page n'existe pas
-        summary: Son adresse a peut-être changé. Repartez de l'accueil, ou cherchez dans la documentation.
+      error-404: &error-404
+        name: { fr: Page introuvable, en: Page not found }
+        h1: { fr: Cette page n'existe pas, en: This page does not exist }
+        summary:
+          fr: Son adresse a peut-être changé. Repartez de l'accueil, ou cherchez dans la documentation.
+          en: Its address may have changed. Go back to the homepage, or search the documentation.
   documentation:
     logo: vendor/austral/design-bundle/public/images/logo-app.png
     navigations:
-      sites: { name: Autres sites d'Austral, content: navigation-documentation }
+      sites:
+        name: { fr: Autres sites d'Austral, en: Other Austral sites }
+        content: navigation-documentation
     pages:
       documentation-homepage:
-        h1: Documentation d'Austral
-        summary: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
-        description: "La documentation d'Austral, l'administration pour Symfony : installer un projet, écrire un premier module, et le détail de chaque bundle."
+        h1: { fr: Documentation d'Austral, en: Austral documentation }
+        summary: &documentation-summary
+          fr: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
+          en: Install a project, write your first module, then find the details of each bundle.
+        description:
+          fr: "La documentation d'Austral, l'administration pour Symfony : installer un projet, écrire un premier module, et le détail de chaque bundle."
+          en: "The documentation of Austral, the back office for Symfony: install a project, write your first module, and the details of each bundle."
       version-4-0:
-        h1: Documentation d'Austral 4.0
-        summary: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
+        h1: { fr: Documentation d'Austral 4.0, en: Austral 4.0 documentation }
+        summary: *documentation-summary
     errors:
-      error-404:
-        name: Page introuvable
-        h1: Cette page n'existe pas
-        summary: Son adresse a peut-être changé. Repartez de l'accueil, ou cherchez dans la documentation.
+      error-404: *error-404
 social_networks:
   github: { name: GitHub, picto: simple-icons/github, url: 'https://github.com/austral-project' }
 variables:
-  footer: { name: Texte du pied de page, text: 'Austral est libre, sous licence MIT. Créé par Matthieu Beurel.' }
+  footer:
+    name: Texte du pied de page
+    text:
+      fr: Austral est libre, sous licence MIT. Créé par Matthieu Beurel.
+      en: Austral is open source, under the MIT license. Created by Matthieu Beurel.
