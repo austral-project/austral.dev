@@ -39,6 +39,6 @@ npm-debug.log
 ###< austral/deploy ###
 
 ###> editors ###
-/.idea/
+.idea/
 /.vscode/
 ###< editors ###

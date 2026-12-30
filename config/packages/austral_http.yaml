@@ -36,3 +36,7 @@ austral_http:
 
     content_security_policy_report:
         log_level:          warning # channel austral_csp: keep it out of the alert handlers
+
+    # The file that closes the whole site (austral:http:close), in the folder shared by the php containers
+    maintenance:
+        closed_file:        '%kernel.share_dir%/austral-closed.json'

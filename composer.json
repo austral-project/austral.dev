@@ -47,7 +47,7 @@
         "austral/website-bundle": "^4.0",
         "austral/api-bundle": "^4.0",
         "doctrine/doctrine-migrations-bundle": "^3.4",
-        "league/commonmark": "^2.12.2",
+        "league/commonmark": "^2.7",
         "symfony/console": "7.4.*",
         "symfony/doctrine-messenger": "7.4.*",
         "symfony/dotenv": "7.4.*",
@@ -64,7 +64,10 @@
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
-        "phpunit/phpunit": "^11.5"
+        "phpunit/phpunit": "^11.5",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*",
+        "symfony/dom-crawler": "7.4.*"
     },
     "replace": {
         "symfony/polyfill-ctype": "*",

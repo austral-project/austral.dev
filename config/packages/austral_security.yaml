@@ -13,11 +13,16 @@ austral_security:
     # Two-factor authentication: "two_factor" in the firewall of security.yaml and, for the admin,
     # austral_admin.security.two_factor (README)
     two_factor:
-        issuer:             Austral Website         # name of the account in the authenticator application
+        issuer:             Austral                 # name of the account in the authenticator application
         # 32 random bytes in base64: openssl rand -base64 32. Losing it resets the two-factor authentication
         encryption_key:     '%env(default::AUSTRAL_TWO_FACTOR_KEY)%'
-        # methods:          [ totp, email ] # an authenticator application or a code by email, one by user
-        # required_roles:   [ ROLE_ADMIN_ACCESS ] # these users must enable it (role hierarchy included)
+        methods:            [ totp ]        # an authenticator application; "email" also exists, one by user
+        required_roles:     [ ROLE_ROOT ]   # these users must enable it, or add a passkey (role hierarchy included)
+
+    # Login with a passkey instead of the password, without two-factor code: "passkey" in the firewall of security.yaml
+    # (README). A passkey works on its host only; HTTPS is needed, except on localhost
+    passkey:
+        relying_party_name: Austral                 # name of the site shown by the browser
 
     # The login link is enabled by "login_link" in the firewall of security.yaml (and, for the admin, by
     # austral_admin.security.login_link)

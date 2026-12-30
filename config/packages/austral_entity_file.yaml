@@ -1,12 +1,13 @@
 # Every option has a default value in the bundle: uncomment what the project changes
-# austral_entity_file:
-    # Command that compresses the uploaded images (no compression when not set), and its options by tool
-    # compression:
-    #     command: ''
-    #     options:
-    #         webp:       { quality: 70 }
-    #         mozjpeg:    { quality: 70 }
-    #         oxipng:     { level: 1 }
+austral_entity_file:
+    # Service that compresses the uploaded images and creates their WebP version (image australproject/image-optimizer:sharp),
+    # e.g. api://image-optimizer:3000; no compression and no WebP version when the variable is empty
+    compression:
+        command:        '%env(default::AUSTRAL_IMAGE_OPTIMIZER)%'
+        options:
+            webp:       { quality: 70 }
+            mozjpeg:    { quality: 70 }
+            oxipng:     { level: 1 }
 
     # Croppers of the images, merged with the default ones (desktop, tablet, mobile)
     # cropper:
