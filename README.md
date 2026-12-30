@@ -1,5 +1,9 @@
 # austral.dev
 
+[![Image](https://github.com/austral-project/austral.dev/actions/workflows/image.yml/badge.svg?branch=4.x)](https://github.com/austral-project/austral.dev/actions/workflows/image.yml)
+[![Docker](https://img.shields.io/docker/v/australproject/website-php?label=docker&sort=semver)](https://hub.docker.com/r/australproject/website-php)
+[![PHP](https://img.shields.io/badge/php-%E2%89%A5%208.4-777bb4)](https://www.php.net/releases/8.4/)
+[![Symfony](https://img.shields.io/badge/symfony-7.4-black)](https://symfony.com/releases/7.4)
 [![License](https://img.shields.io/github/license/austral-project/austral.dev)](LICENSE)
 
 The websites of Austral, on one Symfony application with Austral 4: [austral.dev](https://austral.dev), the presentation of

@@ -246,7 +246,7 @@ Un utilisateur qui doit protéger son compte (`required_roles`) a le même choix
 
 ## Mon compte
 
-`/austral-admin/me` est ouverte à tous les administrateurs : nom, email, langue, thème clair ou sombre, mot de passe. Pour changer ses champs, étendez sa classe :
+`/austral-admin/me` est ouverte à tous les administrateurs : nom, email, langue, thème clair ou sombre, avatar (image ou couleur), mot de passe. Pour changer ses champs, étendez sa classe :
 
 ```php
 <?php

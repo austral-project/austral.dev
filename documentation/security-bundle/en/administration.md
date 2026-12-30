@@ -264,7 +264,9 @@ People choose their method in "My account". A root user can remove the one of an
 
 ## My account
 
-Any user of the back office opens `/me`, without a particular role, and only sees their account there: name, email, username, password, language and theme.
+Any user of the back office opens `/me`, without a particular role, and only sees their account there: name, email, username, password, language, theme and avatar.
+
+The avatar is a picture, cropped to a square. Without a picture, it shows the initials on the chosen color. An administrator also sets the picture and the color of another account, when creating it or from its record.
 
 Changing the email or the password asks for the current password. The email is protected because it receives the links and the codes.
 

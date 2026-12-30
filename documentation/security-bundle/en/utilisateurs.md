@@ -194,7 +194,7 @@ Then also adapt the key of `password_hashers`.
 | `firstname`, `lastname` | The name. `getInitial()` gives the initials |
 | `isActive`, `typeUser` | The state and the type of the account |
 | `language`, `interfaceTheme` | Language and theme of the back office |
-| `avatar`, `avatarColor` | An [image file](../../entity-file-bundle/en/champs-fichier.md) and a hexadecimal color (`#rgb` or `#rrggbb`). `setAvatarColor()` ignores any other value. No form of the bundle changes them |
+| `avatar`, `avatarColor` | An [image file](../../entity-file-bundle/en/champs-fichier.md) and a hexadecimal color (`#rgb` or `#rrggbb`). `setAvatarColor()` ignores any other value. They are changed in the back office, in ["My account"](administration.md#my-account) and in the record of an account |
 | `passwordReset…`, `twoFactor…` | Used by the bundle. Do not change them |
 
 The columns of the two-factor authentication exist even if it is not enabled.

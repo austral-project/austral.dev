@@ -264,7 +264,9 @@ Chacun choisit sa méthode dans « Mon compte ». Un root peut retirer celle d'u
 
 ## Mon compte
 
-Tout utilisateur de l'administration ouvre `/me`, sans rôle particulier, et n'y voit que son compte : nom, email, identifiant, mot de passe, langue et thème.
+Tout utilisateur de l'administration ouvre `/me`, sans rôle particulier, et n'y voit que son compte : nom, email, identifiant, mot de passe, langue, thème et avatar.
+
+L'avatar est une image, recadrée en carré. Sans image, il montre les initiales sur la couleur choisie. Un administrateur règle aussi l'image et la couleur d'un autre compte, à sa création ou depuis sa fiche.
 
 Changer l'email ou le mot de passe demande le mot de passe actuel. L'email est protégé car il reçoit les liens et les codes.
 

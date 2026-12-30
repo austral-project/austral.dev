@@ -194,7 +194,7 @@ Adaptez alors aussi la clé de `password_hashers`.
 | `firstname`, `lastname` | Le nom. `getInitial()` donne les initiales |
 | `isActive`, `typeUser` | L'état et le type du compte |
 | `language`, `interfaceTheme` | Langue et thème de l'administration |
-| `avatar`, `avatarColor` | Un [fichier image](../../entity-file-bundle/fr/champs-fichier.md) et une couleur hexadécimale (`#rgb` ou `#rrggbb`). `setAvatarColor()` ignore toute autre valeur. Aucun formulaire du bundle ne les modifie |
+| `avatar`, `avatarColor` | Un [fichier image](../../entity-file-bundle/fr/champs-fichier.md) et une couleur hexadécimale (`#rgb` ou `#rrggbb`). `setAvatarColor()` ignore toute autre valeur. Ils se changent dans l'administration, dans [« Mon compte »](administration.md#mon-compte) et dans la fiche d'un compte |
 | `passwordReset…`, `twoFactor…` | Utilisés par le bundle. Ne les modifiez pas |
 
 Les colonnes de la double authentification existent même si elle n'est pas activée.

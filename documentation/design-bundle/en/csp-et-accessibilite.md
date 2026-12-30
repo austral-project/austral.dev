@@ -6,16 +6,9 @@
 
 The bundle writes no script in the page and calls no external service. `script-src 'self'` and `font-src 'self'` are enough.
 
-However, some elements write a `style` attribute, which a strict CSP blocks:
+The components write no `style` attribute, which a strict CSP blocks: the color of an avatar, the proportions of an image and the colors of a switch or of a list of choices show without allowing anything.
 
-| Element | What is then missing |
-|---------|---------------------|
-| `Austral:Picture` | The proportions reserved for the image |
-| `Austral:Avatar` with `backgroundColor` | The background color |
-| Colors of a `SwitchColumn`, a `SwitchField` or a `ChoiceField` | These colors |
-| Text editor (`WysiwygField`) | A part of its display |
-
-The page remains usable. To allow them without opening the scripts nor the `<style>` tags, with http-bundle:
+Only the text editor (`WysiwygField`) writes some: a part of its display is then missing, but it remains usable. To allow them without opening the scripts nor the `<style>` tags, with http-bundle:
 
 ```yaml
 # config/packages/austral_http.yaml

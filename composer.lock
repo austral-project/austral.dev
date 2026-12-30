@@ -635,12 +635,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/design-bundle.git",
-                "reference": "0e8546db19de6659e4c55d05a9b95aa8fb37709c"
+                "reference": "8f980e7aae0d12cf8dbd967f1539ff29adb5289d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/0e8546db19de6659e4c55d05a9b95aa8fb37709c",
-                "reference": "0e8546db19de6659e4c55d05a9b95aa8fb37709c",
+                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/8f980e7aae0d12cf8dbd967f1539ff29adb5289d",
+                "reference": "8f980e7aae0d12cf8dbd967f1539ff29adb5289d",
                 "shasum": ""
             },
             "require": {
@@ -708,8 +708,8 @@
                 "issues": "https://github.com/austral-project/design-bundle/issues",
                 "source": "https://github.com/austral-project/design-bundle/tree/4.x"
             },
-            "time": "2026-12-29T15:47:05+00:00",
-            "published-time": "2026-12-29T15:47:12+00:00"
+            "time": "2026-12-30T08:23:29+00:00",
+            "published-time": "2026-12-30T08:23:36+00:00"
         },
         {
             "name": "austral/domain-bundle",
@@ -1843,12 +1843,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/notify-bundle.git",
-                "reference": "9813827d72c1736e14236d038759fefad9aeecb8"
+                "reference": "952b892ff999386b6b0b7542b3fd64bd4cc08b8f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/notify-bundle/zipball/9813827d72c1736e14236d038759fefad9aeecb8",
-                "reference": "9813827d72c1736e14236d038759fefad9aeecb8",
+                "url": "https://api.github.com/repos/austral-project/notify-bundle/zipball/952b892ff999386b6b0b7542b3fd64bd4cc08b8f",
+                "reference": "952b892ff999386b6b0b7542b3fd64bd4cc08b8f",
                 "shasum": ""
             },
             "require": {
@@ -1928,8 +1928,8 @@
                 "issues": "https://github.com/austral-project/notify-bundle/issues",
                 "source": "https://github.com/austral-project/notify-bundle/tree/4.x"
             },
-            "time": "2026-12-30T04:06:59+00:00",
-            "published-time": "2026-12-30T04:07:05+00:00"
+            "time": "2026-12-30T08:18:46+00:00",
+            "published-time": "2026-12-30T08:18:53+00:00"
         },
         {
             "name": "austral/security-bundle",
@@ -1937,12 +1937,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/security-bundle.git",
-                "reference": "b527446cd4d750028b7f23517af0ae5aa8687a74"
+                "reference": "5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/security-bundle/zipball/b527446cd4d750028b7f23517af0ae5aa8687a74",
-                "reference": "b527446cd4d750028b7f23517af0ae5aa8687a74",
+                "url": "https://api.github.com/repos/austral-project/security-bundle/zipball/5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e",
+                "reference": "5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e",
                 "shasum": ""
             },
             "require": {
@@ -2032,8 +2032,8 @@
                 "issues": "https://github.com/austral-project/security-bundle/issues",
                 "source": "https://github.com/austral-project/security-bundle/tree/4.x"
             },
-            "time": "2026-12-29T13:32:53+00:00",
-            "published-time": "2026-12-29T13:33:00+00:00"
+            "time": "2026-12-30T08:18:14+00:00",
+            "published-time": "2026-12-30T08:18:21+00:00"
         },
         {
             "name": "austral/seo-bundle",

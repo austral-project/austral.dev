@@ -5,7 +5,7 @@
         "symfony",
         "cms",
         "admin",
-        "skeleton",
+        "website",
         "project"
     ],
     "homepage": "https://austral.dev",
@@ -18,13 +18,13 @@
         },
         {
             "name": "Austral contributors",
-            "homepage": "https://github.com/austral-project/skeleton/graphs/contributors"
+            "homepage": "https://github.com/austral-project/austral.dev/graphs/contributors"
         }
     ],
     "support": {
-        "issues": "https://github.com/austral-project/skeleton/issues",
-        "source": "https://github.com/austral-project/skeleton",
-        "docs": "https://austral.dev",
+        "issues": "https://github.com/austral-project/austral.dev/issues",
+        "source": "https://github.com/austral-project/austral.dev",
+        "docs": "https://doc.austral.dev",
         "security": "https://github.com/austral-project/.github/blob/master/SECURITY.md"
     },
     "require": {

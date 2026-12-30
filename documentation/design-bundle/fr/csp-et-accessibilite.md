@@ -6,16 +6,9 @@
 
 Le bundle n'écrit aucun script dans la page et n'appelle aucun service extérieur. `script-src 'self'` et `font-src 'self'` suffisent.
 
-Certains éléments écrivent en revanche un attribut `style`, qu'une CSP stricte bloque :
+Les composants n'écrivent pas d'attribut `style`, qu'une CSP stricte bloque : la couleur d'un avatar, les proportions d'une image et les couleurs d'un interrupteur ou d'une liste de choix s'affichent sans rien autoriser.
 
-| Élément | Ce qui manque alors |
-|---------|---------------------|
-| `Austral:Picture` | Les proportions réservées à l'image |
-| `Austral:Avatar` avec `backgroundColor` | La couleur de fond |
-| Couleurs d'un `SwitchColumn`, d'un `SwitchField` ou d'un `ChoiceField` | Ces couleurs |
-| Éditeur de texte (`WysiwygField`) | Une partie de son affichage |
-
-La page reste utilisable. Pour les autoriser sans ouvrir les scripts ni les balises `<style>`, avec http-bundle :
+Seul l'éditeur de texte (`WysiwygField`) en écrit : une partie de son affichage manque alors, mais il reste utilisable. Pour les autoriser sans ouvrir les scripts ni les balises `<style>`, avec http-bundle :
 
 ```yaml
 # config/packages/austral_http.yaml

@@ -246,7 +246,7 @@ A user who must protect their account (`required_roles`) has the same choice in 
 
 ## My account
 
-`/austral-admin/me` is open to every administrator: name, email, language, light or dark theme, password. To change its fields, extend its class:
+`/austral-admin/me` is open to every administrator: name, email, language, light or dark theme, avatar (picture or color), password. To change its fields, extend its class:
 
 ```php
 <?php
