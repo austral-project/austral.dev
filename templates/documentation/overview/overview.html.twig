@@ -1,0 +1,28 @@
+{# Homepage, under the title of the page: the guides, then every bundle by category #}
+<div class="overview">
+  {% for guide in navigation.guides %}
+    <twig:Austral:Card class="overview-guide">
+      <twig:block name="header"><h2><a href="{{ austral_path(guide) }}">{{ guide.title|documentation_inline }}</a></h2></twig:block>
+      <twig:block name="content">
+        {% if guide.summary %}<twig:Austral:Text size="md" value="{{ guide.summary|e }}"/>{% endif %}
+        <ol>
+          {% for page in navigation.pagesOf(guide) %}
+            <li><twig:Austral:Button href="{{ austral_path(page) }}" theme="outline" size="sm" entitled="{{ loop.index }}. {{ page.title|replace({'`': ''}) }}"/></li>
+          {% endfor %}
+        </ol>
+      </twig:block>
+    </twig:Austral:Card>
+  {% endfor %}
+  {% for category, bundles in navigation.categories %}
+    <section class="overview-category">
+      <twig:Austral:Title htmlTag="h2" size="sm" value="{{ ('choices.bundle_category.' ~ category)|trans({}, 'austral')|e }}"/>
+      <twig:Austral:Tiles size="sm" theme="outline" tiles="{{ bundles|map(bundle => {
+        entitled: bundle.title|replace({'`': ''}),
+        text: bundle.summary,
+        translate: false,
+        url: austral_path(bundle),
+        picto: bundle.picto ?: 'austral-picto/package'
+      }) }}"/>
+    </section>
+  {% endfor %}
+</div>

@@ -1,0 +1,20 @@
+{# Footer: the sections of the homepage, the navigation "footer" (pages and other sites), then its name #}
+{% set entries = currentPage is defined ? website_menu(currentPage) : {} %}
+{% set homepage = currentPage.isHomepage ?? false ? '' : path('austral_website_homepage') %}
+<footer class="site-footer">
+  <div class="site-footer-links">
+    {# Module "Variables", key "footer": its text is already safe #}
+    <twig:Austral:Text size="sm" value="{{ website_variable('footer') }}" data-reveal="up"/>
+    {% if entries %}
+      <ul data-reveal="up">
+        {% for anchor, name in entries %}
+          <li><twig:Austral:Button href="{{ homepage }}#{{ anchor }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ name }}"/></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <ul data-reveal="up">
+      {{ include('design/site-links.html.twig', {navigation: 'footer'}) }}
+    </ul>
+  </div>
+  <p class="site-footer-name" aria-hidden="true" data-footer-name>Austral</p>
+</footer>

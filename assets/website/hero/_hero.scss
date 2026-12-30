@@ -1,0 +1,120 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(3.2rem, 5vw, 8rem);
+  min-height: min(89.6rem, calc(100vh - var(--header-height)));
+  padding: 4.8rem 0 9.6rem clamp(2rem, 4vw, 6.4rem);
+
+  .title-area .value {
+    --font-size: clamp(4rem, 5.1vw - 0.32rem, 8rem);
+    --font-line-height: 1.04;
+    --font-letter-spacing: -0.045em;
+
+    overflow-wrap: anywhere;
+  }
+
+  .code {
+    margin: 0;
+  }
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+
+  > .text-area {
+    --font-size: 1.8rem;
+    --font-color: var(--base-500);
+
+    max-width: 54.4rem;
+    margin: 2.8rem 0 3.2rem;
+  }
+}
+
+.hero-command {
+  max-width: 54.4rem;
+  margin-top: 3.2rem;
+}
+
+.hero-visual {
+  position: relative;
+
+  .capture {
+    position: relative;
+    width: 118%;
+    // The class in front of it stays on the screen
+    max-width: calc((100vh - 20.8rem) * 1.6);
+  }
+
+  .shape-long {
+    top: -34%;
+    left: 26%;
+    width: 34%;
+    height: 165%;
+  }
+
+  .shape-short {
+    bottom: -22%;
+    left: -9%;
+    width: 28%;
+  }
+}
+
+// The class, in front of the back office it gives
+.hero-code {
+  position: absolute;
+  bottom: -7.2rem;
+  left: -4rem;
+  max-width: calc(100% - 1.6rem);
+
+  pre {
+    padding: 2.24rem 2.8rem;
+    border-color: var(--content-text-color);
+    background: var(--neutral-light);
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 62rem) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 4rem 0 8rem;
+  }
+
+  .hero-text {
+    padding: 0 2rem;
+  }
+
+  .hero-visual {
+    margin: 8rem 0 0 2rem;
+
+    .capture {
+      width: 150%;
+      max-width: none;
+    }
+  }
+
+  .hero-code {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    max-width: none;
+    margin: -4.8rem 2rem 0 0;
+
+    pre {
+      padding: 1.6rem 2rem;
+      font-size: 1.2rem;
+    }
+  }
+}

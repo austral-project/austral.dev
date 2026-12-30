@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <twig:Austral:SeoHead />
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}{% endblock %}
+  </head>
+  <body{% block body_attributes %}{% endblock %}>
+    {# The links to another site open a new tab (App\Design\ExternalLinks) #}
+    {% apply external_links %}{% block body %}{% endblock %}{% endapply %}
+  </body>
+</html>

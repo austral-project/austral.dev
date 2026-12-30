@@ -1,0 +1,101 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.faq-tools {
+  margin-bottom: clamp(4.8rem, 6vw, 8rem);
+}
+
+.faq-search {
+  margin-bottom: 2.4rem;
+}
+
+.faq-categories ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-empty:not(:empty) {
+  margin: 3.2rem 0 0;
+}
+
+// The answers found are in the order of the page, already shown
+.faq.is-searched {
+  .faq-categories {
+    display: none;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.faq-group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: clamp(3.2rem, 5vw, 8rem);
+}
+
+.faq-group + .faq-group {
+  margin-top: clamp(4.8rem, 6vw, 8rem);
+}
+
+.faq-title .text-area {
+  --font-color: var(--base-500);
+
+  margin: 1.6rem 0;
+}
+
+.faq-title .title-area {
+  margin-bottom: 1.6rem;
+}
+
+.faq .card-area[hidden],
+.faq-group[hidden] {
+  display: none;
+}
+
+.faq-questions {
+  display: grid;
+  gap: 1.2rem;
+
+  h3 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 62rem) {
+  .faq-group {
+    display: block;
+  }
+
+  .faq-title {
+    margin-bottom: 2.4rem;
+  }
+}
+
+// Without JavaScript, the answers cannot be opened: they are shown
+@media (scripting: none) {
+  .faq .card-area.is-collapsible:not(.is-open) > .card-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    padding-bottom: var(--card-body-padding-bottom);
+  }
+
+  .faq .card-toggle {
+    display: none;
+  }
+}

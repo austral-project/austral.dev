@@ -1,0 +1,19 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.error-page {
+  padding-block: clamp(4.8rem, 10vw, 12rem);
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 3.2rem;
+  }
+}

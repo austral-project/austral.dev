@@ -1,0 +1,179 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.conversation-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.4rem, 4vw, 5.6rem);
+  padding: clamp(2.4rem, 4vw, 5.6rem);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  max-width: 85%;
+  padding: 1.28rem 1.84rem;
+  border-radius: 1.6rem;
+  background: var(--neutral-light);
+}
+
+.message-user {
+  align-self: flex-end;
+  background: var(--content-text-color);
+  color: var(--neutral-light);
+}
+
+// The three points of an answer being written (conversation.js)
+.message-assistant {
+  position: relative;
+}
+
+.is-writing {
+  color: transparent;
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 1.84rem;
+    width: 3.2rem;
+    height: 0.64rem;
+    background: radial-gradient(circle closest-side, var(--base-500) 95%, transparent) 0 0 / calc(100% / 3) 100%;
+    animation: message-writing 0.9s steps(4) infinite;
+    content: "";
+    translate: 0 -50%;
+  }
+}
+
+@keyframes message-writing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 -34% 0 0);
+  }
+}
+
+.message-tool {
+  padding: 0.16rem 1.84rem;
+  background: none;
+  color: var(--base-500);
+  overflow-wrap: anywhere;
+
+  code {
+    font-size: 1.3rem;
+  }
+}
+
+.conversation-page {
+  // The height of the page with its new block: nothing moves under it
+  display: grid;
+  align-content: center;
+  min-height: 44rem;
+}
+
+.builder-title {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+// The block of the AI: closed while the answer is being written
+.builder-block {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: 1.6rem 0 0.4rem;
+
+  > div {
+    min-height: 0;
+    overflow: clip;
+    padding: 1.6rem;
+    border: 2px solid var(--content-text-color);
+    border-radius: 0.8rem;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin: 0 0 1.2rem;
+  }
+
+  .status-area {
+    flex: none;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.3rem;
+  }
+
+  li span {
+    display: block;
+    height: 7.2rem;
+    margin-bottom: 0.6rem;
+    border-radius: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .builder-block {
+    transition: grid-template-rows 0.9s cubic-bezier(0.16, 1, 0.3, 1), margin 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+
+    li,
+    .status-area {
+      transition: opacity 0.5s, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @for $index from 1 through 3 {
+      li:nth-child(#{$index}) {
+        transition-delay: 0.3s + $index * 0.14s;
+      }
+    }
+
+    .status-area {
+      transition-delay: 0.9s;
+    }
+  }
+
+  .conversation-stage:has(.is-writing) .builder-block {
+    grid-template-rows: 0fr;
+    margin-block: 0;
+    opacity: 0;
+
+    > div {
+      padding-block: 0;
+    }
+
+    li,
+    .status-area {
+      opacity: 0;
+      translate: 0 2.4rem;
+    }
+  }
+}
+
+@media (max-width: 62rem) {
+  .conversation-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,49 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Short facts under a section
+.points {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem clamp(2.4rem, 3vw, 4.8rem);
+  margin: clamp(3.2rem, 4vw, 5.6rem) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-top: 2rem;
+    border-top: 1px solid var(--content-border-color);
+  }
+
+  .title-area .value {
+    --font-weight: 600;
+  }
+
+  .text-area {
+    --font-color: var(--base-500);
+
+    margin-top: 0.8rem;
+  }
+}
+
+.section-link {
+  margin-top: 3.2rem;
+}
+
+@media (max-width: 62rem) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,6 @@
+{# The files followed by a team #}
+<ul>
+  {% for state, color in { open: 'info', review: 'warning', closed: 'success' } %}
+    <li>{{ ('website.scene.cases.' ~ state ~ '.title')|trans({}, 'austral') }}<twig:Austral:Status status="{{ color }}" value="{{ ('website.scene.cases.' ~ state ~ '.status')|trans({}, 'austral') }}"/></li>
+  {% endfor %}
+</ul>

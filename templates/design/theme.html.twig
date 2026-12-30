@@ -1,0 +1,10 @@
+{# First element of the body: the page is never shown in the wrong theme. The classes are those of the design system: "dark", and
+   "auto" when the theme is the one of the system. Then changed by assets/design/theme/theme.js #}
+<script nonce="{{ austral_csp_nonce() }}">
+  (() => {
+    let theme = null;
+    try { theme = localStorage.getItem("austral-theme"); } catch (error) {}
+    document.body.classList.toggle("auto", !theme);
+    document.body.classList.toggle("dark", theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+  })();
+</script>

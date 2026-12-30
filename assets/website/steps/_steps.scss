@@ -1,0 +1,80 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  margin-bottom: 8rem;
+
+  .title-area .value {
+    --font-size: clamp(2.4rem, 1.76rem + 0.9vw, 3.2rem);
+  }
+
+  .text-area {
+    --font-color: var(--base-500);
+
+    max-width: 54.4rem;
+    margin-top: 1rem;
+  }
+
+  .code {
+    margin: 2.4rem 0;
+  }
+
+  pre {
+    font-size: 1.3rem;
+  }
+}
+
+.step-capture {
+  padding: clamp(2rem, 3vw, 4.8rem);
+}
+
+// Set by steps.js on large screens
+.is-staged {
+  // The last step already leaves an empty space
+  padding-bottom: 3.2rem;
+
+  .steps-body {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: clamp(3.2rem, 4vw, 6.4rem);
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-height));
+    margin: 0;
+  }
+
+  .steps-stage {
+    position: sticky;
+    top: var(--header-height);
+    display: grid;
+    align-items: center;
+    align-self: start;
+    height: calc(100vh - var(--header-height));
+    padding: 3.2rem 0;
+
+    > * {
+      display: grid;
+      grid-area: 1 / 1;
+      align-items: center;
+      height: 100%;
+      max-height: 54.4rem;
+      overflow: clip;
+    }
+  }
+}

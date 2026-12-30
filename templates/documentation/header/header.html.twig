@@ -1,0 +1,15 @@
+{# Header: the logo, the search and the links to the other sites of Austral #}
+<header class="header">
+  {{ include('design/header-button.html.twig', {label: 'documentation.menu.entitled'|trans({}, 'austral'), icon: 'austral-picto/menu', options: {class: 'header-menu', 'aria-controls': 'menu', 'aria-expanded': 'false', 'data-menu-toggle': ''}}) }}
+  <a class="header-logo" href="{{ path('austral_website_homepage') }}">
+    {{ include('documentation/picto/logo.svg.twig') }}
+    <span>Austral <span class="header-site">Docs</span></span>
+  </a>
+  <twig:Austral:Tag class="header-version" size="sm" value="{{ documentation_version }}"/>
+  {# A link to the page of the search: it opens the modal with JavaScript #}
+  <twig:Austral:Button class="header-search" href="{{ path('app_documentation_search') }}" theme="outline" size="sm" align="extended" entitled="{{ 'documentation.search.placeholder'|trans({}, 'austral') }}" additional="Ctrl K" aria-haspopup="dialog" data-modal-open="search">
+    <twig:block name="picto"><twig:Austral:Picto name="austral-picto/search" theme="fill" size="sm"/></twig:block>
+  </twig:Austral:Button>
+  {{ include('documentation/links/links.html.twig') }}
+  {{ include('design/header-button.html.twig', {label: 'documentation.theme'|trans({}, 'austral'), icon: 'austral-picto/moon1', options: {'data-theme-toggle': ''}}) }}
+</header>

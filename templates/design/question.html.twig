@@ -1,0 +1,21 @@
+{# A question and its answer, closed at first: id, question, bundles (true: links to its bundles when it has no page), reveal (its
+   movement, on austral.dev) #}
+{% set answer = question.answer|austral_content_block_wysiwyg %}
+{% set documents = question.pages|length ? question.pages : (bundles ?? false ? question.bundles : []) %}
+<twig:Austral:Card id="{{ id }}" collapsible="{{ true }}" open="{{ false }}" toggleLabel="{{ question.question }}" :data-reveal="reveal ?? null">
+  <twig:block name="header"><h3>{{ question.question }}</h3></twig:block>
+  <twig:block name="content">
+    <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ answer }}"/>
+    {% if documents|length %}
+      <div class="question-documents">
+        <span>{{ 'website.faq.documentation'|trans({}, 'austral') }}</span>
+        {% for document in documents %}
+          {% set url = documentation_url(document) %}
+          <twig:Austral:Button href="{{ url }}" theme="link" size="sm" entitled="{{ document.title|replace({'`': ''}) }}">
+            <twig:block name="pictoRight"><twig:Austral:Picto name="{{ is_external_link(url) ? 'austral-picto/arrow-rightup' : 'austral-picto/arrow-right' }}" theme="fill" size="sm"/></twig:block>
+          </twig:Austral:Button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </twig:block>
+</twig:Austral:Card>

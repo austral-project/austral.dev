@@ -1,0 +1,7 @@
+{# The same page in several languages, each one with its status #}
+<p><strong>{{ 'website.scene.languages.title'|trans({}, 'austral') }}</strong></p>
+<div>
+  {% for language, state in { FR: 'published', EN: 'published', ES: 'draft' } %}
+    <twig:Austral:LabeledStatus label="{{ language }}"><twig:Austral:Status status="{{ state == 'published' ? 'success' : 'neutral' }}" value="{{ ('website.scene.languages.' ~ state)|trans({}, 'austral') }}"/></twig:Austral:LabeledStatus>
+  {% endfor %}
+</div>

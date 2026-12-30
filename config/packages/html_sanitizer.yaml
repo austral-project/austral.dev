@@ -1,0 +1,41 @@
+# HTML of the wysiwyg texts (austral_content_block.wysiwyg.sanitizer): the tags of entity-bundle, with <code> and the
+# tables of the documentation
+framework:
+    html_sanitizer:
+        sanitizers:
+            content:
+                allow_elements:
+                    p: []
+                    br: []
+                    strong: []
+                    b: []
+                    em: []
+                    i: []
+                    u: []
+                    s: []
+                    code: []
+                    h1: []
+                    h2: []
+                    h3: []
+                    h4: []
+                    h5: []
+                    h6: []
+                    ul: []
+                    ol: []
+                    li: []
+                    table: []
+                    thead: []
+                    tbody: []
+                    tr: []
+                    th: []
+                    td: []
+                    blockquote: []
+                    q: []
+                    div: [ class ]
+                    span: [ class ]
+                    a: [ href, title, target, rel ]
+                    img: [ src, alt, width, height, loading ]
+                allow_relative_links: true
+                allow_relative_medias: true
+                allowed_link_schemes: [ http, https, mailto, tel ]
+                max_input_length: -1

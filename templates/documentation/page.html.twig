@@ -1,0 +1,35 @@
+{# Pages of doc.austral.dev: a bundle or a page of the documentation, or a page of the site (the overview) #}
+{% extends 'documentation/layout.html.twig' %}
+
+{% set is_document = currentPage.folder is defined %}
+{% set content = austral_content_block(currentPage)|documentation_content %}
+{% set questions = currentPage.package is defined ? documentation_faq(currentPage) : [] %}
+{% set items = currentPage.package is defined ? roadmap(currentPage) : (is_document or currentPage.keyname starts with 'error' ? [] : roadmap()) %}
+{% set titles = content.titles
+  |merge(items ? [{tag: 'h2', anchor: 'a-venir', title: 'documentation.roadmap.title'|trans({}, 'austral')}] : [])
+  |merge(questions ? [{tag: 'h2', anchor: 'faq', title: 'documentation.faq'|trans({}, 'austral')}] : []) %}
+
+{% block content %}
+  {% if is_document %}
+    <article class="document">
+      {{ include('documentation/document-header/document-header.html.twig') }}
+      {{ content.html|raw }}
+      {{ items ? include('documentation/roadmap/roadmap.html.twig', {items: items, anchor: 'a-venir'}) }}
+      {{ questions ? include('documentation/faq/faq.html.twig', {questions: questions, anchor: 'faq'}) }}
+    </article>
+    {{ documentation_pager(currentPage) }}
+  {% elseif currentPage.keyname starts with 'error' %}
+    {{ include('design/error.html.twig') }}
+  {% else %}
+    <twig:Austral:Title class="overview-header" htmlTag="h1" size="xl" value="{{ currentPage.refH1OrDefault|e }}" text="{{ currentPage.summary|e }}"/>
+    {% if content.html|striptags|trim %}
+      <div class="document">{{ content.html|raw }}</div>
+    {% endif %}
+    {{ documentation_overview() }}
+    {{ items ? include('documentation/roadmap/roadmap.html.twig', {items: items, anchor: 'a-venir'}) }}
+  {% endif %}
+{% endblock %}
+
+{% block summary %}
+  {{ is_document ? include('documentation/summary/summary.html.twig', {titles: titles}) }}
+{% endblock %}

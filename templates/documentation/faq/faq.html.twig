@@ -1,0 +1,7 @@
+{# Questions of the module FAQ linked to this bundle, at the end of its first page #}
+<section class="document-faq">
+  <twig:Austral:Title class="documentation-title" htmlTag="h2" size="md" id="{{ anchor }}" value="{{ 'documentation.faq'|trans({}, 'austral') }}"/>
+  {% for question in questions %}
+    {{ include('design/question.html.twig', {question: question, id: anchor ~ '-' ~ loop.index}) }}
+  {% endfor %}
+</section>

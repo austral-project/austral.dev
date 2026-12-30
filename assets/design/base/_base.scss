@@ -1,0 +1,187 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-root);
+  scroll-padding-top: calc(var(--header-height) + 2.4rem);
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  // Read by the classes of the texts of the design system
+  --font-color: var(--content-text-color);
+
+  margin: 0;
+  background: var(--neutral-light);
+  color: var(--content-text-color);
+  font: 400 var(--fonts-font-1-md-size)/var(--fonts-font-1-md-line-height) var(--fonts-font-1-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+.title .value {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.text-area {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--color-2-500);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-code);
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-2-500);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// A link of a site is as wide as its text, and the names (bundles, pages) are not in capitals: only the actions are
+.button.theme-link {
+  --button-min-width: auto;
+}
+
+// On a small screen, or with more space between the letters, the text of a link goes to the next line (the margin of the links
+// of a section is negative)
+@media (max-width: 40rem) {
+  main .button.theme-link,
+  .site-footer .button.theme-link {
+    max-width: calc(100% + 0.5rem);
+    height: auto;
+    min-height: var(--button-height);
+
+    .entitled {
+      overflow-wrap: anywhere;
+      text-align: left;
+      text-wrap: wrap;
+    }
+  }
+}
+
+.menu,
+.summary,
+.pager,
+.bundles,
+.overview-guide,
+.breadcrumb-container {
+  .button,
+  .button .entitled {
+    text-transform: none;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-md);
+  background: var(--color-2-500);
+  color: var(--neutral-light);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+// A page is loaded in AJAX (module ReloadTrigger of the design system): the content waits, a line moves at the top
+#content {
+  transition: opacity 0.2s;
+}
+
+body.load {
+  cursor: progress;
+
+  #content {
+    opacity: 0.4;
+  }
+
+  &::before {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-2-500);
+    animation: page-load 1.2s ease-in-out infinite;
+    content: "";
+    transform-origin: 0 50%;
+  }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@keyframes page-load {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1 1;
+  }
+}

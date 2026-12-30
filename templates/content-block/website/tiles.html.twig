@@ -1,0 +1,18 @@
+{# Short texts on tiles, each one with a small scene of the back office #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <ul class="tiles">
+    {% for tile in values.tiles %}
+      <li class="tile color-{{ tile.color.value ?? 'none' }}" data-reveal="up">
+        {% if tile.scene %}
+          <div class="scene scene-{{ tile.scene.value }}" aria-hidden="true" inert>{{ include('website/scene/' ~ tile.scene.value ~ '.html.twig') }}</div>
+        {% endif %}
+        <div class="tile-text">
+          <twig:Austral:Title htmlTag="h3" size="md" value="{{ tile.title|e }}"/>
+          {% if tile.text %}<twig:Austral:Text size="md" value="{{ tile.text|e }}"/>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,2 @@
+{# The renders in the cache: only those of the content that changes are done again #}
+{% for index in 1..28 %}<span{% if index in [11, 12, 18, 19] %} class="is-changed"{% endif %}></span>{% endfor %}

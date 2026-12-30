@@ -1,0 +1,28 @@
+{# Every bundle by category, on austral.dev, with its version in the color of its last build #}
+{% set builds = statuses|filter(status => status.isBuildSuccessful is not null) %}
+{% if builds %}
+  {% set successes = builds|filter(status => status.isBuildSuccessful)|length %}
+  <p class="bundles-builds" data-reveal="up">
+    <twig:Austral:Status status="{{ successes == builds|length ? 'success' : 'warning' }}" value="{{ 'documentation.status.builds'|trans({'%count%': successes, '%total%': builds|length}, 'austral') }}"/>
+  </p>
+{% endif %}
+<dl class="bundles" data-reveal="rows">
+  {% for category, bundles in navigation.categories %}
+    <div>
+      <dt>{{ ('choices.bundle_category.' ~ category)|trans({}, 'austral') }}</dt>
+      <dd>
+        {% for bundle in bundles %}
+          {% set status = statuses[bundle.keyname] ?? null %}
+          <span class="bundle">
+            <twig:Austral:Button href="{{ documentation_url(bundle) }}" theme="link" size="md" entitled="{{ bundle.title|replace({'`': ''}) }}"/>
+            {% if status and status.version %}
+              {% set build = status.isBuildSuccessful is null ? '' : (status.isBuildSuccessful ? 'documentation.status.build_success' : 'documentation.status.build_failure')|trans({}, 'austral') %}
+              <twig:Austral:Status status="{{ status.isBuildSuccessful is null ? 'neutral' : (status.isBuildSuccessful ? 'success' : 'error') }}" value="{{ status.version }}" title="{{ build }}"/>
+              {% if build %}<span class="visually-hidden">{{ build }}</span>{% endif %}
+            {% endif %}
+          </span>
+        {% endfor %}
+      </dd>
+    </div>
+  {% endfor %}
+</dl>

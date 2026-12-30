@@ -1,0 +1,9 @@
+{# Search, opened by assets/documentation/search/search.js; without JavaScript, the button of the header goes to its page #}
+<twig:Austral:Modal modalId="search" theme="center" classValue="search" hasLoader="{{ false }}" aria-label="{{ 'documentation.search.entitled'|trans({}, 'austral') }}" data-search-url="{{ path('app_documentation_search') }}">
+  <twig:block name="content">
+    {{ include('documentation/search/field.html.twig', {search_field: {id: 'search-modal', value: '', options: {'data-search-input': '', 'data-modal-autofocus': ''}}}) }}
+    {# Number of results or message, for the screen readers #}
+    <p class="visually-hidden" role="status" data-search-status data-text="{{ 'documentation.search.count'|trans({}, 'austral') }}"></p>
+    <div class="search-results" data-search-results data-search-error="{{ 'documentation.search.error'|trans({}, 'austral') }}"></div>
+  </twig:block>
+</twig:Austral:Modal>

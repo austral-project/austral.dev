@@ -1,0 +1,21 @@
+{# Header: the sections of the page, then the other sites of Austral #}
+{% set entries = currentPage is defined ? website_menu(currentPage) : {} %}
+{% set homepage = currentPage.isHomepage ?? false ? '' : path('austral_website_homepage') %}
+<header class="site-header" data-site-header>
+  <a class="site-logo" href="{{ path('austral_website_homepage') }}">
+    {{ include('documentation/picto/logo.svg.twig') }}
+    <span>Austral</span>
+  </a>
+  {{ include('design/header-button.html.twig', {label: 'documentation.menu.entitled'|trans({}, 'austral'), icon: 'austral-picto/menu', options: {class: 'site-menu-toggle', 'aria-controls': 'site-menu', 'aria-expanded': 'false', 'data-menu-toggle': ''}}) }}
+  <nav class="site-menu" id="site-menu" aria-label="{{ 'documentation.menu.entitled'|trans({}, 'austral') }}" data-menu>
+    <ul>
+      {% for anchor, name in entries %}
+        <li><twig:Austral:Button href="{{ homepage }}#{{ anchor }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ name }}"></twig:Austral:Button></li>
+      {% endfor %}
+    </ul>
+    <ul class="site-menu-sites">
+      {{ include('design/site-links.html.twig') }}
+    </ul>
+  </nav>
+  {{ include('design/header-button.html.twig', {label: 'documentation.theme'|trans({}, 'austral'), icon: 'austral-picto/moon1', options: {'data-theme-toggle': ''}}) }}
+</header>

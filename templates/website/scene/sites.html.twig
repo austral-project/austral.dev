@@ -1,0 +1,6 @@
+{# Several sites on the same installation #}
+<ul>
+  {% for host, state in { 'www.example.com': 'online', 'blog.example.com': 'online', 'preprod.example.com': 'preview' } %}
+    <li><code>{{ host }}</code><twig:Austral:Status status="{{ state == 'online' ? 'success' : 'warning' }}" value="{{ ('website.scene.sites.' ~ state)|trans({}, 'austral') }}"/></li>
+  {% endfor %}
+</ul>

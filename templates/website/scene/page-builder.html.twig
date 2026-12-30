@@ -1,0 +1,18 @@
+{# A page of the site: the block added by the AI opens when its answer is written (_conversation.scss) #}
+{% set texts = 'website.scene.page_builder.' %}
+<div class="browser">
+  <p class="browser-bar"><span></span><span></span><span></span><code>www.example.com</code></p>
+  <div class="browser-page">
+    <strong class="builder-title">{{ (texts ~ 'title')|trans({}, 'austral') }}</strong>
+    <span class="scene-line"></span><span class="scene-line"></span>
+    <div class="builder-block"><div>
+      <p><strong>{{ (texts ~ 'block')|trans({}, 'austral') }}</strong><twig:Austral:Status status="success" value="{{ (texts ~ 'added')|trans({}, 'austral') }}"/></p>
+      <ul>
+        {% for color in ['pink', 'yellow', 'green'] %}
+          <li><span class="color-{{ color }}"></span>{{ (texts ~ 'item_' ~ loop.index)|trans({}, 'austral') }}</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+    <span class="scene-line"></span><span class="scene-line"></span>
+  </div>
+</div>

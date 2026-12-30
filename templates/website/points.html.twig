@@ -1,0 +1,11 @@
+{# Short facts under a section: points (rows of a list, title and text) #}
+{% if points %}
+  <ul class="points">
+    {% for point in points %}
+      <li data-reveal="up">
+        <twig:Austral:Title htmlTag="h3" size="xs" value="{{ point.title|e }}"/>
+        {% if point.text %}<twig:Austral:Text size="md" value="{{ point.text|e }}"/>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

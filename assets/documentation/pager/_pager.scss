@@ -1,0 +1,29 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 6.4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--content-border-color);
+}
+
+.pager-label {
+  display: block;
+  padding: 0 0.5rem;
+  color: var(--base-500);
+  font-size: var(--fonts-font-1-xs-size);
+}
+
+.pager-next {
+  margin-left: auto;
+  text-align: right;
+}

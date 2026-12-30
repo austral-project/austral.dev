@@ -1,0 +1,70 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The largest titles of the page
+:root {
+  --fonts-font-1-3xl-size: clamp(3.4rem, 1.92rem + 3vw, 6.8rem);
+  --fonts-font-1-3xl-line-height: 1.1;
+  --fonts-font-1-3xl-letter-spacing: -0.035em;
+}
+
+main {
+  overflow-x: clip;
+}
+
+.section {
+  max-width: 140.8rem;
+  margin: 0 auto;
+  padding: clamp(7.2rem, 9vw, 14.4rem) clamp(2rem, 4vw, 6.4rem);
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+// The text of a link is aligned with the texts above it
+.section .button.theme-link {
+  margin-left: -0.5rem;
+}
+
+.section-heading {
+  max-width: 70.4rem;
+  margin-bottom: clamp(3.2rem, 4vw, 5.6rem);
+
+  .text-area {
+    --font-size: 1.8rem;
+    --font-color: var(--base-500);
+
+    max-width: 57.6rem;
+    margin-top: 2rem;
+  }
+}
+
+.capture {
+  display: block;
+  border: 1px solid var(--content-border-color);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Only the capture of the current theme is displayed
+body:not(.dark) .capture-themes img:last-child,
+.dark .capture-themes img:first-child {
+  display: none;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}

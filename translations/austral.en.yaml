@@ -1,0 +1,151 @@
+# Translations of the project (domain austral).
+pages:
+  names:
+    documentation: { singular: Documentation, plural: Documentation }
+    documentationBundle: { singular: Bundle, plural: Bundles }
+    documentationPage: { singular: Page of the documentation, plural: Pages of the documentation }
+    faq: { singular: FAQ, plural: FAQ }
+    faqQuestion: { singular: Question, plural: Questions }
+    faqCategory: { singular: Category, plural: Categories }
+    roadmap: { singular: Item to come, plural: Roadmap }
+
+fields:
+  title: { entitled: Title }
+  summary: { entitled: Summary, information: "Under the name of the bundle or of the guide, on the homepage of the documentation. In the search engines, it is followed by the start of the text of the page." }
+  package: { entitled: Composer package }
+  repositoryUrl: { entitled: URL of the repository }
+  category: { entitled: Category }
+  bundle: { entitled: Bundle }
+  position: { entitled: Position }
+  keyname:
+    information: Name of the folder of the Markdown files (admin-bundle). It does not change afterwards.
+  documentationParent:
+    information: First page of a guide. Without bundle nor parent, the page starts a new guide.
+  question: { entitled: Question }
+  bundles:
+    entitled: Bundles
+    information: The question is shown at the end of their documentation.
+  pages:
+    entitled: Pages of the documentation
+    information: Those that detail the answer, linked under it. Without page, the link goes to the bundles.
+  answer: { entitled: Answer }
+  text: { entitled: Text }
+  status: { entitled: Status }
+  isHighlighted: { entitled: "On the homepage" }
+  isPublished: { entitled: Published }
+
+fieldset:
+  documentation: Documentation of the bundles
+
+choices:
+  roadmap_status:
+    in_progress: In progress
+    planned: Planned
+    considered: "Under consideration"
+  bundle_category:
+    base: Core
+    data: Data
+    interface: Interface
+    service: Services
+    admin: Back office
+    website: Publishing
+    development: Development
+
+errors:
+  documentation_folder: Lowercase letters, digits and dashes only.
+
+documentation:
+  skip: Skip to the content
+  menu: { entitled: Menu, guides: Guides }
+  theme: Change the theme, light or dark
+  breadcrumb: Breadcrumb
+  repository: View on GitHub
+  summary: On this page
+  code: { entitled: Code sample, copy: Copy, copied: Copied }
+  table: Table
+  pager: { entitled: Nearby pages, previous: Previous, next: Next }
+  roadmap:
+    title: To come
+    text: These features do not exist yet. Their order and their content can change.
+  faq: Frequent questions
+  status:
+    build: Build
+    success: Passing
+    failure: Failing
+    build_success: Last build passing
+    build_failure: Last build failing
+    builds: "Builds passing: %count% of %total%"
+    version: Version
+    php: PHP
+    symfony: Symfony
+    license: License
+    downloads: Installations
+  search:
+    entitled: Search
+    placeholder: Search the documentation
+    submit: Search
+    close: Close
+    count: "Results: %count%"
+    empty: No result for "%query%". Try a single word, or the name of a class.
+    error: The search does not answer. Try again in a moment.
+
+json_ld:
+  types:
+    tech_article: TechArticle (page of a documentation)
+    software_source_code: SoftwareSourceCode (source code)
+  properties:
+    about_name: "Code described: name"
+    about_codeRepository: "Code described: repository"
+    codeRepository: Repository of the code
+    programmingLanguage: Language
+    runtimePlatform: Minimal version
+  variables:
+    site:
+      questions: Frequent questions
+
+design:
+  new_tab: new tab
+
+website:
+  faq:
+    title: Frequent questions
+    other: Other questions
+    categories: Categories
+    search: Search a question
+    count: "Questions found: %count%"
+    empty: No question has these words. Try one word, or search the documentation.
+    documentation: Read in the documentation
+  compare: Show more or less of the second capture
+  error: { homepage: Back to the homepage, documentation: Read the documentation }
+  sitemap: { homepage: Homepage, pages: Pages of the site, sites: Other sites }
+  scene:
+    rights: { recipes: Recipes, pages: Pages, users: Users }
+    trash: { first: Apple pie, restored: Pumpkin soup, last: Sourdough bread, status: Restored }
+    activity: { published: Camille published a recipe, changed: Louis changed a page, deleted: Camille deleted a menu }
+    errors: { count: 24 times }
+    cases:
+      open: { title: File 2031, status: In progress }
+      review: { title: File 2032, status: To validate }
+      closed: { title: File 2033, status: Closed }
+    clients: { name: Client %name%, accounts: "%count% accounts" }
+    order: { title: Order 1024, status: Paid }
+    email: { subject: Your recipe is online, status: Sent }
+    live: { message: Camille and Louis are on this form }
+    sites: { online: Online, preview: Staging }
+    languages: { title: Our story, published: Published, draft: Draft }
+    password: { title: This page is protected }
+    robots: { search: Search and citation, training: Training, allowed: Allowed, refused: Refused }
+    maintenance: { visitors: Visitors, you: You, waiting: Waiting page, site: Site open }
+    page_builder: { title: Our recipes, block: Christmas desserts, added: Added by the AI, item_1: Yule log, item_2: Gingerbread, item_3: Shortbread }
+    login: { methods: Way to log in to show, passkey: Touch the sensor, scan: Scan with your phone, number: Which number do you see?, code: Enter your code, mail: Your login code, done: Welcome Camille }
+    api: { admin: Back office, field: Title, title: Winter recipes, before: Autumn recipes, save: Save, fronts: Example of code to show }
+
+# Names of the renders of the documentation on the page of the caches of cache-bundle
+cache:
+  types:
+    documentation_menu: "Documentation: menu"
+    documentation_pager: "Documentation: previous and next page"
+    documentation_overview: "Documentation: homepage"
+    documentation_bundles: "Site: list of the bundles"
+    documentation_search: "Documentation: search"
+    documentation_excerpt: "Documentation: summaries of the pages"

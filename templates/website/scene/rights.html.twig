@@ -1,0 +1,10 @@
+{# The rights of a role #}
+<ul>
+  {% for module, right in { recipes: true, pages: true, users: false } %}
+    <li>{{ ('website.scene.rights.' ~ module)|trans({}, 'austral') }}
+      <twig:Austral:Form:Row typeField="toggle" name="{{ module }}">
+        <twig:block name="field"><twig:Austral:Form:Fields:Toggle id="scene-{{ module }}" name="{{ module }}" type="checkbox" value="1" checked="{{ right }}"/></twig:block>
+      </twig:Austral:Form:Row>
+    </li>
+  {% endfor %}
+</ul>

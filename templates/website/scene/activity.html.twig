@@ -1,0 +1,6 @@
+{# The last actions #}
+<ul>
+  {% for action, time in { published: '10:42', changed: '10:38', deleted: '09:15' } %}
+    <li>{{ ('website.scene.activity.' ~ action)|trans({}, 'austral') }}<twig:Austral:Tag size="sm" value="{{ time }}"/></li>
+  {% endfor %}
+</ul>

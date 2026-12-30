@@ -1,0 +1,83 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.terminal {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  gap: clamp(3.2rem, 5vw, 8rem);
+
+  .text-area {
+    --font-color: var(--base-500);
+
+    margin-bottom: 1.6rem;
+  }
+
+  .code {
+    margin: 0;
+  }
+
+  pre {
+    padding: 2.4rem 2.8rem;
+    background: var(--neutral-light);
+  }
+}
+
+.terminal-text .title-area {
+  margin-bottom: 2.4rem;
+
+  .value {
+    --font-size: clamp(3.2rem, 1.92rem + 1.9vw, 4.6rem);
+    --font-line-height: 1.1;
+    --font-letter-spacing: -0.035em;
+  }
+}
+
+.terminal-visual {
+  padding: clamp(2rem, 4vw, 5.6rem);
+}
+
+.terminal-files {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-width: 0;
+    padding: 1.12rem 1.6rem;
+    border-radius: 0.6rem;
+    background: var(--neutral-light);
+  }
+
+  .picto {
+    display: flex;
+    flex: none;
+  }
+
+  code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 62rem) {
+  .terminal {
+    display: block;
+  }
+
+  .terminal-visual {
+    margin-top: 3.2rem;
+  }
+}

@@ -1,0 +1,67 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.bundles-builds {
+  margin: 0 0 3.2rem;
+}
+
+.bundles {
+  margin: 0;
+
+  > div {
+    --line: 1;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(12.8rem, 1fr) 3fr;
+    gap: 0.8rem 3.2rem;
+    align-items: baseline;
+    padding: 2.56rem 0;
+
+    // Drawn by reveal.js
+    &::before {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--content-border-color);
+      content: "";
+      scale: var(--line) 1;
+      transform-origin: 0 50%;
+    }
+  }
+
+  dt {
+    color: var(--base-500);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 3.6rem;
+    margin: 0;
+  }
+
+  .bundle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .button {
+    --button-lg-font-size: clamp(1.8rem, 1.52rem + 0.55vw, 2.4rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .bundles > div {
+    grid-template-columns: 1fr;
+  }
+}

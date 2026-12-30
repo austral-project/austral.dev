@@ -1,0 +1,21 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Styles of doc.austral.dev, on the variables and the components of the design system
+@use "../design/design";
+@use "layout/layout";
+@use "header/header";
+@use "links/links";
+@use "menu/menu";
+@use "summary/summary";
+@use "document/document";
+@use "code/code";
+@use "pager/pager";
+@use "overview/overview";
+@use "search/search";

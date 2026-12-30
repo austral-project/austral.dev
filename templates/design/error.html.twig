@@ -1,0 +1,8 @@
+{# Error page of a site (a page "error-404"): its title, its summary, then the ways out. link: the homepage by default #}
+<div class="error-page">
+  <twig:Austral:Title htmlTag="h1" size="xl" value="{{ currentPage.refH1OrDefault|e }}" text="{{ currentPage.summary|e }}"/>
+  <div class="buttons">
+    <twig:Austral:Button href="{{ path('austral_website_homepage') }}" theme="solid" size="md" entitled="{{ 'website.error.homepage'|trans({}, 'austral') }}"/>
+    <twig:Austral:Button href="{{ documentation_url() }}" theme="outline" size="md" entitled="{{ 'website.error.documentation'|trans({}, 'austral') }}"/>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+# First content of the page of the FAQ in French (App\Website\ContentInstaller): its title is the one of the page.
+- component: site-faq
+  anchor: toutes-les-questions
+  values:
+    scope: all

@@ -1,0 +1,87 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.layout {
+  display: grid;
+  grid-template-columns: 28rem minmax(0, 1fr) 22.4rem;
+  gap: 5.6rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+}
+
+.layout-menu,
+.layout-summary {
+  position: sticky;
+  top: var(--header-height);
+  align-self: start;
+  max-height: calc(100vh - var(--header-height));
+  padding: 3.2rem 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.layout-menu
+{
+  border-right: 1px solid var(--content-border-color);
+  padding-right: 1.2rem;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE / Edge legacy */
+  &::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari, Opera */
+  }
+}
+.layout-content {
+  width: 100%;
+  padding: 4rem 0 8rem;
+}
+
+@media (max-width: 75rem) {
+  .layout {
+    grid-template-columns: 25.6rem minmax(0, 1fr);
+  }
+
+  .layout-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    display: block;
+    padding: 0 2rem;
+  }
+
+  .layout-menu {
+    position: fixed;
+    z-index: 15;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    max-height: none;
+    align-self: stretch;
+    padding: 2rem;
+    background: var(--neutral-light);
+    display: none;
+  }
+
+  .is-menu-open {
+    overflow: hidden;
+
+    .layout-menu {
+      display: block;
+    }
+  }
+
+  .layout-content {
+    max-width: none;
+    padding-top: 2.8rem;
+  }
+}

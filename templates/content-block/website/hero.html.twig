@@ -1,0 +1,19 @@
+{# Opening: the promise, the command, then a class and the back office it gives; the two shapes are those of the logo (hero.js) #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="hero"{% if anchor %} id="{{ anchor }}"{% endif %} data-hero>
+  <div class="hero-text">
+    {{ site.title(values.title.text ?? '', 'h1', 'xl') }}
+    {{ site.text(values.text) }}
+    <div class="buttons" data-reveal="up">
+      {{ site.link(values.primary, 'solid') }}
+      {{ site.link(values.secondary, 'outline') }}
+    </div>
+    {% if values.command %}<div class="hero-command" data-reveal="up">{{ site.code(values.command, false) }}</div>{% endif %}
+  </div>
+  <div class="hero-visual">
+    <span class="shape shape-long color-blue" data-reveal="shape" aria-hidden="true"></span>
+    <span class="shape shape-short color-green" data-reveal="shape" aria-hidden="true"></span>
+    {{ site.capture(values.image, values.image_dark, '(max-width: 62rem) 100vw, 60vw', true) }}
+    {% if values.code %}<div class="hero-code">{{ site.code(values.code) }}</div>{% endif %}
+  </div>
+</section>

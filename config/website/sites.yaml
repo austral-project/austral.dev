@@ -1,0 +1,43 @@
+# What the two sites share out of their sections (App\Website\SiteInstaller), created by app:sites:install, then changed in the back
+# office. content: file of the links of a navigation, or of the sections of a page (<content>.<language>.yaml).
+sites:
+  austral:
+    logo: vendor/austral/design-bundle/public/images/logo-app.png
+    navigations:
+      sites: { name: Autres sites d'Austral, content: navigation-austral }
+      footer: { name: Pied de page, content: navigation-austral-footer }
+    pages:
+      austral-homepage:
+        description: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site. Libre, sous licence MIT.
+      austral-faq:
+        description: "Les réponses aux questions sur Austral : installation, contenus, sécurité, référencement, multi-sites, mise en ligne et évolution des projets."
+      austral-sitemap:
+        name: Plan du site
+        content: sitemap
+        description: "Toutes les pages du site Austral : l'accueil et ses sections, les questions fréquentes, et les autres sites, dont la documentation."
+    errors:
+      error-404:
+        name: Page introuvable
+        h1: Cette page n'existe pas
+        summary: Son adresse a peut-être changé. Repartez de l'accueil, ou cherchez dans la documentation.
+  documentation:
+    logo: vendor/austral/design-bundle/public/images/logo-app.png
+    navigations:
+      sites: { name: Autres sites d'Austral, content: navigation-documentation }
+    pages:
+      documentation-homepage:
+        h1: Documentation d'Austral
+        summary: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
+        description: "La documentation d'Austral, l'administration pour Symfony : installer un projet, écrire un premier module, et le détail de chaque bundle."
+      version-4-0:
+        h1: Documentation d'Austral 4.0
+        summary: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
+    errors:
+      error-404:
+        name: Page introuvable
+        h1: Cette page n'existe pas
+        summary: Son adresse a peut-être changé. Repartez de l'accueil, ou cherchez dans la documentation.
+social_networks:
+  github: { name: GitHub, picto: simple-icons/github, url: 'https://github.com/austral-project' }
+variables:
+  footer: { name: Texte du pied de page, text: 'Austral est libre, sous licence MIT. Créé par Matthieu Beurel.' }

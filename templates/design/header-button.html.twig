@@ -1,0 +1,5 @@
+{# Button of a header, its picto only: label, icon, options (attributes). Inside a component, its own variables hide "picto" and
+   "attributes" #}
+<twig:Austral:Button htmlTag="button" type="button" theme="ghost" size="sm" hideEntitled="{{ true }}" entitled="{{ label }}" aria-label="{{ label }}" {{ ...options }}>
+  <twig:block name="picto"><twig:Austral:Picto name="{{ icon }}" theme="fill"/></twig:block>
+</twig:Austral:Button>

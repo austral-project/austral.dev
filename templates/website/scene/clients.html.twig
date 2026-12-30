@@ -1,0 +1,6 @@
+{# The clients of an application, each one with its accounts #}
+<ul>
+  {% for client, count in { A: 24, B: 8, C: 3 } %}
+    <li>{{ 'website.scene.clients.name'|trans({'%name%': client}, 'austral') }}<twig:Austral:Status status="neutral" value="{{ 'website.scene.clients.accounts'|trans({'%count%': count}, 'austral') }}"/></li>
+  {% endfor %}
+</ul>

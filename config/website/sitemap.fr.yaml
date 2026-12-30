@@ -1,0 +1,4 @@
+# First content of the page of the sitemap in French (App\Website\ContentInstaller): its title is the one of the page.
+- component: site-sitemap
+  values:
+    text: Toutes les pages d'austral.dev, puis les autres sites d'Austral.

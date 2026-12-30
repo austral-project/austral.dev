@@ -1,0 +1,10 @@
+{# A text and a capture on a colored background #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section feature feature-{{ values.side.value ?? 'left' }}"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="feature-text">
+    {{ site.title(values.title.text ?? '', 'h2', 'lg') }}
+    <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ values.text|austral_content_block_wysiwyg }}" data-reveal="up"/>
+    {% if values.link %}<div data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+  </div>
+  <div class="feature-visual color-{{ values.color.value ?? 'none' }}" data-reveal="panel">{{ site.capture(values.image, values.image_dark, '(max-width: 62rem) 100vw, 60vw') }}</div>
+</section>

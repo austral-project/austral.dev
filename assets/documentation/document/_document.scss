@@ -1,0 +1,199 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.document-header {
+  margin-bottom: 3.2rem;
+
+  .breadcrumb-container {
+    margin-bottom: 1.6rem;
+
+    ul {
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}
+
+.package {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  margin-top: 1.6rem;
+}
+
+.bundle-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+.document {
+  overflow-wrap: break-word;
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    background: var(--color-2-10);
+    font-size: 0.875em;
+  }
+
+  .text-area {
+    margin-bottom: 1.6rem;
+
+    ul,
+    ol {
+      list-style: none;
+    }
+  }
+}
+
+.documentation-title {
+  margin: 2.8rem 0 1.2rem;
+  scroll-margin-top: calc(var(--header-height) + 1.6rem);
+
+  &.title-md {
+    margin: 4.8rem 0 1.6rem;
+  }
+
+  &.title-xs .value {
+    --font-weight: var(--fonts-font-1-weight-sb);
+  }
+}
+
+.documentation-anchor {
+  margin-left: 0.8rem;
+  color: var(--base-500);
+  font-weight: 400;
+  opacity: 0;
+  text-decoration: none;
+
+  .documentation-title:hover & {
+    opacity: 1;
+  }
+}
+
+.documentation-table.text-area {
+  --font-weight: var(--fonts-font-1-weight-rg);
+}
+
+.documentation-table {
+  margin: 0 0 2.4rem;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+  }
+
+  th,
+  td {
+    padding: 0.96rem 1.6rem 0.96rem 0;
+    border-bottom: 1px solid var(--content-border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-weight: 600;
+  }
+
+  // The header of a row, its first cell, looks like the other cells
+  tbody th {
+    font-weight: inherit;
+  }
+}
+
+.documentation-notice {
+  --card-default-background-color: var(--color-2-10);
+  --card-default-body-padding-bottom: var(--margin-sm);
+
+  margin: 2.4rem 0;
+
+  .card-body {
+    padding-top: var(--margin-sm);
+  }
+
+  :not(pre) > code {
+    background: var(--neutral-light);
+  }
+
+  .card-content > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// The steps that follow each other are numbered
+.documentation-content {
+  counter-reset: step;
+
+  > :not(.documentation-step) {
+    counter-set: step 0;
+  }
+}
+
+.documentation-step {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 4.4rem;
+  counter-increment: step;
+
+  &::before {
+    position: absolute;
+    top: -0.08rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-2-10);
+    color: var(--color-2-500);
+    content: counter(step);
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+}
+
+.documentation-details {
+  margin: 2.4rem 0;
+}
+
+.document-faq {
+  .card-area + .card-area {
+    margin-top: 1.2rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+  }
+
+  .card-content > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Without JavaScript, the answers cannot be opened: they are shown
+@media (scripting: none) {
+  .document-faq .card-area.is-collapsible:not(.is-open) > .card-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    padding-bottom: var(--card-body-padding-bottom);
+  }
+
+  .document-faq .card-toggle {
+    display: none;
+  }
+}

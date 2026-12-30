@@ -1,0 +1,41 @@
+{# A title changed in the back office, its JSON, then the site; under it, the code of each front-end (radio buttons) #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set group = 'api-' ~ (anchor ?: 'front') %}
+{% set texts = 'website.scene.api.' %}
+<section class="section api"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <div class="api-stage color-green" data-reveal="up" aria-hidden="true" inert>
+    <div class="api-card">
+      <p>{{ (texts ~ 'admin')|trans({}, 'austral') }}</p>
+      <div class="api-field"><span>{{ (texts ~ 'field')|trans({}, 'austral') }}</span><strong><b>{{ (texts ~ 'title')|trans({}, 'austral') }}</b></strong></div>
+      <span class="api-save">{{ (texts ~ 'save')|trans({}, 'austral') }}</span>
+    </div>
+    <span class="api-wire"></span>
+    <div class="api-card api-json">
+      <p>GET /api/v1/pages</p>
+      <code>{<br>&nbsp;&nbsp;"path": "/recettes",<br>&nbsp;&nbsp;"title": <mark>"{{ (texts ~ 'title')|trans({}, 'austral') }}"</mark>,<br>&nbsp;&nbsp;"blocks": { … },<br>&nbsp;&nbsp;"seo": { … }<br>}</code>
+    </div>
+    <span class="api-wire"></span>
+    <div class="browser">
+      <p class="browser-bar"><span></span><span></span><span></span><code>www.example.com</code></p>
+      <div class="browser-page">
+        <strong class="api-title"><span>{{ (texts ~ 'before')|trans({}, 'austral') }}</span><b>{{ (texts ~ 'title')|trans({}, 'austral') }}</b></strong>
+        <span class="scene-line"></span><span class="scene-line"></span>
+        <ul class="api-tiles"><li class="color-pink"></li><li class="color-yellow"></li><li class="color-blue"></li></ul>
+      </div>
+    </div>
+  </div>
+  {% if values.fronts %}
+    <div class="api-fronts" data-reveal="up">
+      <fieldset>
+        <legend class="visually-hidden">{{ (texts ~ 'fronts')|trans({}, 'austral') }}</legend>
+        {% for front in values.fronts %}
+          <label><input type="radio" class="visually-hidden" name="{{ group }}" value="{{ loop.index }}"{% if loop.first %} checked{% endif %}>{{ front.title }}</label>
+        {% endfor %}
+      </fieldset>
+      {% for front in values.fronts %}<div class="api-front">{{ site.code(front.code, false) }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  {{ include('website/points.html.twig', {points: values.points ?? []}) }}
+  {% if values.link %}<div class="section-link" data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+</section>

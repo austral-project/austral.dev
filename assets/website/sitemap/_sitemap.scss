@@ -1,0 +1,39 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.sitemap-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+  gap: 4.8rem;
+  margin-top: 4.8rem;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > div > ul {
+    margin-top: 2rem;
+  }
+
+  li + li,
+  li > ul {
+    margin-top: 0.8rem;
+  }
+
+  li > ul {
+    padding-left: 2.4rem;
+  }
+
+  // Names of pages, not actions
+  .button .entitled {
+    text-transform: none;
+  }
+}

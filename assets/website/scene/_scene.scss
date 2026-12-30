@@ -1,0 +1,571 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The small scenes of the tiles. Each one plays once, when its tile is shown (.is-shown, set by reveal.js); without
+// animations, it is on its last image.
+.scene {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  padding: 3.2rem 3.2rem 2.4rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+
+  ul {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 1.12rem 1.6rem;
+    border-radius: 0.6rem;
+    background: var(--neutral-light);
+  }
+
+  // A status keeps the width of its text, the space is before it
+  :is(li, p) > .status-area {
+    flex: none;
+  }
+}
+
+.scene-code {
+  grid-template-columns: repeat(6, minmax(0, 6.8rem));
+  justify-content: center;
+  gap: clamp(0.56rem, 1vw, 1.2rem);
+
+  span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.6rem;
+    background: var(--neutral-light);
+    font-size: clamp(2rem, 2.6vw, 3.6rem);
+    font-weight: 600;
+  }
+}
+
+.scene-rights .field-row {
+  width: auto;
+}
+
+.scene-errors {
+  p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 1.6rem;
+  }
+
+  code {
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  div {
+    display: flex;
+    align-items: end;
+    gap: 0.56rem;
+    height: 11.2rem;
+  }
+}
+
+.scene-bar {
+  flex: 1;
+  background: var(--content-text-color);
+  transform-origin: 50% 100%;
+}
+
+.scene-bar-18 {
+  height: 18%;
+}
+
+.scene-bar-30 {
+  height: 30%;
+}
+
+.scene-bar-22 {
+  height: 22%;
+}
+
+.scene-bar-48 {
+  height: 48%;
+}
+
+.scene-bar-36 {
+  height: 36%;
+}
+
+.scene-bar-74 {
+  height: 74%;
+}
+
+.scene-bar-100 {
+  height: 100%;
+}
+
+.scene-bar-62 {
+  height: 62%;
+}
+
+.scene-bar-34 {
+  height: 34%;
+}
+
+.scene-bar-16 {
+  height: 16%;
+}
+
+.scene-bar-10 {
+  height: 10%;
+}
+
+.scene-bar-6 {
+  height: 6%;
+}
+
+
+.scene-email,
+.scene-order {
+  align-content: center;
+  margin: 3.2rem 3.2rem 2.4rem;
+  padding: 2rem;
+  border-radius: 0.6rem;
+  background: var(--neutral-light);
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.6rem;
+    margin-bottom: 1.76rem;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+}
+
+.scene-line {
+  height: 0.8rem;
+  margin-top: 0.88rem;
+  border-radius: 1.6rem;
+  background: var(--color-2-50);
+  transform-origin: 0 50%;
+
+  &:last-child {
+    width: 60%;
+  }
+}
+
+.scene-cache {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.64rem;
+
+  span {
+    aspect-ratio: 5 / 4;
+    border-radius: 0.4rem;
+    background: var(--neutral-light);
+  }
+
+  .is-changed {
+    background: #22a447;
+  }
+}
+
+.scene-booking {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.64rem;
+
+  span {
+    height: 3.6rem;
+    border-radius: 0.4rem;
+    background: var(--neutral-light);
+  }
+
+  .is-booked {
+    background: var(--content-text-color);
+  }
+}
+
+.scene-page {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+
+  span {
+    height: 5.6rem;
+    border-radius: 0.6rem;
+    background: var(--neutral-light);
+
+    &:first-child {
+      grid-column: 1 / -1;
+      height: 8rem;
+    }
+  }
+}
+
+.scene-live {
+  justify-items: center;
+  gap: 1.6rem;
+  text-align: center;
+
+  > div {
+    --avatar-width: 8rem;
+
+    display: flex;
+  }
+
+  .avatar.size-md {
+    width: 8rem;
+    border: 4px solid var(--neutral-light);
+  }
+
+  .avatar-area + .avatar-area {
+    margin-left: -1.6rem;
+  }
+
+  p {
+    margin: 0;
+    padding: 0.8rem 1.6rem;
+    border-radius: 2.4rem;
+    background: var(--neutral-light);
+  }
+}
+
+.scene-sites code {
+  overflow-wrap: anywhere;
+}
+
+.scene-languages {
+  --labeled-status-default-background-color: var(--neutral-light);
+
+  > p {
+    margin: 0 0 1.6rem;
+    font-size: 1.6rem;
+  }
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}
+
+.scene-crop {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 1.6rem;
+}
+
+// The same picture, a circle above a hill, seen by three frames
+.scene-frame {
+  position: relative;
+  height: 13.6rem;
+  overflow: clip;
+  border-radius: 0.6rem;
+  background: var(--neutral-light);
+
+  > span {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--content-text-color);
+    translate: -50% 0;
+  }
+
+  &::after {
+    position: absolute;
+    bottom: -9.6rem;
+    left: 50%;
+    width: 16rem;
+    height: 16rem;
+    background: var(--color-2-50);
+    content: "";
+    rotate: 45deg;
+    translate: -50% 0;
+  }
+}
+
+.scene-frame-desktop {
+  flex: 0 1 16rem;
+}
+
+.scene-frame-tablet {
+  flex: 0 1 9.6rem;
+}
+
+.scene-frame-mobile {
+  flex: 0 1 6.4rem;
+}
+
+.scene-password {
+  justify-items: center;
+  gap: 1.6rem;
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  > div {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1.6rem 2.4rem;
+    border-radius: 0.6rem;
+    background: var(--neutral-light);
+  }
+
+  > div span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--content-text-color);
+  }
+}
+
+@mixin play($name, $duration: 0.6s, $ease: cubic-bezier(0.16, 1, 0.3, 1)) {
+  animation: $name $duration $ease both;
+}
+
+// One after the other
+@mixin follow($count, $step, $start: 0.5s) {
+  @for $index from 1 through $count {
+    &:nth-child(#{$index}) {
+      animation-delay: $start + ($index - 1) * $step;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-animated {
+    .tile:not(.is-shown) .scene {
+      *,
+      *::after {
+        animation-play-state: paused;
+      }
+    }
+
+    .scene-code span {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+      @include follow(6, 0.14s);
+    }
+
+    .scene-rights li,
+    .scene-cases li,
+    .scene-clients li {
+      @include play(scene-up);
+      @include follow(3, 0.12s, 0.35s);
+    }
+
+    .scene-rights .indicator {
+      @include play(scene-knob, 0.35s, ease);
+
+      animation-delay: 1.1s;
+    }
+
+    .scene-rights li:nth-child(2) .indicator {
+      animation-delay: 1.4s;
+    }
+
+    .scene-restored {
+      @include play(scene-restore, 1.1s);
+
+      animation-delay: 0.6s;
+    }
+
+    .scene-restored .status-area {
+      @include play(scene-fade, 0.4s, ease);
+
+      animation-delay: 1.5s;
+    }
+
+    .scene-activity li {
+      @include play(scene-drop, 0.7s);
+
+      // The newest one comes last, on top of the others
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      &:nth-child(2) {
+        animation-delay: 0.75s;
+      }
+
+      &:nth-child(1) {
+        animation-delay: 1.1s;
+      }
+    }
+
+    .scene-bar {
+      @include play(scene-grow, 0.7s);
+      @include follow(12, 0.05s, 0.4s);
+    }
+
+    .scene-errors .status-area {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+      animation-delay: 1.2s;
+    }
+
+    .scene-line {
+      @include play(scene-write, 0.7s);
+      @include follow(4, 0.14s, 0.4s);
+    }
+
+    .scene-page span {
+      @include play(scene-up);
+      @include follow(4, 0.14s, 0.35s);
+    }
+
+    .scene-booking .is-booked {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+      animation-delay: 0.6s;
+    }
+
+    .scene-email .status-area,
+    .scene-order .status-area {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+      animation-delay: 1.4s;
+    }
+
+    .scene-cache .is-changed {
+      @include play(scene-clear, 1.4s, ease);
+
+      animation-delay: 0.7s;
+    }
+
+    .scene-sites li,
+    .scene-robots li,
+    .scene-maintenance li {
+      @include play(scene-up);
+      @include follow(3, 0.14s, 0.35s);
+    }
+
+    .scene-languages .labeled-status-area {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+      @include follow(3, 0.16s);
+    }
+
+    .scene-robots .status-area,
+    .scene-maintenance .status-area {
+      @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+      animation-delay: 1.1s;
+    }
+
+    .scene-frame {
+      @include play(scene-frame, 0.9s);
+      @include follow(3, 0.18s, 0.35s);
+    }
+
+    .scene-password > div span {
+      @include play(scene-pop, 0.25s, ease);
+      @include follow(8, 0.09s, 0.6s);
+    }
+
+    .scene-live .avatar-area {
+      @include play(scene-pop, 0.55s, cubic-bezier(0.34, 1.56, 0.64, 1));
+      @include follow(2, 0.35s);
+    }
+
+    .scene-live p {
+      @include play(scene-up);
+
+      animation-delay: 1.2s;
+    }
+  }
+}
+
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes scene-frame {
+  from {
+    clip-path: inset(0 50%);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-up {
+  from {
+    opacity: 0;
+    translate: 0 1.6rem;
+  }
+}
+
+@keyframes scene-drop {
+  from {
+    opacity: 0;
+    translate: 0 -2.4rem;
+  }
+}
+
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-restore {
+  from {
+    opacity: 0;
+    rotate: 8deg;
+    translate: 4.8rem 9.6rem;
+  }
+}
+
+@keyframes scene-knob {
+  from {
+    left: 2.2rem;
+  }
+}
+
+@keyframes scene-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes scene-write {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes scene-clear {
+  from {
+    background: var(--neutral-light);
+  }
+
+  50% {
+    background: var(--neutral-light);
+    scale: 0;
+  }
+}

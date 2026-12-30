@@ -1,0 +1,19 @@
+{# A command and the files that it writes #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section terminal"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="terminal-text">
+    {{ site.title(values.title.text ?? '', 'h2', 'lg') }}
+    {{ site.text(values.text) }}
+    {% if values.link %}<div data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+  </div>
+  <div class="terminal-visual color-{{ values.color.value ?? 'none' }}" data-reveal="panel">
+    {{ site.code(values.code) }}
+    {% if values.files %}
+      <ul class="terminal-files" data-reveal="files">
+        {% for file in values.files|split("\n")|map(file => file|trim)|filter(file => file) %}
+          <li><twig:Austral:Picto name="austral-picto/file-check" theme="fill" size="sm"/><code>{{ file }}</code></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>

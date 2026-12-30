@@ -1,0 +1,6 @@
+{# Links of a navigation, for a list <ul> #}
+{%- for row in values.links -%}
+  {%- if row.link and row.link.href -%}
+    <li><twig:Austral:Button href="{{ row.link.href }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ row.link.label }}" {{ ...(row.link.isCurrent ? {'aria-current': 'page'} : {}) }}/></li>
+  {%- endif -%}
+{%- endfor -%}

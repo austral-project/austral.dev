@@ -1,0 +1,8 @@
+{# Field of the search (the design system has no field "search"): search_field (id, value, placeholder, options: attributes of the input); its only label is the placeholder #}
+{% set search_label = search_field.placeholder ?? 'documentation.search.placeholder'|trans({}, 'austral') %}
+<twig:Austral:Form:Row typeField="text" name="search">
+  <twig:block name="before"><twig:Austral:Picto name="austral-picto/search" theme="fill"/></twig:block>
+  <twig:block name="field">
+    <twig:Austral:Form:Fields:Input type="text" role="searchbox" id="{{ search_field.id }}" name="q" value="{{ search_field.value }}" placeholder="{{ search_label }}" aria-label="{{ search_label }}" title="{{ search_label }}" autocomplete="off" spellcheck="false" {{ ...search_field.options }}/>
+  </twig:block>
+</twig:Austral:Form:Row>

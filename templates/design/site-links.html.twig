@@ -1,0 +1,6 @@
+{# Links of a navigation (module "Navigations", key "sites" by default: the other sites), then the social networks of the site: items of
+   a list <ul>. navigation: another key #}
+{{ austral_navigation(navigation ?? 'sites') }}
+{% for network in austral_social_networks() %}
+  <li><twig:Austral:Button href="{{ network.url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ network.name }}"/></li>
+{% endfor %}

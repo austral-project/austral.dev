@@ -1,0 +1,36 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The design system on the two sites: its variables, and only the components they use (the administration has them all).
+@use "@austral/design/styles/config/font-face";
+@use "@austral/design/styles/config/root";
+@use "@austral/design/components/button";
+@use "@austral/design/components/picto";
+@use "@austral/design/components/title";
+@use "@austral/design/components/text";
+@use "@austral/design/components/navigation";
+@use "@austral/design/components/breadcrumb";
+@use "@austral/design/components/toggle";
+@use "@austral/design/components/tag";
+@use "@austral/design/components/status";
+@use "@austral/design/components/labeled-status";
+@use "@austral/design/components/avatar";
+@use "@austral/design/components/tiles";
+@use "@austral/design/components/card";
+@use "@austral/design/components/modal";
+@use "@austral/design/components/notification";
+@use "@austral/design/components/form/fields/base" as field-base;
+@use "@austral/design/components/form/fields/input";
+@use "@austral/design/components/form/fields/choice/choice";
+@use "scale/scale";
+@use "base/base";
+@use "error/error";
+@use "external-link/external-link";
+@use "question/question";
+@use "roadmap/roadmap";

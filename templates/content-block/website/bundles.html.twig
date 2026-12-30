@@ -1,0 +1,6 @@
+{# Every bundle, with the link to its documentation: the list is the one of the module "Bundles" #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  {{ website_bundles() }}
+</section>

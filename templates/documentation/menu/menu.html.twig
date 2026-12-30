@@ -1,0 +1,25 @@
+{# Menu: the guides, then the bundles by category; each one with its pages, open for the current page only #}
+{% set item = document => {
+  keyname: document.id,
+  entitled: document.title|replace({'`': ''}),
+  url: austral_path(document),
+  current: document is same as(current),
+  open: document is same as(current) or current in navigation.pagesOf(document),
+  children: navigation.pagesOf(document)|map(page => {
+    keyname: page.id,
+    entitled: page.title|replace({'`': ''}),
+    url: austral_path(page),
+    current: page is same as(current)
+  })
+} %}
+{% set groups = navigation.guides is empty ? {} : {('documentation.menu.guides'|trans({}, 'austral')): navigation.guides} %}
+{% for category, bundles in navigation.categories %}
+  {% set groups = groups|merge({(('choices.bundle_category.' ~ category)|trans({}, 'austral')): bundles}) %}
+{% endfor %}
+{# One navigation: Austral:Navigation writes the lists of the levels 2 and 3 only #}
+<nav class="menu navigation-container" aria-label="Documentation">
+  {% for name, documents in groups %}
+    <twig:Austral:Title htmlTag="h2" size="2xs" value="{{ name|e }}"/>
+    <twig:Austral:Navigation level="{{ 2 }}" maxLevel="{{ 3 }}" items="{{ documents|map(item) }}"/>
+  {% endfor %}
+</nav>

@@ -1,0 +1,6 @@
+<twig:Austral:Card role="note" class="documentation-notice">
+  <twig:block name="content">
+    <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ values.text|austral_content_block_wysiwyg }}"/>
+    {{ slots.content }}
+  </twig:block>
+</twig:Austral:Card>

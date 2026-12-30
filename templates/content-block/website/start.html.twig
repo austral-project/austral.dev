@@ -1,0 +1,16 @@
+{# The end of the page: the commands to start a project, on the shapes of the logo #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="start color-blue"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <span class="shape shape-long" aria-hidden="true"></span>
+  <span class="shape shape-short" aria-hidden="true"></span>
+  <div class="section start-content">
+    <div>
+      {{ site.heading(values) }}
+      <div class="buttons" data-reveal="up">
+        {{ site.link(values.primary, 'solid') }}
+        {{ site.link(values.secondary, 'outline') }}
+      </div>
+    </div>
+    {{ site.code(values.code) }}
+  </div>
+</section>

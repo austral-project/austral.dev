@@ -1,0 +1,65 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Two large tiles, then rows of three; six tiles: two rows of three
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 4;
+  min-height: 38.4rem;
+  overflow: clip;
+
+  &:nth-child(8n + 1) {
+    grid-column: span 7;
+  }
+
+  &:nth-child(8n + 2) {
+    grid-column: span 5;
+  }
+
+  .text-area {
+    margin-top: 0.4rem;
+  }
+}
+
+.tile-text {
+  margin-top: auto;
+  padding: 0 3.2rem 3.2rem;
+}
+
+@media (min-width: 62.01rem) {
+  .tile:first-child:nth-last-child(6),
+  .tile:first-child:nth-last-child(6) ~ .tile {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 62rem) {
+  .tile,
+  .tile:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 40rem) {
+  .tile,
+  .tile:nth-child(n) {
+    grid-column: 1 / -1;
+    min-height: 33.6rem;
+  }
+}

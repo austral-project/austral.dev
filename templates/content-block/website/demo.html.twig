@@ -1,0 +1,15 @@
+{# The demonstration: a capture in a browser, at the address of its link #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section demo"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="demo-panel color-yellow" data-reveal="up">
+    <div class="demo-text">
+      {{ site.heading(values) }}
+      {{ site.link(values.link, 'solid') }}
+    </div>
+    <div class="browser">
+      <p class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><code>{{ (values.link.href ?? '')|replace({'https://': ''}) }}</code></p>
+      {{ site.capture(values.image, values.image_dark, '(max-width: 62rem) 100vw, 60vw', false, false) }}
+      <twig:Austral:Picto class="demo-pointer" name="austral-picto/mouse-pointer" theme="fill" aria-hidden="true"/>
+    </div>
+  </div>
+</section>

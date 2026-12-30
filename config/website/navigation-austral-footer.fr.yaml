@@ -1,0 +1,8 @@
+# Links of the footer of austral.dev, in French (App\Website\SiteInstaller)
+- component: site-links
+  values:
+    links:
+      - link: { label: Questions fréquentes, website: austral-faq }
+      - link: { label: Plan du site, website: austral-sitemap }
+      - link: { label: Documentation, website: documentation-homepage }
+      - link: { label: Design, url: 'https://design.austral.dev' }

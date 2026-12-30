@@ -1,0 +1,21 @@
+{# Previous and next documents of the folder #}
+{% if previous or next %}
+  <nav class="pager" aria-label="{{ 'documentation.pager.entitled'|trans({}, 'austral') }}">
+    {% if previous %}
+      <div>
+        <span class="pager-label">{{ 'documentation.pager.previous'|trans({}, 'austral') }}</span>
+        <twig:Austral:Button rel="prev" href="{{ austral_path(previous) }}" theme="link" size="md" entitled="{{ previous.title|replace({'`': ''}) }}">
+          <twig:block name="picto"><twig:Austral:Picto name="austral-picto/arrow-left" theme="fill" size="sm"/></twig:block>
+        </twig:Austral:Button>
+      </div>
+    {% endif %}
+    {% if next %}
+      <div class="pager-next">
+        <span class="pager-label">{{ 'documentation.pager.next'|trans({}, 'austral') }}</span>
+        <twig:Austral:Button rel="next" href="{{ austral_path(next) }}" theme="link" size="md" entitled="{{ next.title|replace({'`': ''}) }}">
+          <twig:block name="pictoRight"><twig:Austral:Picto name="austral-picto/arrow-right" theme="fill" size="sm"/></twig:block>
+        </twig:Austral:Button>
+      </div>
+    {% endif %}
+  </nav>
+{% endif %}

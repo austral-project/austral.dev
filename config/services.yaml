@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    # Version of Austral of the documentation: name of its page and segment of its URLs
+    app.documentation.version: '4.0'
+    # Branch of the bundles: its last build on GitHub and its version on Packagist (app:bundles:refresh)
+    app.bundles.branch: 4.x
+    # Languages of the documentation, the folders of its Markdown files
+    app.documentation.languages: [ fr, en ]
+    # Category and order given to a bundle when its files create it (App\Entity\Bundle::CATEGORIES)
+    app.documentation.categories:
+        base: [ contracts, tools-bundle ]
+        data: [ entity-bundle, entity-translate-bundle, entity-file-bundle ]
+        interface: [ form-bundle, list-bundle, filter-bundle, design-bundle ]
+        service: [ http-bundle, cache-bundle, security-bundle, email-bundle, log-bundle, trash-bundle, activity-bundle, domain-bundle, seo-bundle, notify-bundle, elastic-search-bundle ]
+        admin: [ admin-bundle, graphic-items-bundle, content-block-bundle, mcp-bundle ]
+        website: [ website-bundle, api-bundle ]
+        development: [ maker-bundle ]
+    # Picto given to a bundle when its files create it, then changed in the back office
+    app.documentation.pictos:
+        contracts: austral-picto/file-check
+        tools-bundle: austral-picto/tool
+        entity-bundle: austral-picto/database
+        entity-translate-bundle: austral-picto/globe
+        entity-file-bundle: austral-picto/image
+        form-bundle: austral-picto/edit
+        list-bundle: austral-picto/list-ul
+        filter-bundle: austral-picto/filter
+        design-bundle: austral-picto/droplet
+        http-bundle: austral-picto/server
+        cache-bundle: austral-picto/lightning
+        security-bundle: austral-picto/lock
+        email-bundle: austral-picto/mail
+        log-bundle: austral-picto/caution
+        trash-bundle: austral-picto/trash
+        activity-bundle: austral-picto/activity
+        domain-bundle: austral-picto/map
+        seo-bundle: austral-picto/search
+        notify-bundle: austral-picto/bell
+        elastic-search-bundle: austral-picto/zoom-in
+        admin-bundle: austral-picto/sliders
+        graphic-items-bundle: austral-picto/star
+        content-block-bundle: austral-picto/layout
+        mcp-bundle: austral-picto/cpu
+        website-bundle: austral-picto/monitor
+        api-bundle: austral-picto/plug
+        maker-bundle: austral-picto/terminal
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

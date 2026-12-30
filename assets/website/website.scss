@@ -1,0 +1,35 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Styles of austral.dev, on the variables and the components of the design system
+@use "../design/design";
+@use "../documentation/code/code";
+@use "base/colors";
+@use "base/section";
+@use "base/shape";
+@use "motion/motion";
+@use "browser/browser";
+@use "points/points";
+@use "header/header";
+@use "hero/hero";
+@use "steps/steps";
+@use "feature/feature";
+@use "conversation/conversation";
+@use "security/security";
+@use "api/api";
+@use "demo/demo";
+@use "compare/compare";
+@use "tiles/tiles";
+@use "scene/scene";
+@use "terminal/terminal";
+@use "bundles/bundles";
+@use "faq/faq";
+@use "sitemap/sitemap";
+@use "start/start";
+@use "footer/footer";

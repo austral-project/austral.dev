@@ -1,0 +1,18 @@
+{# A conversation with an AI: the messages arrive one after the other (conversation.js), then the page has its new block #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section conversation"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <div class="conversation-stage color-purple" data-reveal="panel">
+    <ol class="messages" data-conversation>
+      {% for message in values.messages %}
+        <li class="message message-{{ message.author.value ?? 'user' }}">
+          <span class="visually-hidden">{{ message.author.label ?? '' }}</span>
+          {% if message.author and message.author.value == 'tool' %}<code>{{ message.text }}</code>{% else %}{{ message.text }}{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    <div class="conversation-page" aria-hidden="true" inert>{{ include('website/scene/page-builder.html.twig') }}</div>
+  </div>
+  {{ include('website/points.html.twig', {points: values.points ?? []}) }}
+  {% if values.link %}<div class="section-link" data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+</section>

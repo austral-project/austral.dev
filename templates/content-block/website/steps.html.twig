@@ -1,0 +1,17 @@
+{# From the code to the screen: on large screens, the capture stays and follows the step being read (steps.js) #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section steps"{% if anchor %} id="{{ anchor }}"{% endif %} data-steps>
+  {{ site.heading(values) }}
+  <div class="steps-body">
+    <ol class="steps-list">
+      {% for step in values.steps %}
+        <li class="step" data-step>
+          {{ site.title(step.title, 'h3', 'md') }}
+          {{ site.text(step.text) }}
+          {{ site.code(step.code) }}
+          <div class="step-capture color-{{ cycle(['blue', 'green', 'yellow', 'pink', 'purple'], loop.index0) }}" data-step-capture>{{ site.capture(step.image, step.image_dark, '(max-width: 62rem) 100vw, 55vw') }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

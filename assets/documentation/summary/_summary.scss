@@ -1,0 +1,39 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.summary {
+  .title-area {
+    margin: 1.2rem 0;
+
+    .value {
+      --font-weight: var(--fonts-font-1-weight-sb);
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .button {
+    height: auto;
+    padding: 0.4rem 0;
+
+    .entitled {
+      font-weight: 400;
+      line-height: 1.45;
+      white-space: normal;
+    }
+  }
+}
+
+.summary-h3 {
+  padding-left: 1.6rem;
+}

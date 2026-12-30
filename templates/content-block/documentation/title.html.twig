@@ -1,0 +1,4 @@
+{# The anchor is on the area of the title: DocumentationContent makes it unique, for the summary #}
+{% if values.text %}
+<twig:Austral:Title class="documentation-title" htmlTag="{{ values.text.tag }}" size="{{ {h2: 'md', h3: 'sm'}[values.text.tag] ?? 'xs' }}" id="{{ values.text.text|documentation_anchor }}" value="{{ values.text.text|documentation_inline }}"/>
+{% endif %}

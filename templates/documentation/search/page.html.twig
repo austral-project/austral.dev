@@ -1,0 +1,15 @@
+{# Page of the search #}
+{% extends 'documentation/layout.html.twig' %}
+
+{% block content %}
+  <div class="document">
+    <header class="document-header">
+      <twig:Austral:Title htmlTag="h1" size="lg" value="{{ 'documentation.search.entitled'|trans({}, 'austral') }}"/>
+    </header>
+    <form class="search-form" action="{{ path('app_documentation_search') }}" role="search">
+      {{ include('documentation/search/field.html.twig', {search_field: {id: 'search-page', value: query, options: {}}}) }}
+      <twig:Austral:Button htmlTag="button" type="submit" entitled="{{ 'documentation.search.submit'|trans({}, 'austral') }}"/>
+    </form>
+    {{ include('documentation/search/results.html.twig') }}
+  </div>
+{% endblock %}

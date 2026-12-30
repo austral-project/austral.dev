@@ -1,0 +1,8 @@
+{% set id = 'details-' ~ values.title|documentation_anchor %}
+<twig:Austral:Card class="documentation-details" id="{{ id }}" collapsible="{{ true }}" open="{{ false }}">
+  <twig:block name="header">{{ values.title|documentation_inline }}</twig:block>
+  <twig:block name="content">
+    <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ values.text|austral_content_block_wysiwyg }}"/>
+    {{ slots.content }}
+  </twig:block>
+</twig:Austral:Card>

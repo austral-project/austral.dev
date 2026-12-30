@@ -1,0 +1,19 @@
+{# What GitHub and Packagist say of a bundle (app:bundles:refresh): nothing before the first reading. The number of installations
+   is shown from 100, a new bundle has none #}
+{% if status %}
+  {% set package_url = bundle.package ? 'https://packagist.org/packages/' ~ bundle.package : null %}
+  <div class="bundle-status">
+    {% if status.isBuildSuccessful is not null %}
+      <twig:Austral:LabeledStatus label="{{ 'documentation.status.build'|trans({}, 'austral') }}" href="{{ status.buildUrl }}">
+        <twig:Austral:Status status="{{ status.isBuildSuccessful ? 'success' : 'error' }}" value="{{ (status.isBuildSuccessful ? 'documentation.status.success' : 'documentation.status.failure')|trans({}, 'austral') }}"/>
+      </twig:Austral:LabeledStatus>
+    {% endif %}
+    {% for label, value in { version: status.version, php: status.phpVersion, symfony: status.symfonyVersion, license: status.license, downloads: status.downloads >= 100 ? status.downloads|number_format(0, ',', ' ') } %}
+      {% if value %}
+        <twig:Austral:LabeledStatus label="{{ ('documentation.status.' ~ label)|trans({}, 'austral') }}" href="{{ label in ['version', 'downloads'] ? package_url : null }}">
+          <twig:Austral:Status status="{{ label == 'version' ? 'info' : 'neutral' }}" value="{{ value }}"/>
+        </twig:Austral:LabeledStatus>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

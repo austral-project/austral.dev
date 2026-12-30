@@ -1,0 +1,68 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The largest title of the site
+:root {
+  --fonts-font-1-3xl-size: clamp(3.2rem, 2.4rem + 2.2vw, 4.8rem);
+  --fonts-font-1-3xl-line-height: 1.15;
+  --fonts-font-1-3xl-letter-spacing: -0.03em;
+}
+
+.overview-header {
+  --title-xl-gap: 1.2rem;
+
+  margin-bottom: 4rem;
+
+  .text-headline {
+    --font-size: 1.8rem;
+    --font-color: var(--base-500);
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+.overview-guide {
+  margin-bottom: 4rem;
+
+  h2 {
+    font-size: var(--fonts-font-1-xl-size);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.overview-category {
+  margin-bottom: 4rem;
+
+  .title-area {
+    margin-bottom: 1.6rem;
+  }
+
+  .tiles-area {
+    --tiles-size-sm-width: calc((100% - 2 * var(--tiles-gap)) / 3);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

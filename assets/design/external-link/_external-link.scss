@@ -1,0 +1,21 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// A link to another site opens a new tab (App\Design\ExternalLinks): the arrow says it, except beside its picto and in the list of the bundles
+a[target="_blank"]:not(.button, .labeled-status-label)::after,
+.button[target="_blank"]:not(.has-picto-right, .bundle .button) .entitled::after {
+  display: inline-block;
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.4em;
+  background: currentcolor;
+  mask: url("~@austral/design/svg/austral-picto/arrow-rightup.svg") center / contain no-repeat;
+  content: "";
+}

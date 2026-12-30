@@ -1,0 +1,47 @@
+{# Questions of the module FAQ: those of the homepage, or all of them by category, with a search. All of them are also in the
+   JSON-LD of the page (App\JsonLd\FaqVariableProvider) #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set id = anchor ?? 'faq' %}
+{% set groups = website_faq(values.scope.value ?? null) %}
+{% set categories = groups|filter(group => group.category) %}
+<section class="section faq"{% if anchor %} id="{{ anchor }}"{% endif %}{% if categories %} data-faq{% endif %}>
+  {% if categories %}
+    <div class="faq-tools">
+      {# Shown by assets/website/faq/faq.js #}
+      <div class="faq-search" role="search" data-faq-search hidden>
+        {{ include('documentation/search/field.html.twig', {search_field: {id: id ~ '-search', value: '', placeholder: 'website.faq.search'|trans({}, 'austral'), options: {}}}) }}
+      </div>
+      <nav class="faq-categories" aria-label="{{ 'website.faq.categories'|trans({}, 'austral') }}">
+        <ul>
+          {% for group in categories %}
+            <li><twig:Austral:Button href="#{{ group.category.title|documentation_anchor }}" theme="outline" size="sm" isInternal="{{ false }}" entitled="{{ group.category.title }}"/></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {# Number of questions found, for the screen readers; without question, the text below is said #}
+      <p class="visually-hidden" role="status" data-faq-status data-text="{{ 'website.faq.count'|trans({}, 'austral') }}"></p>
+      <p class="faq-empty" role="status" data-faq-empty data-text="{{ 'website.faq.empty'|trans({}, 'austral') }}"></p>
+    </div>
+  {% endif %}
+  {% for group in groups %}
+    {% set group_loop = loop %}
+    <div class="faq-group"{% if group.category %} id="{{ group.category.title|documentation_anchor }}"{% endif %} data-faq-group>
+      <div class="faq-title">
+        {% if group.category %}
+          {{ site.title(group.category.title, 'h2', 'lg') }}
+        {% elseif not loop.first %}
+          {{ site.title('website.faq.other'|trans({}, 'austral'), 'h2', 'lg') }}
+        {% elseif values.title.text ?? '' %}
+          {{ site.title(values.title.text, 'h2', 'xl') }}
+          {{ site.text(values.text) }}
+          {% if values.link %}<div data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+        {% endif %}
+      </div>
+      <div class="faq-questions">
+        {% for question in group.questions %}
+          {{ include('design/question.html.twig', {question: question, bundles: true, id: id ~ '-' ~ group_loop.index ~ '-' ~ loop.index, reveal: 'up'}) }}
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</section>

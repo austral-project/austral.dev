@@ -1,0 +1,19 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The two shapes of the logo, at their angle. Each section places them.
+.shape {
+  position: absolute;
+  border-radius: 50vw;
+  rotate: -30deg;
+}
+
+.shape-short {
+  aspect-ratio: 1;
+}

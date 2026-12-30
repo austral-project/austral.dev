@@ -1,0 +1,12 @@
+{# Pages of austral.dev: each section is a content block #}
+{% extends 'website/layout.html.twig' %}
+
+{% block content %}
+  {% set content %}{{ austral_content_block(currentPage) }}{% endset %}
+  {% if currentPage.keyname starts with 'error' %}
+    <div class="section">{{ include('design/error.html.twig') }}</div>
+  {% elseif '<h1' not in content %}
+    <div class="section"><twig:Austral:Title htmlTag="h1" size="xl" value="{{ currentPage.refH1OrDefault|e }}"/></div>
+  {% endif %}
+  {{ content }}
+{% endblock %}

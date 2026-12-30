@@ -1,0 +1,7 @@
+{# The email arrives, its code is written in the form #}
+<div class="login-mail"><twig:Austral:Picto name="austral-picto/mail" theme="fill"/><p><strong>{{ 'website.scene.login.mail'|trans({}, 'austral') }}</strong>482 917</p></div>
+<div class="login-card">
+  <strong>{{ 'website.scene.login.code'|trans({}, 'austral') }}</strong>
+  <div class="login-digits">{% for digit in [4, 8, 2, 9, 1, 7] %}<span><b>{{ digit }}</b></span>{% endfor %}</div>
+  {{ include('website/scene/login-done.html.twig') }}
+</div>

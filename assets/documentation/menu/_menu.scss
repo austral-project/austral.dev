@@ -1,0 +1,48 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.menu {
+  // Values of the component navigation
+  --navigation-default-gap: 0.2rem;
+  --navigation-default-item-padding: 0;
+  --navigation-default-children-margin: 1.2rem;
+  --navigation-default-children-padding: 0.8rem;
+
+  .title-area {
+    margin: 2.8rem 0 0.8rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    .value {
+      --font-weight: var(--fonts-font-1-weight-sb);
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .button {
+    --button-height: 3rem;
+    --button-font-weight: 400;
+
+    .entitled {
+      padding: 0 0.7rem;
+    }
+
+    &.current {
+      border-radius: var(--radius-md);
+      background: var(--color-2-10);
+    }
+  }
+}

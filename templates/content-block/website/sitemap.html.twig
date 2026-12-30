@@ -1,0 +1,32 @@
+{# Sitemap: the pages of the site, those of sitemap.xml, with the sections of the homepage, then the other sites #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set sitemap = website_sitemap() %}
+<section class="section sitemap"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.text(values.text) }}
+  <div class="sitemap-lists">
+    <div>
+      {{ site.title('website.sitemap.pages'|trans({}, 'austral'), 'h2', 'md') }}
+      <ul>
+        {% for url in sitemap.urls %}
+          {% set path = austral_path(url) %}
+          <li>
+            <twig:Austral:Button href="{{ path }}" theme="link" size="md" entitled="{{ url.isHomepage ? 'website.sitemap.homepage'|trans({}, 'austral') : url.name }}"/>
+            {% if url.isHomepage and sitemap.sections %}
+              <ul>
+                {% for section, name in sitemap.sections %}
+                  <li><twig:Austral:Button href="{{ path }}#{{ section }}" theme="link" size="sm" entitled="{{ name }}"/></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      {{ site.title('website.sitemap.sites'|trans({}, 'austral'), 'h2', 'md') }}
+      <ul>
+        {{ include('design/site-links.html.twig') }}
+      </ul>
+    </div>
+  </div>
+</section>

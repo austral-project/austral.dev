@@ -1,0 +1,18 @@
+{# Items to come, by status: items (function roadmap), reveal (true: its lines move, on austral.dev) #}
+<dl class="roadmap"{% if reveal ?? false %} data-reveal="rows"{% endif %}>
+  {% for status, rows in items %}
+    <div>
+      <dt><twig:Austral:Status status="{{ {in_progress: 'success', planned: 'info', considered: 'neutral'}[status] }}" value="{{ ('choices.roadmap_status.' ~ status)|trans({}, 'austral') }}"/></dt>
+      <dd>
+        <ul>
+          {% for item in rows %}
+            <li>
+              <strong>{{ item.title }}</strong>
+              <twig:Austral:Text size="md" value="{{ item.text|e }}"/>
+            </li>
+          {% endfor %}
+        </ul>
+      </dd>
+    </div>
+  {% endfor %}
+</dl>

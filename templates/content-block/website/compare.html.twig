@@ -1,0 +1,13 @@
+{# Two captures, one over the other, uncovered by a slider #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section compare"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="compare-heading">
+    {{ site.heading(values) }}
+    {% if values.link %}<div data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+  </div>
+  <div class="compare-visual" data-reveal="up" data-compare>
+    {{ site.capture(values.before, null, '(max-width: 80rem) 100vw, 80rem', false, false) }}
+    <div class="compare-after">{{ site.capture(values.after, null, '(max-width: 80rem) 100vw, 80rem', false, false) }}</div>
+    <input type="range" min="0" max="100" value="50" aria-label="{{ 'website.compare'|trans({}, 'austral') }}" data-compare-range>
+  </div>
+</section>

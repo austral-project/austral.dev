@@ -1,0 +1,47 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// A page of a site, drawn: its bar and its address
+.browser {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.2rem;
+  background: var(--neutral-light);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.2rem 1.6rem;
+  border-bottom: 1px solid var(--content-border-color);
+
+  > span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--color-2-50);
+  }
+
+  code {
+    margin-left: 1rem;
+    color: var(--base-500);
+    font-size: 1.3rem;
+  }
+}
+
+.browser-page {
+  padding: 2.4rem;
+  font-size: 1.4rem;
+
+  .scene-line {
+    display: block;
+  }
+}

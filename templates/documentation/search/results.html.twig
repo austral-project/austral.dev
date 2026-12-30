@@ -1,0 +1,16 @@
+{# Results of the search, alone in the search window #}
+{% if results is not empty %}
+  <ul class="results">
+    {% for result in results %}
+      <li>
+        <a href="{{ result.path }}">
+          <span class="results-path">{{ result.folder }}{% if result.title != result.folder %} › {{ result.title }}{% endif %}</span>
+          <strong>{{ result.heading ?? result.title }}</strong>
+          <span class="results-excerpt">{% for part in result.excerpt %}{% if part.isMatch %}<mark>{{ part.text }}</mark>{% else %}{{ part.text }}{% endif %}{% endfor %}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% elseif isSearched %}
+  <p class="results-empty">{{ 'documentation.search.empty'|trans({'%query%': query}, 'austral') }}</p>
+{% endif %}

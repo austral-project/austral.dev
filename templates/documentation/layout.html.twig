@@ -1,0 +1,36 @@
+{# Every page of doc.austral.dev: header, menu, content, summary of the page #}
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+  <link rel="icon" type="image/svg+xml" href="{{ asset('bundles/australdesign/images/logo.svg') }}">
+  {{ austral_admin_styles('documentation') }}
+{% endblock %}
+
+{% block javascripts %}
+  {{ austral_admin_scripts('documentation') }}
+{% endblock %}
+
+{# The links of the site are loaded by the module ReloadTrigger of the design system: it replaces these elements #}
+{% block body_attributes %} data-uri="{{ app.request.requestUri }}" data-reload-trigger-enabled="{{ {refresh: {default: ['.layout-menu', '#content', '.layout-summary']}, refreshElementsClass: []}|json_encode }}"{% endblock %}
+
+{% block body %}
+  {{ include('design/theme.html.twig') }}
+  <a class="skip-link" href="#content">{{ 'documentation.skip'|trans({}, 'austral') }}</a>
+  {{ include('documentation/header/header.html.twig') }}
+  <div class="layout">
+    <aside class="layout-menu" id="menu" data-menu>
+      {{ include('documentation/links/links.html.twig') }}
+      {{ documentation_menu(currentPage ?? null) }}
+    </aside>
+    <main class="layout-content" id="content" tabindex="-1">
+      {% block content %}{% endblock %}
+      {# A person connected to the back office edits the page here. In the part replaced by ReloadTrigger: it follows the page #}
+      <twig:Austral:QuickEdit/>
+    </main>
+    <aside class="layout-summary">
+      {% block summary %}{% endblock %}
+    </aside>
+  </div>
+  {{ include('documentation/search/modal.html.twig') }}
+  {{ include('@AustralDesign/components/notification/notifications.html.twig', {flashes: {}}) }}
+{% endblock %}

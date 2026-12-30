@@ -1,0 +1,29 @@
+{# The ways to log in: the one chosen (a radio button) is played on the card, by the styles only #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set group = 'security-' ~ (anchor ?: 'method') %}
+<section class="section security"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="security-body">
+    <div>
+      {{ site.heading(values) }}
+      <fieldset class="security-methods" data-reveal="up">
+        <legend class="visually-hidden">{{ 'website.scene.login.methods'|trans({}, 'austral') }}</legend>
+        {% for method in values.methods %}
+          {% set scene = method.scene.value ?? 'passkey' %}
+          <label class="security-method">
+            <input type="radio" class="visually-hidden" name="{{ group }}" value="{{ scene }}"{% if loop.first %} checked{% endif %}>
+            <twig:Austral:Picto name="{{ {passkey: 'austral-picto/user-check', phone: 'austral-picto/qrcode', app: 'austral-picto/smartphone', email: 'austral-picto/mail'}[scene] }}" theme="fill"/>
+            <span><strong>{{ method.title }}</strong>{{ method.text }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+    </div>
+    <div class="security-visual color-blue" data-reveal="up" aria-hidden="true" inert>
+      {% for method in values.methods %}
+        {% set scene = method.scene.value ?? 'passkey' %}
+        <div class="login login-{{ scene }}">{{ include('website/scene/login-' ~ scene ~ '.html.twig') }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {{ include('website/points.html.twig', {points: values.points ?? []}) }}
+  {% if values.link %}<div class="section-link" data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+</section>

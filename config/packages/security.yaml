@@ -1,0 +1,99 @@
+# Security of the Austral back office. Kept by the skeleton: the recipe of symfony/security-bundle does not replace
+# an existing file. The users and their provider "austral_security_user" come from austral/security-bundle.
+security:
+  firewalls:
+    dev:
+      pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+      security: false
+
+    # MCP server (austral/mcp-bundle): the AI connects with a token of a user of the back office
+    austral_mcp_oauth:
+      pattern: ^(%austral_mcp.path%/oauth/|/\.well-known/oauth-)
+      security: false
+    austral_mcp:
+      pattern: ^%austral_mcp.path%$
+      stateless: true
+      provider: austral_security_user
+      user_checker: austral.security.user_checker
+      entry_point: austral.mcp.authentication_entry_point
+      access_token:
+        token_handler: austral.mcp.token_handler
+        failure_handler: austral.mcp.authentication_entry_point
+
+    # Back office, under %austral_admin.path% (config/packages/austral_admin.yaml)
+    austral_admin:
+      pattern: ^%austral_admin.path%
+      lazy: true
+      provider: austral_security_user
+      user_checker: austral.security.user_checker
+      form_login:
+        login_path: austral_admin_security_login
+        check_path: austral_admin_security_login
+        default_target_path: austral_admin_index
+        use_referer: true
+        enable_csrf: true
+      login_link:
+        check_route: austral_admin_security_login_link_check
+        # the link stops working when one of these properties changes
+        signature_properties: [ id, email, password, isActive ]
+        lifetime: 600 # seconds
+        max_uses: 1
+        # the link opens a confirmation page and logs in on submit: mail scanners do not use the link up
+        check_post_only: true
+        login_path: austral_admin_security_login
+        default_target_path: austral_admin_index
+      two_factor:
+        auth_form_path: austral_admin_security_two_factor
+        check_path: austral_admin_security_two_factor_check
+        default_target_path: austral_admin_index
+        enable_csrf: true
+      passkey:
+        login_path: austral_admin_security_login
+        check_path: austral_admin_security_passkey_check
+        default_target_path: austral_admin_index
+      passkey_phone:
+        login_path: austral_admin_security_login
+        check_path: austral_admin_security_phone_login_check
+        default_target_path: austral_admin_index
+      # 5 failed logins in 15 minutes block the account and the IP address for a while (symfony/rate-limiter)
+      login_throttling:
+        max_attempts: 5
+        interval: '15 minutes'
+      remember_me:
+        secret: '%kernel.secret%'
+        lifetime: 604800 # 1 week, only when "remember me" is checked
+        signature_properties: [ password, isActive, trustedTokenVersion ]
+      logout:
+        path: austral_admin_security_logout
+        target: austral_admin_security_login
+
+    # Lists of pictos of the fields of the back office (austral/graphic-items-bundle, role ROLE_ADMIN_ACCESS checked by
+    # the bundle): outside of %austral_admin.path%, with the session of the back office (same context, no other login)
+    austral_graphic_items:
+      pattern: ^/graphic-items/libraries/
+      context: austral_admin
+      lazy: true
+      provider: austral_security_user
+
+    # Website: knows the user of the back office (same context), who sees the draft pages. No login of its own
+    website:
+      context: austral_admin
+      lazy: true
+      provider: austral_security_user
+
+  # The first matching rule is used
+  access_control:
+    - { path: '^%austral_mcp.path%$', roles: IS_AUTHENTICATED_FULLY }
+    - { path: '^%austral_admin.path%/login/2fa', roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+    - { path: '^%austral_admin.path%/(login|logout|password)', roles: PUBLIC_ACCESS }
+    - { path: '^%austral_admin.path%', roles: ROLE_ADMIN_ACCESS }
+
+when@test:
+  security:
+    password_hashers:
+      # Password hashers are resource-intensive by design: in tests, the lowest cost is enough.
+      Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+        algorithm: auto
+        cost: 4
+        time_cost: 3
+        memory_cost: 10

@@ -1,0 +1,19 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Note that the session will be started ONLY if you read or write from it.
+    # The session of the back office is shared by austral.dev and doc.austral.dev (cookie of the parent domain, e.g.
+    # ".austral.dev"): the quick edit of the documentation knows the user. Empty: the cookie of the host only
+    session:
+        name: austral_website_session
+        cookie_domain: '%env(default::SESSION_COOKIE_DOMAIN)%'
+
+    #esi: true
+    #fragments: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

@@ -1,0 +1,7 @@
+{# The code of the application goes from the phone to the form #}
+<div class="login-device"><span>Austral</span><strong>482 917</strong><i></i></div>
+<div class="login-card">
+  <strong>{{ 'website.scene.login.code'|trans({}, 'austral') }}</strong>
+  <div class="login-digits">{% for digit in [4, 8, 2, 9, 1, 7] %}<span><b>{{ digit }}</b></span>{% endfor %}</div>
+  {{ include('website/scene/login-done.html.twig') }}
+</div>

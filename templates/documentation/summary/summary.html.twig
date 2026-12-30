@@ -1,0 +1,14 @@
+{# "On this page": the titles h2 and h3 #}
+{% set titles = titles|filter(title => title.tag != 'h4') %}
+{% if titles|length > 1 %}
+  <nav class="summary" aria-label="{{ 'documentation.summary'|trans({}, 'austral') }}" data-summary>
+    <twig:Austral:Title htmlTag="h2" size="2xs" value="{{ 'documentation.summary'|trans({}, 'austral') }}"/>
+    <ul>
+      {% for title in titles %}
+        <li class="summary-{{ title.tag }}">
+          <twig:Austral:Button href="#{{ title.anchor }}" theme="link" size="sm" align="extended" isInternal="{{ false }}" entitled="{{ title.title|striptags|replace({'&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&amp;': '&'}) }}"/>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,38 @@
+# First lines of the module "Structured data" (App\JsonLd\MappingInstaller), then changed in the back office.
+# site: keyname of the domain. page: keyname of a page (without it: the whole site). values: those that are not the default ones,
+# a value, a text by language, or a variable. The types of the bundles and of their pages are the attributes #[JsonLd] of the entities.
+- site: austral
+  type: organization
+  values: { name: Austral, url: 'https://austral.dev' }
+- site: austral
+  type: website
+  values:
+    name: Austral
+    description:
+      fr: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site.
+      en: Austral adds a complete back office to a Symfony project, for a business application, a customer area, a shop or a website.
+- site: austral
+  page: austral-homepage
+  type: software_application
+  values:
+    name: Austral
+    description:
+      fr: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site. Libre, sous licence MIT.
+      en: Austral adds a complete back office to a Symfony project, for a business application, a customer area, a shop or a website. Free, under the MIT license.
+    applicationCategory: DeveloperApplication
+    operatingSystem: Linux, macOS, Windows
+    offers.price: 0
+    offers.priceCurrency: EUR
+- site: austral
+  page: austral-faq
+  type: faq_page
+  values:
+    mainEntity: { items: '%site.questions%', name: '%item.question%', acceptedAnswer.text: '%item.answer%' }
+- site: documentation
+  type: organization
+  values: { name: Austral, url: 'https://austral.dev' }
+- site: documentation
+  type: website
+  values:
+    name: Austral Docs
+    description: { fr: La documentation des bundles Austral., en: The documentation of the Austral bundles. }

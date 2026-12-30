@@ -1,0 +1,47 @@
+{# Parts shared by the sections of austral.dev #}
+{# Link of a field "Button": theme of Austral:Button, "link" with an arrow by default #}
+{% macro link(link, theme = 'link') %}
+  {% if link and link.href %}
+    <twig:Austral:Button href="{{ link.href }}" theme="{{ theme }}" size="md" entitled="{{ link.label }}" {{ ...(link.target ? {target: link.target, rel: link.rel} : {}) }}>
+      <twig:block name="pictoRight">{% if theme == 'link' %}<twig:Austral:Picto name="{{ is_external_link(link.href) ? 'austral-picto/arrow-rightup' : 'austral-picto/arrow-right' }}" theme="fill" size="sm"/>{% endif %}</twig:block>
+    </twig:Austral:Button>
+  {% endif %}
+{% endmacro %}
+
+{# A capture of the back office, and the one of the dark theme: the styles show one of them.
+   The other is not loaded, except the first capture of the page #}
+{% macro capture(image, image_dark, sizes, is_first = false, is_revealed = true) %}
+  {% if image %}
+    <span class="capture{{ image_dark ? ' capture-themes' }}"{% if is_revealed %} data-reveal="capture"{% endif %}>
+      {{ _self.image(image, image.alt, sizes, is_first) }}
+      {% if image_dark %}{{ _self.image(image_dark, image_dark.alt ?: image.alt, sizes) }}{% endif %}
+    </span>
+  {% endif %}
+{% endmacro %}
+
+{# 1280 x 800, or twice more #}
+{% macro image(image, alt, sizes, is_first = false) %}
+  <img alt="{{ alt }}" width="1280" height="800" sizes="{{ sizes }}"
+       src="{{ austral_content_block_image_url(image, 'original', 'resize', 1280) }}"
+       srcset="{% for width in [640, 960, 1280, 1920] %}{{ austral_content_block_image_url(image, 'original', 'resize', width) }} {{ width }}w, {% endfor %}{{ austral_content_block_image_url(image, 'original', 'resize', 2560) }} 2560w"
+       {{ is_first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' }}>
+{% endmacro %}
+
+{% macro title(title, tag, size) %}
+  <twig:Austral:Title htmlTag="{{ tag }}" size="{{ size }}" value="{{ title|e }}" data-reveal="title"/>
+{% endmacro %}
+
+{% macro text(text, size = 'md') %}
+  {% if text %}<twig:Austral:Text size="{{ size }}" value="{{ text|e }}" data-reveal="up"/>{% endif %}
+{% endmacro %}
+
+{% macro heading(values) %}
+  <header class="section-heading">
+    {{ _self.title(values.title.text ?? '', 'h2', 'xl') }}
+    {{ _self.text(values.text) }}
+  </header>
+{% endmacro %}
+
+{% macro code(code, is_revealed = true) %}
+  {% if code %}{{ include('design/code.html.twig', {code: code, reveal: is_revealed}) }}{% endif %}
+{% endmacro %}

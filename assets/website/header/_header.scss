@@ -1,0 +1,117 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+  height: var(--header-height);
+  padding: 0 clamp(2rem, 4vw, 6.4rem);
+  border-bottom: 1px solid transparent;
+  background: var(--neutral-light);
+  transition: border-color 0.3s;
+
+  .is-scrolled & {
+    border-color: var(--content-border-color);
+  }
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.96rem;
+  color: var(--content-text-color);
+  font-size: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-menu {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 3.2rem;
+  font-size: 1.5rem;
+
+  ul {
+    display: flex;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.site-header .site-menu-toggle {
+  display: none;
+}
+
+// The whole menu on a small computer: closer links
+@media (max-width: 90rem) {
+  .site-header,
+  .site-menu {
+    gap: 2rem;
+  }
+
+  .site-menu ul {
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 84rem) {
+  .site-header .site-menu-toggle {
+    display: inline-flex;
+    order: 3;
+  }
+
+  .site-logo {
+    margin-right: auto;
+  }
+
+  .site-menu {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2.4rem;
+    padding: 2.4rem clamp(2rem, 4vw, 6.4rem);
+    background: var(--neutral-light);
+    overflow-y: auto;
+    display: none;
+
+    ul {
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+  }
+
+  .site-menu .button {
+    --button-height: 4.4rem;
+    --button-font-size: 2.2rem;
+  }
+
+  .site-menu-sites {
+    padding-top: 2.4rem !important;
+    border-top: 1px solid var(--content-border-color);
+  }
+
+  .is-menu-open {
+    overflow: hidden;
+
+    .site-menu {
+      display: flex;
+    }
+  }
+}

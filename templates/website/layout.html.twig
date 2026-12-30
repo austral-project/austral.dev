@@ -1,0 +1,36 @@
+{# Every page of austral.dev: header, sections, footer #}
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+  <script nonce="{{ austral_csp_nonce() }}">
+    {# The elements to reveal are hidden before the first paint, and shown if the scripts do not come #}
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches)
+    {
+      const root = document.documentElement;
+      root.classList.add("is-animated");
+      setTimeout(() => root.classList.contains("is-motion-ready") || root.classList.remove("is-animated"), 4000);
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="{{ asset('bundles/australdesign/images/logo.svg') }}">
+  {{ austral_admin_styles('website') }}
+{% endblock %}
+
+{% block javascripts %}
+  {{ austral_admin_scripts('website') }}
+{% endblock %}
+
+{# The links of the site are loaded by the module ReloadTrigger of the design system: it replaces these elements #}
+{% block body_attributes %} data-uri="{{ app.request.requestUri }}" data-reload-trigger-enabled="{{ {refresh: {default: ['.site-menu', '#content', '.site-footer']}, refreshElementsClass: []}|json_encode }}"{% endblock %}
+
+{% block body %}
+  {{ include('design/theme.html.twig') }}
+  <a class="skip-link" href="#content">{{ 'documentation.skip'|trans({}, 'austral') }}</a>
+  {{ include('website/header/header.html.twig') }}
+  <main id="content" tabindex="-1">
+    {% block content %}{% endblock %}
+    {# A person connected to the back office edits the page here. In the part replaced by ReloadTrigger: it follows the page #}
+    <twig:Austral:QuickEdit/>
+  </main>
+  {{ include('website/footer/footer.html.twig') }}
+  {{ include('@AustralDesign/components/notification/notifications.html.twig', {flashes: {}}) }}
+{% endblock %}

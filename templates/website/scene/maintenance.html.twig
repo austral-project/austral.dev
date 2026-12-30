@@ -1,0 +1,5 @@
+{# Who sees what during the maintenance #}
+<ul>
+  <li>{{ 'website.scene.maintenance.visitors'|trans({}, 'austral') }}<twig:Austral:Status status="warning" value="{{ 'website.scene.maintenance.waiting'|trans({}, 'austral') }}"/></li>
+  <li>{{ 'website.scene.maintenance.you'|trans({}, 'austral') }}<twig:Austral:Status status="success" value="{{ 'website.scene.maintenance.site'|trans({}, 'austral') }}"/></li>
+</ul>

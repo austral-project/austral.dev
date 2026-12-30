@@ -1,0 +1,222 @@
+# Sections of the page of austral.dev, created by "php bin/console app:website:install" (App\Website\ComponentInstaller).
+# Then they are changed in the back office: a component that exists is never written again.
+# name: in the first language of the back office (fr); en: English translation.
+site-hero:
+  name: Ouverture
+  en: Opening
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h1 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    primary: { type: button, name: Bouton principal, en: Main button }
+    secondary: { type: button, name: Second bouton, en: Second button }
+    command: { type: code, name: Commande à copier, en: Command to copy, options: { languages: [ bash ] } }
+    code: { type: code, name: Code devant la capture, en: Code over the capture, options: { languages: [ php ] } }
+    image: { type: image, name: Capture, en: Capture }
+    image_dark: { type: image, name: Capture en thème sombre, en: Capture in the dark theme }
+
+site-steps:
+  name: Du code à l'écran
+  en: From the code to the screen
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    steps:
+      type: list
+      name: Étapes
+      en: Steps
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+        code: { type: code, name: Code, en: Code, options: { languages: [ php, yaml, twig, bash ] } }
+        image: { type: image, name: Capture, en: Capture }
+        image_dark: { type: image, name: Capture en thème sombre, en: Capture in the dark theme }
+
+site-feature:
+  name: Fonctionnalité
+  en: Feature
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: wysiwyg, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    image: { type: image, name: Capture, en: Capture }
+    image_dark: { type: image, name: Capture en thème sombre, en: Capture in the dark theme }
+    color: { type: choice, name: Couleur, en: Color, options: { choices: { none: Aucune, blue: Bleu, green: Vert, yellow: Jaune, pink: Rose, purple: Violet } } }
+    side: { type: choice, name: Place du texte, en: Place of the text, options: { choices: { left: À gauche, right: À droite } } }
+
+site-conversation:
+  name: Conversation avec une IA
+  en: Conversation with an AI
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    messages:
+      type: list
+      name: Messages
+      en: Messages
+      fields:
+        author: { type: choice, name: Auteur, en: Author, options: { choices: { user: Utilisateur, tool: Outil, assistant: IA } } }
+        text: { type: textarea, name: Texte, en: Text }
+    points:
+      type: list
+      name: Points forts
+      en: Strong points
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+
+site-compare:
+  name: Comparer deux captures
+  en: Compare two captures
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    before: { type: image, name: Première capture, en: First capture }
+    after: { type: image, name: Seconde capture, en: Second capture }
+
+site-security:
+  name: Connexion
+  en: Login
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    methods:
+      type: list
+      name: Méthodes
+      en: Methods
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+        scene: { type: choice, name: Scène, en: Scene, options: { choices: { passkey: Passkey, phone: Téléphone, app: Application, email: Email } } }
+    points:
+      type: list
+      name: Points forts
+      en: Strong points
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+
+site-api:
+  name: API et front
+  en: API and front-end
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    fronts:
+      type: list
+      name: Exemples de code
+      en: Examples of code
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        code: { type: code, name: Code, en: Code, options: { languages: [ js, html ] } }
+    points:
+      type: list
+      name: Points forts
+      en: Strong points
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+
+site-demo:
+  name: Démonstration
+  en: Demonstration
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    image: { type: image, name: Capture, en: Capture }
+    image_dark: { type: image, name: Capture en thème sombre, en: Capture in the dark theme }
+
+site-tiles:
+  name: Tuiles
+  en: Tiles
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    tiles:
+      type: list
+      name: Tuiles
+      en: Tiles
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+        scene: { type: choice, name: Scène, en: Scene, options: { choices: { code: Code à six chiffres, rights: Droits, trash: Corbeille, activity: Activité, errors: Erreurs, email: Email, cache: Cache, live: Temps réel, sites: Sites, languages: Langues, crop: Recadrage, password: Mot de passe, robots: Robots, maintenance: Maintenance, cases: Dossiers, clients: Clients, order: Commande, booking: Réservations, page: Page } } }
+        color: { type: choice, name: Couleur, en: Color, options: { choices: { none: Aucune, blue: Bleu, green: Vert, yellow: Jaune, pink: Rose, purple: Violet } } }
+
+site-terminal:
+  name: Commande et ses fichiers
+  en: Command and its files
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    code: { type: code, name: Commande, en: Command, options: { languages: [ bash ] } }
+    files: { type: textarea, name: Fichiers écrits (un par ligne), en: Files written (one by line) }
+    color: { type: choice, name: Couleur, en: Color, options: { choices: { none: Aucune, blue: Bleu, green: Vert, yellow: Jaune, pink: Rose, purple: Violet } } }
+
+site-bundles:
+  name: Liste des bundles
+  en: List of the bundles
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+
+site-roadmap:
+  name: À venir
+  en: To come
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+
+site-faq:
+  name: Questions fréquentes
+  en: Frequent questions
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    scope: { type: choice, name: Questions, en: Questions, options: { choices: { highlighted: "Celles de l'accueil", all: "Toutes, par catégorie" } } }
+
+site-start:
+  name: Démarrer
+  en: Get started
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    code: { type: code, name: Commandes, en: Commands, options: { languages: [ bash ] } }
+    primary: { type: button, name: Bouton principal, en: Main button }
+    secondary: { type: button, name: Second bouton, en: Second button }
+
+site-sitemap:
+  name: Plan du site
+  en: Sitemap
+  fields:
+    text: { type: textarea, name: Texte, en: Text }
+
+site-links:
+  name: Liens
+  en: Links
+  owner: Navigation
+  fields:
+    links:
+      type: list
+      name: Liens
+      en: Links
+      fields:
+        link: { type: button, name: Lien, en: Link }

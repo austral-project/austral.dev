@@ -1,0 +1,23 @@
+{# Path, title and package of a document #}
+{% set index = currentPage.bundle ?? currentPage.parent ?? null %}
+{% set path = [{entitled: 'Documentation', url: path('austral_website_homepage'), translate: false}] %}
+{% if index %}
+  {% set path = path|merge([{entitled: index.title|replace({'`': ''}), url: austral_path(index), translate: false}]) %}
+{% endif %}
+<header class="document-header">
+  <twig:Austral:Breadcrumb items="{{ path|merge([{entitled: currentPage.title|replace({'`': ''}), url: '', translate: false}]) }}"/>
+  <twig:Austral:Title htmlTag="h1" size="lg" value="{{ currentPage.title|documentation_inline }}"/>
+  {% if currentPage.package is defined and currentPage.package %}
+    <div class="package">
+      <twig:Austral:Tag value="{{ currentPage.package }}">
+        <twig:block name="picto"><twig:Austral:Picto name="austral-picto/package" theme="fill"/></twig:block>
+      </twig:Austral:Tag>
+      {% if currentPage.repositoryUrl %}
+        <twig:Austral:Button href="{{ currentPage.repositoryUrl }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ 'documentation.repository'|trans({}, 'austral') }}">
+          <twig:block name="picto"><twig:Austral:Picto name="austral-picto/github" theme="fill" size="sm"/></twig:block>
+        </twig:Austral:Button>
+      {% endif %}
+    </div>
+    {{ include('documentation/bundle-status/bundle-status.html.twig', {bundle: currentPage, status: documentation_bundle_status(currentPage)}) }}
+  {% endif %}
+</header>

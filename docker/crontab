@@ -1,0 +1,6 @@
+# Tasks of the project, run by Supercronic (in the image australproject/php): supercronic docker/crontab
+10 3 * * * cd /home/www-data/website && php bin/console austral:log:purge
+20 3 * * * cd /home/www-data/website && php bin/console austral:activity:purge
+30 3 * * * cd /home/www-data/website && php bin/console austral:trash:purge
+40 3 * * * cd /home/www-data/website && php bin/console austral:mcp:oauth:purge
+17 * * * * cd /home/www-data/website && php bin/console app:bundles:refresh

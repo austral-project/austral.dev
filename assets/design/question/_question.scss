@@ -1,0 +1,26 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Under an answer, the pages of the documentation that detail it
+.question-documents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  margin-top: 0.8rem;
+
+  .button .entitled {
+    text-transform: none;
+  }
+
+  > span {
+    color: var(--base-500);
+    font-size: 1.3rem;
+  }
+}

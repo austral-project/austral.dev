@@ -1,0 +1,7 @@
+{# An extract of code (value of the field "Code"): colored by assets/documentation/code, copied by the component clipboard #}
+<div class="code" data-code{% if reveal ?? false %} data-reveal="code"{% endif %}>
+<pre tabindex="0" role="group" aria-label="{{ 'documentation.code.entitled'|trans({}, 'austral') }}"><code class="language-{{ code.language }}">{{ code.code }}</code></pre>
+<twig:Austral:Button htmlTag="button" type="button" theme="outline" size="xs" class="code-copy" entitled="{{ 'documentation.code.copy'|trans({}, 'austral') }}" data-clipboard-message="{{ 'documentation.code.copied'|trans({}, 'austral') }}" hidden="">
+  <twig:block name="picto"><twig:Austral:Picto name="austral-picto/copy" theme="fill" size="sm"/></twig:block>
+</twig:Austral:Button>
+</div>

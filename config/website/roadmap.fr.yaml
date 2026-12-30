@@ -1,0 +1,31 @@
+# First items to come in French (App\Website\RoadmapInstaller), by status, then changed in the back office (module Roadmap).
+# bundles: also in their documentation.
+in_progress:
+  - title: Accessibilité
+    text: Une administration utilisable par tous, au clavier comme avec un lecteur d'écran. Nous contrôlons chaque écran nous-mêmes, avec les critères du RGAA.
+    bundles: [ design-bundle, admin-bundle ]
+  - title: Reprendre les données de la 3.1
+    text: Un outil qui convertit la base de données d'un projet en 3.1 vers la 4.0.
+planned:
+  - title: Se connecter avec le compte de l'entreprise
+    text: Une connexion par un fournisseur OpenID Connect, qui peut aussi donner les groupes de l'utilisateur.
+    bundles: [ security-bundle ]
+  - title: Traduire avec une IA
+    text: L'IA connectée lit un contenu, le traduit et l'enregistre dans une autre langue.
+    bundles: [ mcp-bundle, entity-translate-bundle ]
+  - title: Relire le travail de l'IA
+    text: Un journal de ce qu'elle a changé, et des modifications gardées en brouillon jusqu'à votre accord.
+    bundles: [ mcp-bundle, activity-bundle ]
+considered:
+  - title: Publication programmée
+    text: Un brouillon, une relecture, une date de publication, et le retour à une version précédente.
+    bundles: [ website-bundle, content-block-bundle ]
+  - title: Médiathèque
+    text: Tous les fichiers au même endroit, sur le serveur ou sur un stockage S3.
+    bundles: [ entity-file-bundle ]
+  - title: Correction des textes par une IA
+    text: L'IA propose une correction dans le formulaire, vous l'acceptez ou vous la refusez.
+    bundles: [ form-bundle, admin-bundle ]
+  - title: Consentement aux cookies
+    text: Les vidéos et les mesures d'audience ne se chargent qu'après l'accord du visiteur.
+    bundles: [ http-bundle ]

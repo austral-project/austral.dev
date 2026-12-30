@@ -1,0 +1,336 @@
+# First questions of the FAQ in French (App\Website\FaqInstaller), then changed in the back office (module FAQ).
+# highlighted: also on the homepage. bundles: also at the end of their documentation.
+# pages: links to the documentation under the answer (without page: to the bundles). The answers are in HTML.
+- category: Découvrir Austral
+  questions:
+    - question: "Combien coûte Austral ?"
+      highlighted: true
+      answer: >-
+        <p>Rien. Austral est libre, sous licence MIT, pour un projet personnel comme pour un projet commercial.</p>
+    - question: "Austral sert-il seulement à faire des sites ?"
+      highlighted: true
+      pages: [ demarrer/organiser-le-projet ]
+      answer: >-
+        <p>Non. Le site public est facultatif : l'administration fonctionne seule, pour une application métier, un espace client ou un outil interne.</p><p>Austral ne fournit pas le métier lui-même, comme un panier, un paiement ou la séparation des données de vos clients. Vous l'écrivez dans votre projet, comme dans toute application Symfony.</p>
+    - question: "Dois-je changer ma façon d'écrire du Symfony ?"
+      highlighted: true
+      pages: [ demarrer/organiser-le-projet ]
+      answer: >-
+        <p>Non. Votre projet reste un projet Symfony : vos entités, vos contrôleurs, votre fichier <code>security.yaml</code> et vos migrations vous appartiennent.</p>
+    - question: "Faut-il installer tous les bundles ?"
+      highlighted: true
+      pages: [ demarrer ]
+      answer: >-
+        <p>Non. Chaque bundle a son rôle et la plupart fonctionnent sans l'administration. Vous pouvez prendre seulement les formulaires, les listes ou les traductions.</p>
+    - question: "Faut-il écrire du JavaScript ?"
+      bundles: [ admin-bundle ]
+      pages: [ admin-bundle/personnaliser ]
+      answer: >-
+        <p>Non. La liste, les filtres et le formulaire se décrivent en PHP, et l'administration est déjà interactive. Vous pouvez y ajouter vos propres composants si vous en avez besoin.</p>
+    - question: "Austral 4.0 est-il terminé ?"
+      highlighted: true
+      answer: >-
+        <p>Pas encore. Il est en développement et son code peut changer avant la version finale. Les commandes de ce site installent la version en cours.</p>
+- category: Installer
+  questions:
+    - question: "Que faut-il pour l'héberger ?"
+      highlighted: true
+      pages: [ demarrer/mise-en-production ]
+      answer: >-
+        <p>PHP 8.4 et une base de données : MariaDB, MySQL ou PostgreSQL. Le projet de départ contient aussi un <code>Dockerfile</code> et un <code>compose.yaml</code> pour construire les images de production.</p>
+    - question: "Puis-je l'ajouter à un projet Symfony qui existe déjà ?"
+      bundles: [ admin-bundle ]
+      answer: >-
+        <p>Oui, s'il utilise PHP 8.4 et Symfony 7.4. Les bundles s'installent avec Composer, un par un. Pour un nouveau projet, partez plutôt de <code>austral/skeleton</code>.</p>
+    - question: "Peut-on l'essayer sans installer PHP ?"
+      pages: [ demarrer/installer ]
+      answer: >-
+        <p>Oui, avec Docker. PHP, Composer, Node.js et la base de données tournent dans des conteneurs, et les fichiers créés restent dans votre dossier.</p>
+    - question: "Comment passer de la version 3.1 à la 4.0 ?"
+      answer: >-
+        <p>Les bundles qui changent ont un fichier <code>UPGRADE-4.0.md</code>, avec les différences et les commandes à lancer. Sauvegardez votre base de données avant de commencer.</p>
+- category: Contenus et site public
+  questions:
+    - question: "Le site public est-il obligatoire ?"
+      bundles: [ website-bundle ]
+      pages: [ demarrer/site-public ]
+      answer: >-
+        <p>Non. Le projet de départ installe l'administration seule. Une commande ajoute le site public le jour où vous en avez besoin.</p>
+    - question: "Peut-on faire le site avec Next.js ou Nuxt ?"
+      highlighted: true
+      bundles: [ api-bundle ]
+      pages: [ api-bundle, api-bundle/previsualisation-et-webhook ]
+      answer: >-
+        <p>Oui. Une API donne les pages, leurs blocs, leur référencement et leurs images en JSON. Elle est fermée par défaut : votre front la lit avec un jeton, et un autre peut montrer les brouillons. Votre site est prévenu quand un contenu change.</p>
+    - question: "Mes contenus sont-ils ouverts à tous avec l'API ?"
+      bundles: [ api-bundle ]
+      pages: [ api-bundle, api-bundle/reference ]
+      answer: >-
+        <p>Non. Sans jeton, l'API ne donne rien. Vous créez un jeton par front, avec une date de fin, et vous le révoquez quand vous voulez. Les brouillons demandent un droit de plus, et vous choisissez les réglages du site que l'API donne.</p>
+    - question: "Peut-on gérer plusieurs sites et plusieurs langues ?"
+      bundles: [ domain-bundle, entity-translate-bundle ]
+      pages: [ website-bundle/langues-et-domaines, domain-bundle/domaines ]
+      answer: >-
+        <p>Oui, avec une seule installation. Chaque site a son domaine, ses pages et ses adresses. Une page se publie langue par langue.</p>
+    - question: "Que se passe-t-il quand je change l'adresse d'une page ?"
+      bundles: [ seo-bundle ]
+      pages: [ seo-bundle/adresses ]
+      answer: >-
+        <p>L'ancienne adresse redirige vers la nouvelle. Les liens déjà partagés continuent de fonctionner, y compris ceux des pages placées en dessous.</p>
+    - question: "Peut-on modifier une page sans ouvrir l'administration ?"
+      bundles: [ admin-bundle ]
+      pages: [ admin-bundle/modifier-depuis-le-site ]
+      answer: >-
+        <p>Oui. Une fois connecté, vous voyez un bouton sur le site. Il ouvre un court formulaire, et la page se recharge avec le nouveau contenu.</p>
+    - question: "Peut-on retrouver un élément supprimé ?"
+      bundles: [ trash-bundle ]
+      pages: [ trash-bundle/corbeille, trash-bundle/objets-lies ]
+      answer: >-
+        <p>Oui. La corbeille garde les contenus que vous avez choisis d'y mettre, et les restaure avec leurs liens.</p>
+    - question: "Un contributeur peut-il abîmer la mise en page ?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/composants, content-block-bundle/editeur ]
+      answer: >-
+        <p>Non. Il choisit des blocs que vous avez préparés et remplit leurs champs, sans toucher au code. Vous décidez aussi quels blocs une zone accepte, et combien.</p>
+    - question: "Peut-on afficher le même contenu sur plusieurs pages ?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/bibliotheques-et-navigations ]
+      answer: >-
+        <p>Oui, avec une bibliothèque : un groupe de blocs que vous écrivez une fois et que vous posez où vous voulez. Une modification se voit partout.</p>
+    - question: "Les blocs servent-ils seulement au site ?"
+      bundles: [ content-block-bundle ]
+      pages: [ content-block-bundle/templates, api-bundle/lire-les-contenus ]
+      answer: >-
+        <p>Non. Les mêmes blocs peuvent aussi donner un email, ou du JSON pour une application. Chaque façon de les afficher est un canal, avec ses propres templates.</p>
+    - question: "Faut-il préparer les images avant de les envoyer ?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/images ]
+      answer: >-
+        <p>Non. L'original est gardé, et les miniatures sont créées à la demande, à la taille que votre template réclame.</p>
+    - question: "Peut-on cadrer une photo autrement sur téléphone ?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/recadrage ]
+      answer: >-
+        <p>Oui. Dans l'administration, vous choisissez une zone de l'image pour l'ordinateur, la tablette et le téléphone. Sans recadrage, l'image entière est affichée.</p>
+    - question: "Peut-on réserver un fichier à certaines personnes ?"
+      bundles: [ entity-file-bundle ]
+      pages: [ entity-file-bundle/fichiers-prives ]
+      answer: >-
+        <p>Oui. Un fichier privé est rangé hors du dossier public, et vous décidez qui peut l'ouvrir. Ses miniatures sont protégées aussi.</p>
+    - question: "Peut-on changer le texte d'un email sans développeur ?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/administration, email-bundle/modeles ]
+      answer: >-
+        <p>Oui. L'objet, le texte et les adresses sont dans un modèle, avec un texte par langue. Il se modifie dans l'administration : l'aperçu suit votre saisie, et vous pouvez envoyer un test.</p>
+    - question: "Peut-on mettre notre logo dans les emails ?"
+      bundles: [ email-bundle, design-bundle ]
+      pages: [ design-bundle/emails, email-bundle/emails-systeme ]
+      answer: >-
+        <p>Oui. Trois gabarits sont fournis, avec le logo et le nom du site, et vous pouvez ajouter le vôtre. Les emails de sécurité, comme le mot de passe oublié, les utilisent aussi, et leurs textes se modifient dans l'administration.</p>
+    - question: "Comment savoir si un email est parti ?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/historique ]
+      answer: >-
+        <p>Chaque email est noté dans un historique, avec son état et le message d'erreur s'il a échoué. « Envoyé » ne veut pas dire « reçu » : le serveur du destinataire peut encore le refuser.</p>
+    - question: "Elasticsearch est-il obligatoire ?"
+      bundles: [ elastic-search-bundle ]
+      answer: >-
+        <p>Non. C'est un moteur de recherche en option pour votre site. Même installé, le bundle n'envoie rien tant que vous ne l'activez pas.</p>
+    - question: "Faut-il relancer l'indexation après chaque modification ?"
+      bundles: [ elastic-search-bundle ]
+      pages: [ elastic-search-bundle/indexer ]
+      answer: >-
+        <p>Non. Vous créez l'index une fois, puis chaque enregistrement et chaque suppression le mettent à jour. Recréez-le seulement si vous changez le type d'un champ.</p>
+    - question: "La recherche tient-elle compte des accents ?"
+      bundles: [ elastic-search-bundle ]
+      pages: [ elastic-search-bundle/rechercher ]
+      answer: >-
+        <p>Non, et c'est voulu : « ete » trouve « Été ». Les majuscules ne comptent pas non plus, et les trois premières lettres d'un mot suffisent.</p>
+- category: Interface
+  questions:
+    - question: "Peut-on mettre l'administration à nos couleurs ?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/theme, admin-bundle/personnaliser ]
+      answer: >-
+        <p>Oui. Vous copiez le fichier de couleurs du thème dans votre projet, vous le modifiez et vous relancez la construction. Vous ne touchez pas aux styles des composants.</p>
+    - question: "Le mode sombre est-il prévu ?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/theme ]
+      answer: >-
+        <p>Oui, pour toute l'interface. Il peut être choisi, ou suivre le réglage de l'appareil.</p>
+    - question: "Peut-on utiliser le design system sur le site public ?"
+      bundles: [ design-bundle ]
+      pages: [ design-bundle/composants, design-bundle/assets ]
+      answer: >-
+        <p>Oui. Les boutons, les titres, les fenêtres et les formulaires sont des composants Twig utilisables partout. Ce site et sa documentation sont faits avec eux.</p>
+    - question: "Combien de pictos sont fournis ?"
+      bundles: [ graphic-items-bundle ]
+      pages: [ graphic-items-bundle/choisir ]
+      answer: >-
+        <p>Plus de 450 pictos d'Austral, et plus de 3 300 logos de marques avec Simple Icons. Une recherche permet de les trouver dans l'administration.</p>
+    - question: "Puis-je ajouter mes propres pictos ?"
+      bundles: [ graphic-items-bundle ]
+      pages: [ graphic-items-bundle/bibliotheques ]
+      answer: >-
+        <p>Oui, de deux façons : un dossier de fichiers SVG livré avec votre code, ou un envoi depuis l'administration, sans développeur.</p>
+- category: Intelligence artificielle
+  questions:
+    - question: "Faut-il une clé d'API pour connecter une IA ?"
+      highlighted: true
+      bundles: [ mcp-bundle ]
+      pages: [ mcp-bundle/jetons, mcp-bundle/oauth ]
+      answer: >-
+        <p>Non. L'IA reste chez l'utilisateur, qui la connecte avec son compte. Aucun module ne lui est ouvert au départ : c'est vous qui choisissez.</p>
+    - question: "Que peut faire l'IA dans mon administration ?"
+      bundles: [ mcp-bundle, content-block-bundle ]
+      pages: [ mcp-bundle/modules, content-block-bundle/blocs-et-ia, mcp-bundle/securite ]
+      answer: >-
+        <p>Lire et modifier les contenus des modules que vous ouvrez, et composer leurs pages : ajouter, déplacer ou remplir des blocs. Elle a les droits de l'utilisateur qui l'a connectée, jamais plus, et ses valeurs passent les mêmes contrôles que celles du formulaire.</p>
+    - question: "Les robots d'IA peuvent-ils lire mon site ?"
+      bundles: [ seo-bundle ]
+      pages: [ seo-bundle/sitemap-et-robots ]
+      answer: >-
+        <p>Vous décidez. Trois réglages existent : tout autoriser, autoriser la recherche et la citation mais refuser l'entraînement, ou tout refuser. Sans réglage, tout est autorisé.</p>
+- category: Sécurité et suivi
+  questions:
+    - question: "Comment limiter ce que chacun peut faire ?"
+      bundles: [ security-bundle ]
+      pages: [ security-bundle/administration, admin-bundle/droits ]
+      answer: >-
+        <p>Vous rangez les administrateurs dans des groupes, et vous cochez les droits de chaque groupe, module par module. Un droit peut aussi porter sur une seule fiche.</p>
+    - question: "Peut-on limiter une équipe à un seul site ?"
+      bundles: [ domain-bundle, security-bundle ]
+      pages: [ domain-bundle/administration, security-bundle/administration ]
+      answer: >-
+        <p>Oui. Dans la fiche d'un groupe, vous choisissez ses sites et ses langues. Ses membres ne voient que les contenus correspondants, dans les listes comme dans les formulaires.</p>
+    - question: "La double authentification est-elle prévue ?"
+      bundles: [ security-bundle ]
+      pages: [ security-bundle/double-authentification, security-bundle/passkeys, security-bundle/connexion-par-telephone ]
+      answer: >-
+        <p>Oui, par une application ou par email, avec des codes de secours. Vous pouvez aussi ouvrir la connexion par passkey : une empreinte, un visage ou le code de l'appareil, sans mot de passe à taper. Un ordinateur sans passkey peut utiliser celle du téléphone, en scannant un code. Chaque option s'active dans la configuration.</p>
+    - question: "Comment ajouter mon téléphone pour me connecter ?"
+      bundles: [ admin-bundle, security-bundle ]
+      pages: [ admin-bundle/connexion, security-bundle/connexion-par-telephone ]
+      answer: >-
+        <p>Depuis votre ordinateur, dans « Mon compte ». Vous scannez un code avec le téléphone, vous choisissez à l'écran le nombre qu'il affiche, puis vous validez avec votre empreinte ou votre visage. Vous n'avez pas à vous connecter sur le téléphone.</p>
+    - question: "Peut-on savoir qui a modifié un contenu ?"
+      bundles: [ activity-bundle ]
+      pages: [ activity-bundle/journal, activity-bundle/donnees ]
+      answer: >-
+        <p>Oui. Le journal d'activité garde qui a fait quoi, quand, et les valeurs avant et après.</p>
+    - question: "Faut-il un service extérieur pour suivre les erreurs ?"
+      bundles: [ log-bundle ]
+      pages: [ log-bundle/suivre, log-bundle/enregistrer ]
+      answer: >-
+        <p>Non. Austral enregistre les erreurs du site, regroupe celles qui se répètent et les suit jusqu'à leur correction.</p>
+    - question: "Quels en-têtes de sécurité sont ajoutés ?"
+      bundles: [ http-bundle ]
+      pages: [ http-bundle/securite ]
+      answer: >-
+        <p>Quatre, dès l'installation. Ils empêchent de lire un fichier comme un script, limitent l'adresse envoyée aux autres sites, coupent la caméra, le micro et la position, et gardent le navigateur en HTTPS. Vous pouvez les changer.</p>
+    - question: "La Content Security Policy va-t-elle bloquer mes scripts ?"
+      bundles: [ http-bundle ]
+      pages: [ http-bundle/securite ]
+      answer: >-
+        <p>Pas au départ. La recette d'Austral l'active en observation : elle signale les problèmes et ne bloque rien. Vous l'appliquez quand il n'y a plus d'alerte.</p>
+    - question: "Les emails envoyés gardent-ils des données personnelles ?"
+      bundles: [ email-bundle ]
+      pages: [ email-bundle/historique ]
+      answer: >-
+        <p>Pas par défaut. L'historique est anonymisé : ni l'adresse du destinataire, ni les valeurs du message ne sont enregistrées.</p>
+- category: Développer avec Austral
+  questions:
+    - question: "Austral remplace-t-il Doctrine ?"
+      bundles: [ entity-bundle ]
+      pages: [ entity-bundle/entites, entity-bundle/entity-manager ]
+      answer: >-
+        <p>Non, il s'en sert. Vos entités restent des entités Doctrine, avec leurs attributs et leurs migrations. Austral ajoute un entity manager par entité, qui émet des événements.</p>
+    - question: "Comment lancer un traitement quand une entité est enregistrée ?"
+      bundles: [ entity-bundle ]
+      pages: [ entity-bundle/evenements ]
+      answer: >-
+        <p>Avec un événement. Austral en émet à la création, à l'enregistrement, à la duplication et à la suppression : votre classe écoute celui dont elle a besoin.</p>
+    - question: "Le code généré dépend-il de maker-bundle ?"
+      bundles: [ maker-bundle ]
+      pages: [ maker-bundle/entite, maker-bundle/module-admin ]
+      answer: >-
+        <p>Non. Le bundle ne sert qu'au développement. Les fichiers écrits sont à vous, et vous les modifiez librement.</p>
+    - question: "Peut-on relancer la commande pour ajouter un champ ?"
+      bundles: [ maker-bundle ]
+      pages: [ maker-bundle/module-admin ]
+      answer: >-
+        <p>Non. Elle crée les fichiers et refuse d'écraser ceux qui existent. Pour ajouter un champ ensuite, utilisez <code>make:entity</code> de Symfony.</p>
+    - question: "Les formulaires d'Austral sont-ils des formulaires Symfony ?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/champs, form-bundle/mise-en-page ]
+      answer: >-
+        <p>Oui. form-bundle décrit au même endroit les champs et leur mise en page, puis construit un formulaire Symfony.</p>
+    - question: "Dois-je écrire toutes les règles de validation ?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/traitement ]
+      answer: >-
+        <p>Non. Le formulaire lit la définition Doctrine de l'entité et ajoute les règles évidentes : champ obligatoire, longueur, valeur unique, taille d'un fichier. Vous n'écrivez que les vôtres.</p>
+    - question: "Peut-on modifier le formulaire d'un autre bundle ?"
+      bundles: [ form-bundle ]
+      pages: [ form-bundle/personnaliser ]
+      answer: >-
+        <p>Oui. Un événement vous donne sa description terminée : vous pouvez ajouter, changer ou retirer un champ, sans copier le bundle.</p>
+    - question: "Peut-on afficher une liste hors de l'administration ?"
+      bundles: [ list-bundle ]
+      answer: >-
+        <p>Oui. Vous décrivez les colonnes et les boutons, vous donnez vos éléments, et la liste s'affiche avec le thème d'Austral ou avec le vôtre.</p>
+    - question: "list-bundle fait-il les requêtes à ma place ?"
+      bundles: [ list-bundle ]
+      pages: [ admin-bundle/liste, list-bundle/colonnes ]
+      answer: >-
+        <p>Non, il affiche les éléments que vous lui donnez. Dans l'administration, c'est admin-bundle qui charge les entités, les filtre et les découpe en pages.</p>
+    - question: "Peut-on partager une liste filtrée ?"
+      bundles: [ filter-bundle ]
+      answer: >-
+        <p>Oui. Les filtres sont dans l'adresse de la page : elle s'envoie à un collègue ou se garde en favori.</p>
+    - question: "Peut-on filtrer sur une entité liée ?"
+      bundles: [ filter-bundle ]
+      pages: [ filter-bundle/requete ]
+      answer: >-
+        <p>Oui, en écrivant le chemin, comme <code>category.name</code>. Un élément qui correspond plusieurs fois n'apparaît qu'une fois, et le nombre de résultats reste juste.</p>
+    - question: "Dois-je m'occuper de contracts dans mon projet ?"
+      bundles: [ contracts ]
+      pages: [ contracts/interfaces ]
+      answer: >-
+        <p>Presque jamais. Ce paquet s'installe avec les autres. Vous y toucherez surtout si vous écrivez un bundle : ses interfaces évitent de dépendre directement d'un autre bundle.</p>
+    - question: "Faut-il installer tools-bundle ?"
+      bundles: [ tools-bundle ]
+      pages: [ tools-bundle/commandes, tools-bundle/twig ]
+      answer: >-
+        <p>Non, il s'installe seul avec les autres bundles. Il contient leurs outils communs : une base pour vos commandes, des filtres Twig et le suivi du worker.</p>
+- category: Mise en production
+  questions:
+    - question: "Dois-je vider le cache quand je modifie un contenu ?"
+      bundles: [ cache-bundle ]
+      pages: [ cache-bundle/rendus, cache-bundle/administration ]
+      answer: >-
+        <p>Non. Quand une entité est enregistrée, tout ce qui dépend d'elle est retiré du cache. Après un déploiement, lancez <code>austral:cache:rebuild</code> : le cache ne sait pas qu'un template a changé.</p><p>L'administration a aussi une page qui montre ce qui est gardé, avec des boutons pour le vider.</p>
+    - question: "Peut-on fermer le site pendant une mise à jour ?"
+      bundles: [ http-bundle, domain-bundle ]
+      pages: [ http-bundle/maintenance ]
+      answer: >-
+        <p>Oui. Les visiteurs voient une page d'attente, que vous pouvez mettre à vos couleurs. Connecté à l'administration, vous voyez le site normal. Avec plusieurs sites, vous pouvez en fermer un seul.</p><p>Pour restaurer ou migrer la base de données, une commande ferme tout, administration comprise. Dans les deux cas, la page d'attente se recharge seule quand le site revient.</p>
+    - question: "Quel cache choisir avec plusieurs serveurs ?"
+      bundles: [ cache-bundle ]
+      answer: >-
+        <p>Redis. Le réglage par défaut garde les fichiers sur chaque serveur : une page modifiée sur l'un resterait ancienne sur les autres.</p>
+    - question: "Quels messages Austral peut-il envoyer ?"
+      bundles: [ notify-bundle ]
+      pages: [ notify-bundle/notifications ]
+      answer: >-
+        <p>Des emails, des SMS, des messages de chat, et des messages en direct dans les pages ouvertes de l'administration. Ils partent tout de suite ou en arrière-plan.</p>
+    - question: "Le serveur Mercure est-il obligatoire ?"
+      bundles: [ notify-bundle ]
+      pages: [ notify-bundle/temps-reel ]
+      answer: >-
+        <p>Seulement pour le temps réel. Sans lui, coupez cette partie dans la configuration : les emails, les SMS et les messages de chat fonctionnent quand même.</p>
+    - question: "Que se passe-t-il si le worker est arrêté ?"
+      bundles: [ tools-bundle ]
+      pages: [ tools-bundle/worker-messenger, demarrer/mise-en-production ]
+      answer: >-
+        <p>Rien ne reste bloqué : les emails et les notifications partent aussitôt, sans passer par lui. Si le site et le worker sont dans deux conteneurs, donnez-leur un cache commun, pour que le site sache que le worker tourne.</p>

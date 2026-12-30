@@ -1,0 +1,30 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Hidden before the first paint by the class of the layout, then shown one by one (reveal.js)
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-animated [data-reveal] {
+    opacity: 0;
+  }
+}
+
+// The mask of a line must not cut its accents, nor the letters that go below it
+.title-line {
+  display: block;
+  padding: 0.2em 0 0.14em;
+}
+
+.title-line-mask {
+  position: relative;
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+  top: -0.2em;
+  margin-bottom: -0.34em;
+}

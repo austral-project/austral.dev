@@ -1,0 +1,151 @@
+# Translations of the project (domain austral).
+pages:
+  names:
+    documentation: { singular: Documentation, plural: Documentation }
+    documentationBundle: { singular: Bundle, plural: Bundles }
+    documentationPage: { singular: Page de la documentation, plural: Pages de la documentation }
+    faq: { singular: FAQ, plural: FAQ }
+    faqQuestion: { singular: Question, plural: Questions }
+    faqCategory: { singular: Catégorie, plural: Catégories }
+    roadmap: { singular: Élément à venir, plural: À venir }
+
+fields:
+  title: { entitled: Titre }
+  summary: { entitled: Résumé, information: "Sous le nom du bundle ou du guide, à l'accueil de la documentation. Dans les moteurs de recherche, il est suivi du début du texte de la page." }
+  package: { entitled: Paquet Composer }
+  repositoryUrl: { entitled: Adresse du dépôt }
+  category: { entitled: Catégorie }
+  bundle: { entitled: Bundle }
+  position: { entitled: Position }
+  keyname:
+    information: Nom du dossier des fichiers Markdown (admin-bundle). Il ne change plus ensuite.
+  documentationParent:
+    information: Première page d'un guide. Sans bundle ni parent, la page commence un nouveau guide.
+  question: { entitled: Question }
+  bundles:
+    entitled: Bundles
+    information: La question est affichée à la fin de leur documentation.
+  pages:
+    entitled: Pages de la documentation
+    information: Celles qui détaillent la réponse, en lien sous elle. Sans page, le lien mène aux bundles.
+  answer: { entitled: Réponse }
+  text: { entitled: Texte }
+  status: { entitled: État }
+  isHighlighted: { entitled: "Sur l'accueil" }
+  isPublished: { entitled: Publiée }
+
+fieldset:
+  documentation: Documentation des bundles
+
+choices:
+  roadmap_status:
+    in_progress: En cours
+    planned: Prévu
+    considered: "À l'étude"
+  bundle_category:
+    base: Socle
+    data: Données
+    interface: Interface
+    service: Services
+    admin: Administration
+    website: Publication
+    development: Développement
+
+errors:
+  documentation_folder: Lettres minuscules, chiffres et tirets seulement.
+
+documentation:
+  skip: Aller au contenu
+  menu: { entitled: Menu, guides: Guides }
+  theme: Changer de thème, clair ou sombre
+  breadcrumb: Fil d'Ariane
+  repository: Voir sur GitHub
+  summary: Sur cette page
+  code: { entitled: Extrait de code, copy: Copier, copied: Copié }
+  table: Tableau
+  pager: { entitled: Pages voisines, previous: Précédent, next: Suivant }
+  roadmap:
+    title: À venir
+    text: Ces fonctionnalités n'existent pas encore. L'ordre et le contenu peuvent changer.
+  faq: Questions fréquentes
+  status:
+    build: Build
+    success: Réussi
+    failure: En échec
+    build_success: Dernier build réussi
+    build_failure: Dernier build en échec
+    builds: "Builds réussis : %count% sur %total%"
+    version: Version
+    php: PHP
+    symfony: Symfony
+    license: Licence
+    downloads: Installations
+  search:
+    entitled: Recherche
+    placeholder: Rechercher dans la documentation
+    submit: Rechercher
+    close: Fermer
+    count: "Résultats : %count%"
+    empty: Aucun résultat pour « %query% ». Essayez un seul mot, ou le nom d'une classe.
+    error: La recherche ne répond pas. Réessayez dans un instant.
+
+json_ld:
+  types:
+    tech_article: TechArticle (page de documentation)
+    software_source_code: SoftwareSourceCode (code source)
+  properties:
+    about_name: "Code décrit : nom"
+    about_codeRepository: "Code décrit : dépôt"
+    codeRepository: Dépôt du code
+    programmingLanguage: Langage
+    runtimePlatform: Version minimale
+  variables:
+    site:
+      questions: Questions fréquentes
+
+design:
+  new_tab: nouvel onglet
+
+website:
+  faq:
+    title: Questions fréquentes
+    other: Autres questions
+    categories: Catégories
+    search: Rechercher une question
+    count: "Questions trouvées : %count%"
+    empty: Aucune question ne contient ces mots. Essayez un seul mot, ou cherchez dans la documentation.
+    documentation: Voir dans la documentation
+  compare: Afficher plus ou moins la seconde capture
+  error: { homepage: Retour à l'accueil, documentation: Lire la documentation }
+  sitemap: { homepage: Accueil, pages: Pages du site, sites: Autres sites }
+  scene:
+    rights: { recipes: Recettes, pages: Pages, users: Utilisateurs }
+    trash: { first: Tarte aux pommes, restored: Soupe de potiron, last: Pain au levain, status: Restaurée }
+    activity: { published: Camille a publié une recette, changed: Louis a changé une page, deleted: Camille a supprimé un menu }
+    errors: { count: 24 fois }
+    cases:
+      open: { title: Dossier 2031, status: En cours }
+      review: { title: Dossier 2032, status: À valider }
+      closed: { title: Dossier 2033, status: Terminé }
+    clients: { name: Client %name%, accounts: "%count% comptes" }
+    order: { title: Commande 1024, status: Payée }
+    email: { subject: Votre recette est en ligne, status: Envoyé }
+    live: { message: Camille et Louis sont sur cette fiche }
+    sites: { online: En ligne, preview: Préproduction }
+    languages: { title: Notre histoire, published: Publiée, draft: Brouillon }
+    password: { title: Cette page est protégée }
+    robots: { search: Recherche et citation, training: Entraînement, allowed: Autorisé, refused: Refusé }
+    maintenance: { visitors: Visiteurs, you: Vous, waiting: Page d'attente, site: Site ouvert }
+    page_builder: { title: Nos recettes, block: Desserts de Noël, added: Ajouté par l'IA, item_1: Bûche, item_2: Pain d'épices, item_3: Sablés }
+    login: { methods: Méthode de connexion à montrer, passkey: Posez votre doigt, scan: Scannez avec votre téléphone, number: Quel nombre voyez-vous ?, code: Entrez votre code, mail: Votre code de connexion, done: Bienvenue Camille }
+    api: { admin: Administration, field: Titre, title: Recettes d'hiver, before: Recettes d'automne, save: Enregistrer, fronts: Exemple de code à montrer }
+
+# Names of the renders of the documentation on the page of the caches of cache-bundle
+cache:
+  types:
+    documentation_menu: "Documentation : menu"
+    documentation_pager: "Documentation : page précédente et suivante"
+    documentation_overview: "Documentation : page d'accueil"
+    documentation_bundles: "Site : liste des bundles"
+    documentation_search: "Documentation : recherche"
+    documentation_excerpt: "Documentation : résumés des pages"

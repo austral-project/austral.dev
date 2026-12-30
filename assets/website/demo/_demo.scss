@@ -1,0 +1,78 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.demo-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(3.2rem, 5vw, 8rem);
+  overflow: clip;
+  padding: clamp(2.4rem, 5vw, 7.2rem);
+  padding-right: 0;
+
+  .section-heading {
+    margin-bottom: 3.2rem;
+  }
+
+  // The browser goes out of the panel
+  .browser {
+    margin-right: -8%;
+  }
+
+  .capture {
+    border: 0;
+  }
+}
+
+.demo-pointer {
+  position: absolute;
+  top: 46%;
+  left: 38%;
+  display: block;
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-animated {
+    .demo-panel:not(.is-shown) .demo-pointer {
+      animation-play-state: paused;
+    }
+
+    .demo-pointer {
+      animation: demo-pointer 2.4s 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+  }
+}
+
+@keyframes demo-pointer {
+  from {
+    top: 92%;
+    left: 80%;
+    opacity: 0;
+  }
+
+  80% {
+    top: 46%;
+    left: 38%;
+    opacity: 1;
+    scale: 1;
+  }
+
+  90% {
+    scale: 0.75;
+  }
+}
+
+@media (max-width: 62rem) {
+  .demo-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+}
