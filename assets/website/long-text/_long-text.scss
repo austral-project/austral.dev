@@ -1,0 +1,35 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// A page to read, under its title: one column
+.section.long-text {
+  padding-top: 0;
+
+  > * {
+    max-width: 72rem;
+  }
+
+  .text-area {
+    --font-color: var(--base-500);
+  }
+}
+
+.long-text-part {
+  margin-top: 4.8rem;
+
+  .text-area {
+    margin-top: 1.2rem;
+  }
+}
+
+.long-text-date {
+  margin: 6.4rem 0 0;
+  color: var(--base-500);
+  font-size: 1.4rem;
+}

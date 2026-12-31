@@ -1,0 +1,31 @@
+# Page "Mentions légales" of austral.dev in French (App\Website\ContentInstaller), then changed in the back office: also for
+# doc.austral.dev, design.austral.dev and demo.austral.dev, which have a link to it.
+- component: site-text
+  values:
+    text: >-
+      <p>Cette page concerne austral.dev, doc.austral.dev, design.austral.dev et demo.austral.dev.</p>
+    sections:
+      - title: Éditeur
+        text: >-
+          <p>Ces sites présentent Austral, un projet libre. Ils sont édités à titre personnel et non professionnel par Matthieu
+          Beurel, également directeur de la publication.</p><p>Pour le joindre :
+          <a href="mailto:support@austral.dev">support@austral.dev</a>.</p>
+      - title: Hébergeur
+        text: >-
+          <p>Scaleway SAS<br>8, rue de la Ville-l'Évêque, 75008 Paris, France<br>RCS Paris 433 115 904<br>Téléphone :
+          +33 1 73 50 20 00<br><a href="https://www.scaleway.com">www.scaleway.com</a></p>
+      - title: Code et contenus
+        text: >-
+          <p>Le code d'Austral et de ces sites est publié sous licence MIT, sur
+          <a href="https://github.com/austral-project">GitHub</a>. Vous pouvez le réutiliser, à condition de garder la mention
+          de ses auteurs.</p><p>Symfony, EasyAdmin, Sonata, Sulu, Claude, ChatGPT et les autres noms cités appartiennent à leurs
+          propriétaires. Austral n'est lié à aucun d'eux.</p>
+      - title: Démonstration
+        text: >-
+          <p>La Table d'Austral, ses recettes, ses ateliers et ses chefs, sur demo.austral.dev, sont inventés. Aucune réservation
+          n'est réelle. Le site est remis à zéro toutes les heures.</p>
+      - title: Signaler un problème
+        text: >-
+          <p>Une erreur, un contenu qui vous gêne ou une faille de sécurité ? Écrivez à
+          <a href="mailto:support@austral.dev">support@austral.dev</a>, avec l'adresse de la page.</p>
+    date: "Dernière mise à jour : 31 décembre 2026"

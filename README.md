@@ -131,6 +131,8 @@ engines by those of the file.
 | Logo of the JSON-LD | Logo of the domain |
 | Title and introduction of the documentation | Title (H1) and summary of its pages |
 | Guides of austral.dev: a page on one subject each | Pages `guide-*` |
+| Legal notice and privacy of the four sites | Pages `legal-notice` and `privacy` |
+| Links at the end of the pages of doc.austral.dev | Navigation `footer` (`navigation-documentation-footer.<language>.yaml`) |
 | Error page 404 | Page `error-404` of each site |
 
 ### Guides
@@ -140,10 +142,15 @@ starts with `guide-` (`App\Website\Guides`), their name, summary and SEO texts a
 `config/website/guide-<subject>.<language>.yaml`. The footer, the section "Guides" and the sitemap show them as soon as they are
 published.
 
-`app:sites:install --reset` creates the sections of the pages of `sites.yaml` again from their files, after a confirmation: what was
+`app:sites:install --reset` creates the sections of the pages and the links of the navigations of `sites.yaml` again from their files, after a confirmation: what was
 changed in the back office is lost. `app:website:install --add-missing` adds the section "Guides" to a homepage that does not have it.
 
 The comparisons have the date of their last check: check the other projects again before changing them.
+
+### Legal notice and privacy
+
+Both pages are for the four sites: austral.dev, its documentation, the design system and the demo, which have a link to them. Change
+`privacy.<language>.yaml`, with its date, when a site starts to keep something else: a form, a service, another duration.
 
 ### Descriptions
 

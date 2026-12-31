@@ -26,6 +26,8 @@
     </aside>
     <main class="layout-content" id="content" tabindex="-1">
       {% block content %}{% endblock %}
+      {# Navigation "footer" of the site: legal notice, privacy #}
+      <footer class="layout-footer"><ul>{{ austral_navigation('footer') }}</ul></footer>
       {# A person connected to the back office edits the page here. In the part replaced by ReloadTrigger: it follows the page #}
       <twig:Austral:QuickEdit/>
     </main>

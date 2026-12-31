@@ -1,0 +1,6 @@
+# Links at the end of the pages of doc.austral.dev, in English (App\Website\SiteInstaller)
+- component: site-links
+  values:
+    links:
+      - link: { label: Legal notice, website: legal-notice }
+      - link: { label: Privacy, website: privacy }

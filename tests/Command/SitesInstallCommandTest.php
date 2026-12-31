@@ -187,7 +187,7 @@ final class SitesInstallCommandTest extends WebTestCase
     $this->install();
 
     $footer = $this->client->request('GET', 'http://www.austral.test/fr')->filter('.site-footer ul')->last();
-    self::assertSame(['Questions fréquentes', 'Plan du site', 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
+    self::assertSame(['Questions fréquentes', 'Plan du site', 'Mentions légales', 'Confidentialité', 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
     $path = (string) $footer->filter('a')->eq(1)->attr('href');
 
     $page = $this->client->request('GET', 'http://www.austral.test'.$path);
@@ -260,6 +260,31 @@ final class SitesInstallCommandTest extends WebTestCase
   }
 
   /**
+   * testTheLegalPages
+   * In the two languages, with a link on the two sites.
+   *
+   * @return void
+   */
+  public function testTheLegalPages(): void
+  {
+    $this->install();
+
+    foreach (['fr' => ['mentions-legales', 'confidentialite'], 'en' => ['legal-notice', 'privacy']] as $language => $names)
+    {
+      foreach ($names as $name)
+      {
+        $page = $this->client->request('GET', "http://www.austral.test/{$language}/{$name}");
+        self::assertResponseIsSuccessful($name);
+        self::assertCount(1, $page->filter('h1'), $name);
+        self::assertContains('mailto:support@austral.dev', $page->filter('main a')->extract(['href']), $name);
+        self::assertCount(1, $page->filter('.site-footer a[aria-current="page"]'), $name);
+      }
+      $links = $this->client->request('GET', 'http://doc.austral.test/'.$language)->filter('main footer a')->extract(['href']);
+      self::assertSame(array_map(static fn (string $name): string => "https://www.austral.test/{$language}/{$name}", $names), $links);
+    }
+  }
+
+  /**
    * testTheSectionsAreCreatedAgain
    * Only when it is asked and confirmed.
    *
@@ -281,6 +306,7 @@ final class SitesInstallCommandTest extends WebTestCase
     self::assertSame($sections - 1, $count());
     self::assertSame(Command::SUCCESS, $command->setInputs(['yes'])->execute(['--reset' => true]));
     self::assertStringContainsString('sections of the page guide-cms (fr, en)', $command->getDisplay());
+    self::assertStringContainsString('links of the navigation footer of austral (fr, en)', $command->getDisplay());
     self::assertSame($sections, $count());
   }
 

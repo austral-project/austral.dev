@@ -1,0 +1,11 @@
+{# A long text in parts, on one column to read: legal notice, privacy #}
+<section class="section long-text"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {% if values.text %}<twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ values.text|austral_content_block_wysiwyg }}"/>{% endif %}
+  {% for part in values.sections %}
+    <div class="long-text-part">
+      <twig:Austral:Title htmlTag="h2" size="md" value="{{ part.title|e }}"/>
+      <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ part.text|austral_content_block_wysiwyg }}"/>
+    </div>
+  {% endfor %}
+  {% if values.date %}<p class="long-text-date">{{ values.date }}</p>{% endif %}
+</section>

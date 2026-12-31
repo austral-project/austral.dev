@@ -1,0 +1,30 @@
+# Page "Legal notice" of austral.dev in English (App\Website\ContentInstaller): the same sections as legal-notice.fr.yaml.
+- component: site-text
+  values:
+    text: >-
+      <p>This page is about austral.dev, doc.austral.dev, design.austral.dev and demo.austral.dev.</p>
+    sections:
+      - title: Publisher
+        text: >-
+          <p>These sites present Austral, an open source project. They are published by Matthieu Beurel as an individual, on a
+          non-professional basis. He is also the publication director.</p><p>To reach him:
+          <a href="mailto:support@austral.dev">support@austral.dev</a>.</p>
+      - title: Host
+        text: >-
+          <p>Scaleway SAS<br>8, rue de la Ville-l'Évêque, 75008 Paris, France<br>Paris Trade Register 433 115 904<br>Phone:
+          +33 1 73 50 20 00<br><a href="https://www.scaleway.com">www.scaleway.com</a></p>
+      - title: Code and content
+        text: >-
+          <p>The code of Austral and of these sites is published under the MIT license, on
+          <a href="https://github.com/austral-project">GitHub</a>. You can reuse it, as long as you keep the notice of its
+          authors.</p><p>Symfony, EasyAdmin, Sonata, Sulu, Claude, ChatGPT and the other names mentioned belong to their owners.
+          Austral is not affiliated with any of them.</p>
+      - title: Demo
+        text: >-
+          <p>La Table d'Austral, its recipes, its workshops and its chefs, on demo.austral.dev, are made up. No booking is real. The
+          site is reset every hour.</p>
+      - title: Report a problem
+        text: >-
+          <p>A mistake, some content that bothers you or a security issue? Write to
+          <a href="mailto:support@austral.dev">support@austral.dev</a>, with the address of the page.</p>
+    date: "Last updated: December 31, 2026"

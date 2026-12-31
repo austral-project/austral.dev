@@ -32,6 +32,18 @@ sites:
         description:
           fr: "Toutes les pages du site Austral : l'accueil et ses sections, les questions fréquentes, et les autres sites, dont la documentation."
           en: "Every page of the Austral site: the homepage and its sections, the frequent questions, and the other sites, including the documentation."
+      legal-notice:
+        name: { fr: Mentions légales, en: Legal notice }
+        content: legal-notice
+        description:
+          fr: "Éditeur, hébergeur, licence et contact des sites d'Austral : austral.dev, sa documentation, son design system et sa démonstration."
+          en: "Publisher, host, license and contact of the Austral sites: austral.dev, its documentation, its design system and its demo."
+      privacy:
+        name: { fr: Confidentialité, en: Privacy }
+        content: privacy
+        description:
+          fr: "Ce que les sites d'Austral enregistrent, pourquoi et combien de temps : statistiques sans cookie, journaux du serveur, démonstration, et vos droits."
+          en: "What the Austral sites record, why and for how long: statistics without cookies, server logs, demo, and your rights."
       # Guides: a page on one subject each (App\Website\Guides), in this order in the footer and under each other
       guide-administration:
         name: { fr: "Administration Symfony", en: "Symfony admin panel" }
@@ -94,6 +106,9 @@ sites:
       sites:
         name: { fr: Autres sites d'Austral, en: Other Austral sites }
         content: navigation-documentation
+      footer:
+        name: { fr: Pied de page, en: Footer }
+        content: navigation-documentation-footer
     pages:
       documentation-homepage:
         h1: { fr: Documentation d'Austral, en: Austral documentation }

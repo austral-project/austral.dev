@@ -42,7 +42,7 @@ use Symfony\Component\Yaml\Yaml;
  * What the two sites share out of their sections, described in config/website/sites.yaml: the logo, the social networks, the
  * variables, the navigations, the title, the summary and the description of the pages, the sitemap, the error pages. Everything is
  * then changed in the back office: what exists, or has a value, is never changed, except the titles and the descriptions for the search
- * engines, and the sections of the pages, when it is asked. The texts are given by language: a language
+ * engines, the sections of the pages and the links of the navigations, when it is asked. The texts are given by language: a language
  * that a page, a navigation or a variable does not have is added.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
@@ -90,7 +90,7 @@ final readonly class SiteInstaller
    * install
    *
    * @param bool $replaceSeo replaces the titles and the descriptions for the search engines by those of the file
-   * @param bool $resetContent creates again the sections of the pages that have a file: what was changed in the back office is lost
+   * @param bool $resetContent creates again the sections of the pages and the links of the navigations that have a file: what was changed in the back office is lost
    *
    * @return list<string> what was created or completed
    *
@@ -112,7 +112,7 @@ final readonly class SiteInstaller
       // After the pages: they have links to them
       foreach ($site['navigations'] as $navigation => $values)
       {
-        $done[] = $this->navigation((string) $domain->getId(), (string) $keyname, (string) $navigation, $values);
+        $done[] = $this->navigation((string) $domain->getId(), (string) $keyname, (string) $navigation, $values, $resetContent);
       }
       foreach ($site['pages'] + $site['errors'] as $page => $values)
       {
@@ -173,12 +173,13 @@ final readonly class SiteInstaller
    * @param string                                              $site
    * @param string                                              $keyname
    * @param array{name: array<string, string>, content: string} $values   name by language; content: name of the file, without its language
+   * @param bool                                                $resetContent
    *
-   * @return string|null null when the navigation exists in every language
+   * @return string|null null when nothing was changed
    *
    * @throws WebsiteException when the component of the links is missing
    */
-  private function navigation(string $domainId, string $site, string $keyname, array $values): ?string
+  private function navigation(string $domainId, string $site, string $keyname, array $values, bool $resetContent): ?string
   {
     $navigation = $this->entityManager->getRepository(Navigation::class)->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
     if (null === $navigation)
@@ -198,7 +199,22 @@ final readonly class SiteInstaller
       $this->contentInstaller->install($translate, $language, $values['content']);
     }
 
-    return [] !== $languages ? \sprintf('navigation %s of %s (%s)', $keyname, $site, implode(', ', $languages)) : null;
+    $reset = [];
+    foreach ($resetContent ? array_diff(array_keys($values['name']), $languages) : [] as $language)
+    {
+      $translate = $navigation->getTranslateByLanguage($language);
+      if ($translate instanceof NavigationTranslate && $this->contentInstaller->reset($translate, $language, $values['content']))
+      {
+        $reset[] = $language;
+      }
+    }
+
+    return match (true)
+    {
+      [] !== $languages => \sprintf('navigation %s of %s (%s)', $keyname, $site, implode(', ', $languages)),
+      [] !== $reset => \sprintf('links of the navigation %s of %s (%s)', $keyname, $site, implode(', ', $reset)),
+      default => null,
+    };
   }
 
   /**

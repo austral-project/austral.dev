@@ -41,6 +41,19 @@
   padding: 4rem 0 8rem;
 }
 
+.layout-footer {
+  margin-top: 6.4rem;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
 @media (max-width: 75rem) {
   .layout {
     grid-template-columns: 25.6rem minmax(0, 1fr);

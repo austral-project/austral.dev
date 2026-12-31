@@ -1,0 +1,45 @@
+# Page "Privacy" of austral.dev in English (App\Website\ContentInstaller): the same sections as privacy.fr.yaml.
+- component: site-text
+  values:
+    text: >-
+      <p>You can read these sites without an account, without ads and without tracking cookies. Here is what is still recorded,
+      why, and how to reach us.</p><p>This page is about austral.dev, doc.austral.dev, design.austral.dev and demo.austral.dev. The
+      data controller is their publisher, Matthieu Beurel: <a href="mailto:support@austral.dev">support@austral.dev</a>.</p>
+    sections:
+      - title: Audience measurement
+        text: >-
+          <p>We count the visits with Plausible, a European service. It sets no cookie and keeps neither your IP address nor an
+          identifier that would recognize you from one day to the next.</p><p>We see totals: the pages read, the site the visitors
+          come from, their country, their browser and their type of device. The details are in the
+          <a href="https://plausible.io/data-policy">data policy of Plausible</a>.</p>
+      - title: The server logs
+        text: >-
+          <p>Like any site, ours records the requests it receives: IP address, date, page and browser. The words you search for in
+          the documentation are part of the address of the page, and so of these logs.</p><p>When a page fails, the same
+          information is kept with the error, until it is fixed, then for 90 days.</p><p>This data is only used to run the sites
+          and to protect them. It is our legitimate interest. The logs are
+          kept as long as this protection needs them, then erased.</p>
+      - title: What stays in your browser
+        text: >-
+          <p>If you choose the light or dark theme, your browser remembers it. This choice is not sent to us.</p><p>A session
+          cookie is only set when it is necessary: to sign in to an admin panel, or to send a form of the demo. These uses do not
+          require your consent, which is why there is no banner.</p>
+      - title: The demo
+        text: >-
+          <p>On demo.austral.dev, a booking asks for a first name. Anyone can open the admin panel of the demo, and so see what you
+          write there.</p><p><strong>Do not enter any real information.</strong> Everything is erased at each reset, every
+          hour.</p>
+      - title: Your messages
+        text: >-
+          <p>If you write to us, your address and your message are used to answer you, and for nothing else.</p>
+      - title: Who sees this data
+        text: >-
+          <p>The publisher of the sites, and two providers who work for him: Scaleway, a French
+          host, and Plausible, for the statistics, in the European Union. Nothing is sold or shared.</p><p>The links to GitHub or other sites lead to services
+          that have their own rules.</p>
+      - title: Your rights
+        text: >-
+          <p>You can ask to see the data about you, to correct it, to erase it, to restrict its use or to object to it. Write to
+          <a href="mailto:support@austral.dev">support@austral.dev</a>.</p><p>If our answer does not suit you, you can contact the
+          <a href="https://www.cnil.fr/en">CNIL</a>, the French data protection authority, or the one of your country.</p>
+    date: "Last updated: December 31, 2026"

@@ -264,6 +264,20 @@ site-questions:
         question: { type: text, name: Question, en: Question }
         answer: { type: wysiwyg, name: Réponse, en: Answer }
 
+site-text:
+  name: Texte long
+  en: Long text
+  fields:
+    text: { type: wysiwyg, name: Introduction, en: Introduction }
+    sections:
+      type: list
+      name: Parties
+      en: Parts
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: wysiwyg, name: Texte, en: Text }
+    date: { type: text, name: Date de mise à jour, en: Date of the last update }
+
 site-guides:
   name: Guides
   en: Guides

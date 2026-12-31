@@ -1,0 +1,47 @@
+# Page "Confidentialité" of austral.dev in French (App\Website\ContentInstaller), then changed in the back office. Change it, with
+# its date, when a site starts to keep something else: a form, a service, another duration.
+- component: site-text
+  values:
+    text: >-
+      <p>Vous pouvez lire ces sites sans compte, sans publicité et sans cookie de suivi. Voici ce qui est tout de même
+      enregistré, pourquoi, et comment nous joindre.</p><p>Cette page concerne austral.dev, doc.austral.dev, design.austral.dev et
+      demo.austral.dev. Le responsable est leur éditeur, Matthieu Beurel :
+      <a href="mailto:support@austral.dev">support@austral.dev</a>.</p>
+    sections:
+      - title: La mesure d'audience
+        text: >-
+          <p>Nous comptons les visites avec Plausible, un service européen. Il ne dépose pas de cookie et ne garde ni votre
+          adresse IP, ni un identifiant qui permettrait de vous reconnaître d'un jour à l'autre.</p><p>Nous voyons des totaux :
+          les pages lues, le site d'où viennent les visiteurs, leur pays, leur navigateur et leur type d'appareil. Le détail est
+          dans la <a href="https://plausible.io/data-policy">politique de données de Plausible</a>.</p>
+      - title: Les journaux du serveur
+        text: >-
+          <p>Comme tout site, le nôtre note les demandes qu'il reçoit : adresse IP, date, page et navigateur. Les mots que vous
+          cherchez dans la documentation font partie de l'adresse de la page, donc de ces journaux.</p><p>Quand une page échoue,
+          les mêmes informations sont gardées avec l'erreur, le temps de la corriger, puis 90 jours.</p><p>Ces données servent
+          seulement à faire fonctionner les sites et à les protéger. C'est notre intérêt légitime. Les
+          journaux sont gardés le temps utile à cette protection, puis effacés.</p>
+      - title: Ce qui reste dans votre navigateur
+        text: >-
+          <p>Si vous choisissez le thème clair ou sombre, votre navigateur s'en souvient. Ce choix ne nous est pas envoyé.</p>
+          <p>Un cookie de session n'est déposé que s'il est nécessaire : pour se connecter à une administration, ou pour envoyer
+          un formulaire de la démonstration. Ces usages ne demandent pas votre accord, d'où l'absence de bandeau.</p>
+      - title: La démonstration
+        text: >-
+          <p>Sur demo.austral.dev, une réservation demande un prénom. Tout le monde peut ouvrir l'administration de la
+          démonstration, et donc voir ce que vous y écrivez.</p><p><strong>N'y mettez aucune information réelle.</strong> Tout
+          est effacé à chaque remise à zéro, toutes les heures.</p>
+      - title: Vos messages
+        text: >-
+          <p>Si vous nous écrivez, votre adresse et votre message servent à vous répondre, et à rien d'autre.</p>
+      - title: Qui voit ces données
+        text: >-
+          <p>L'éditeur des sites, et deux prestataires qui travaillent pour lui : Scaleway, un
+          hébergeur français, et Plausible, pour les statistiques, dans l'Union européenne. Rien n'est vendu ni partagé.</p><p>Les liens vers GitHub ou d'autres
+          sites mènent à des services qui ont leurs propres règles.</p>
+      - title: Vos droits
+        text: >-
+          <p>Vous pouvez demander à voir les données qui vous concernent, à les corriger, à les effacer, à en limiter l'usage ou
+          vous y opposer. Écrivez à <a href="mailto:support@austral.dev">support@austral.dev</a>.</p><p>Si notre réponse ne vous
+          convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+    date: "Dernière mise à jour : 31 décembre 2026"
