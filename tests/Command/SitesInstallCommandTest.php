@@ -187,7 +187,7 @@ final class SitesInstallCommandTest extends WebTestCase
     $this->install();
 
     $footer = $this->client->request('GET', 'http://www.austral.test/fr')->filter('.site-footer ul')->last();
-    self::assertSame(['Questions fréquentes', 'Plan du site', 'Mentions légales', 'Confidentialité', "Accessibilité\u{a0}: 96\u{a0}% conforme", 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
+    self::assertSame(['Questions fréquentes', 'Plan du site', 'Mentions légales', 'Confidentialité', "Accessibilité\u{a0}: 100\u{a0}% conforme", 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
     $path = (string) $footer->filter('a')->eq(1)->attr('href');
 
     $page = $this->client->request('GET', 'http://www.austral.test'.$path);

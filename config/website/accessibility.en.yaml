@@ -3,48 +3,117 @@
   values:
     text: >-
       <p>We want everyone to be able to read these sites, with a keyboard, a screen reader or a larger text. Here is where we are,
-      what is still to be checked, and how to report a problem.</p><p>This page is about austral.dev and doc.austral.dev.</p>
+      what we have fixed, and how to report a problem.</p><p>This page is about austral.dev and doc.austral.dev.</p>
     sections:
-      - title: The results
+      - title: The result
         text: >-
-          <p>Both sites are partially compliant with the <a href="https://accessibilite.numerique.gouv.fr">RGAA 4.1</a>, the French
-          accessibility guidelines, based on WCAG 2.1. This is a self-assessment of December 31, 2026:</p><ul><li>austral.dev meets
-          <strong>96%</strong> of the criteria that apply to it, 48 out of 50;</li><li>doc.austral.dev meets <strong>98%</strong> of
-          them, 50 out of 51.</li></ul><p>Nobody outside the project has reviewed these results yet.</p>
-      - title: The defects found
-        text: >-
-          <ul><li>Criterion 12.8, on both sites: after copying an extract of code, the keyboard started again from the top of the
-          page.</li><li>Criterion 8.2, on austral.dev: some HTML was not valid, in the footer and on the English
-          homepage.</li></ul><p>We have fixed them since. The rates above will change after a new check, not before.</p>
+          <p>As of December 31, 2026, we know of no remaining defect on the seven pages assessed. According to our self-assessment,
+          both sites are fully compliant with the <a href="https://accessibilite.numerique.gouv.fr">RGAA 4.1</a>, the French
+          accessibility guidelines, based on WCAG 2.1:</p><ul><li>austral.dev meets <strong>100%</strong> of the criteria that apply
+          to it;</li><li>doc.austral.dev also meets <strong>100%</strong> of them.</li></ul><p>This rate is not a guarantee. Nobody
+          outside the project has reviewed these results yet, and a page that was not assessed may have a defect.</p>
+
+- component: site-comparison
+  anchor: progress
+  values:
+    title: The criteria in detail
+    text: The RGAA has 106 criteria. Those that do not apply to a site, such as videos, do not count in its rate.
+    first: austral.dev
+    second: doc.austral.dev
+    rows:
+      - { title: Met, first: "50", second: "51" }
+      - { title: Not met, first: "0", second: "0" }
+      - { title: Not applicable, first: "56", second: "55" }
+      - { title: Rate on December 31, first: "100%", second: "100%" }
+      - { title: "Rate on December 28, second check", first: "93.9%", second: "98.0%" }
+      - { title: "Rate on December 28, first check", first: "85.4%", second: "85.7%" }
+
+- component: site-comparison
+  anchor: fixes
+  values:
+    title: What we have fixed
+    text: The last defects found, with the number of their criterion.
+    first: The problem
+    second: The fix
+    rows:
+      - { title: 5.6 Table headers, first: "Documentation: the first cell of a row was not a header.", second: "Each row has its header, in every table." }
+      - { title: 8.2 Valid code, first: "austral.dev: some HTML was not valid, in the footer and on the English homepage.", second: "No error left on the pages checked." }
+      - { title: 10.11 Small screen, first: "austral.dev: a link went out of its card, on a screen 320 pixels wide.", second: "The link wraps to the next line." }
+      - { title: 10.12 Text spacing, first: "austral.dev: words were cut when the text was given more spacing.", second: "The titles, the links and the footer adapt." }
+      - { title: 12.1 Finding your way, first: "austral.dev: the menu was the only way to find a page.", second: "A sitemap is in the footer." }
+      - { title: 12.8 Keyboard order, first: "Both sites: after copying an extract of code, the keyboard started again from the top of the page.", second: "The keyboard stays on the button." }
+    note: >-
+      <p>We had already fixed contrasts (3.2 and 3.3), labels of fields and buttons (11.1 and 11.9) and, on the documentation, table
+      headers (5.7), page titles (8.6) and the display on a small screen (10.11).</p>
+
+- component: site-comparison
+  anchor: screen-readers
+  values:
+    title: With a screen reader
+    text: The same journeys, with two screen readers and the Chrome browser.
+    first: "NVDA 2026.3.3, on Windows 11"
+    second: "Orca 50.3, on Ubuntu"
+    rows:
+      - { title: Browsing the headings, first: "Good, with Firefox too", second: Not tested }
+      - { title: Reading a table, first: "Good, with Firefox too", second: "Good. Reading cell by cell was not tested" }
+      - { title: Opening a question, first: Good, second: Good }
+      - { title: Searching the documentation, first: Good, second: Good }
+      - { title: Hearing the number of results, first: "Good, with Firefox too", second: "Good, after a fix" }
+      - { title: Copying code, first: "Fixed. The reading of “Copied” is still to be checked", second: Good }
+      - { title: Changing the theme, first: Good, second: "To improve: the new state is not read" }
+      - { title: Comparing the light and dark screenshots, first: Good, second: "To improve: the number is read without its meaning" }
+
+- component: site-comparison
+  anchor: criteria
+  values:
+    title: The criteria, topic by topic
+    text: The numbers are those of the RGAA 4.1.
+    first: austral.dev
+    second: doc.austral.dev
+    rows:
+      - { title: 1. Images, first: "Met: 1.1 to 1.3. Not applicable: 1.4 to 1.9", second: "Met: 1.2. Not applicable: 1.1, 1.3 to 1.9" }
+      - { title: 2. Frames, first: "Not applicable: 2.1, 2.2", second: "Not applicable: 2.1, 2.2" }
+      - { title: 3. Colors, first: "Met: 3.1 to 3.3", second: "Met: 3.1 to 3.3" }
+      - { title: 4. Multimedia, first: "Not applicable: 4.1 to 4.13", second: "Not applicable: 4.1 to 4.13" }
+      - { title: 5. Tables, first: "Not applicable: 5.1 to 5.8", second: "Met: 5.6, 5.7. Not applicable: 5.1 to 5.5, 5.8" }
+      - { title: 6. Links, first: "Met: 6.1, 6.2", second: "Met: 6.1, 6.2" }
+      - { title: 7. Scripts, first: "Met: 7.1, 7.3 to 7.5. Not applicable: 7.2", second: "Met: 7.1, 7.3 to 7.5. Not applicable: 7.2" }
+      - { title: 8. Mandatory elements, first: "Met: 8.1 to 8.7, 8.9. Not applicable: 8.8, 8.10", second: "Met: 8.1 to 8.7, 8.9. Not applicable: 8.8, 8.10" }
+      - { title: 9. Structure, first: "Met: 9.1 to 9.3. Not applicable: 9.4", second: "Met: 9.1 to 9.3. Not applicable: 9.4" }
+      - { title: 10. Presentation, first: "Met: 10.1 to 10.5, 10.7 to 10.12, 10.14. Not applicable: 10.6, 10.13", second: "Met: 10.1 to 10.12, 10.14. Not applicable: 10.13" }
+      - { title: 11. Forms, first: "Met: 11.1, 11.2, 11.9. Not applicable: 11.3 to 11.8, 11.10 to 11.13", second: "Met: 11.1 to 11.3, 11.9. Not applicable: 11.4 to 11.8, 11.10 to 11.13" }
+      - { title: 12. Navigation, first: "Met: 12.1, 12.2, 12.6 to 12.9, 12.11. Not applicable: 12.3 to 12.5, 12.10", second: "Met: 12.1, 12.2, 12.5 to 12.9, 12.11. Not applicable: 12.3, 12.4, 12.10" }
+      - { title: 13. Consultation, first: "Met: 13.2, 13.8 to 13.11. Not applicable: 13.1, 13.3 to 13.7, 13.12", second: "Met: 13.2, 13.9, 13.11. Not applicable: 13.1, 13.3 to 13.8, 13.10, 13.12" }
+
+- component: site-text
+  values:
+    sections:
       - title: The pages assessed
         text: >-
-          <p>Seven pages in French were assessed against the 106 criteria of the RGAA. For austral.dev, 56 criteria do not apply, for
-          example those about videos. For doc.austral.dev, 55.</p><p>On austral.dev:</p><ul><li><a
+          <p>Seven pages in French were assessed in detail.</p><p>On austral.dev:</p><ul><li><a
           href="https://austral.dev/fr">Homepage of austral.dev</a></li><li><a href="https://austral.dev/fr/questions-frequentes">Frequent
           questions</a></li></ul><p>On doc.austral.dev:</p><ul><li><a
           href="https://doc.austral.dev/fr">Homepage of the documentation</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/demarrer/installer">Install</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/admin-bundle/liste">The list</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/design-bundle/csp-et-accessibilite">CSP and accessibility</a></li><li><a
-          href="https://doc.austral.dev/fr/search?q=liste">Search</a></li></ul>
-      - title: The checks on more pages
+          href="https://doc.austral.dev/fr/search?q=liste">Search</a></li></ul><p>Some checks cover more pages:</p><ul><li>validity of
+          the HTML sent: 18 pages of austral.dev and the 378 pages of doc.austral.dev, in both languages;</li><li>validity of the
+          HTML after the animations and the scripts: 10 pages of austral.dev and 6 of doc.austral.dev;</li><li>headings and tables:
+          the 187 pages in French of doc.austral.dev.</li></ul>
+      - title: The method
         text: >-
-          <ul><li>Validity of the HTML sent: 18 pages of austral.dev and the 378 pages of doc.austral.dev, in both
-          languages.</li><li>Validity of the HTML after the animations and the scripts: 10 pages of austral.dev and 6 of
-          doc.austral.dev.</li><li>Headings and tables: the 187 pages in French of doc.austral.dev.</li></ul>
-      - title: The tools and the tests
-        text: >-
-          <ul><li>Screen readers: NVDA 2026.3.3 with Chrome, and partly with Firefox; Orca 50.3 with Chrome, on
-          Ubuntu.</li><li>Automatic checks: axe-core 4.10.2 and html-validate.</li><li>By hand: the keyboard alone, a screen 320
-          pixels wide, a zoom of 200%, a text with more spacing, the light and dark themes.</li></ul><p>The full assessment is from
-          December 28, 2026. On December 31, part of the criteria was checked again on the sites online. The complete keyboard
-          journey and the criteria that need a human judgment were not.</p><p>Technologies of both sites: HTML, CSS, JavaScript, SVG
-          and WAI-ARIA.</p>
+          <ul><li>Automatic checks: axe-core 4.10.2 and html-validate.</li><li>By hand: the keyboard alone, a screen 320 pixels wide,
+          a display equivalent to a zoom of 200%, a text with more spacing, the light and dark themes.</li><li>Screen readers: NVDA
+          and Orca.</li></ul><p>The full assessment is from December 28, 2026. The defects were checked again on December 31, on the
+          sites online. Part of the criteria that need a human judgment still date from December 28.</p><p>Technologies of both
+          sites: HTML, CSS, JavaScript, SVG and WAI-ARIA.</p>
       - title: What is left to do
         text: >-
-          <ul><li>Check the sites with the screen readers JAWS and VoiceOver.</li><li>Assess the pages in English and the error page
-          in detail.</li><li>Have the results reviewed by someone else.</li><li>Assess design.austral.dev, demo.austral.dev and the
-          back office of Austral: this page says nothing about them.</li></ul>
+          <ul><li>Check that NVDA reads “Copied” after code is copied.</li><li>Have the results reviewed by someone
+          else.</li><li>Check the sites with the screen readers JAWS and VoiceOver.</li><li>Assess the pages in English and the error
+          page in detail.</li><li>Assess design.austral.dev, demo.austral.dev and the back office of Austral: this page says nothing
+          about them.</li></ul>
       - title: Report a problem
         text: >-
           <p>Is something blocking you? Write to <a href="mailto:support@austral.dev">support@austral.dev</a>, with the address of the

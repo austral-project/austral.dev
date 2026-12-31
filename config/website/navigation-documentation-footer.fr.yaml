@@ -4,4 +4,4 @@
     links:
       - link: { label: Mentions légales, website: legal-notice }
       - link: { label: Confidentialité, website: privacy }
-      - link: { label: "Accessibilité : 98 % conforme", website: accessibility }
+      - link: { label: "Accessibilité : 100 % conforme", website: accessibility }

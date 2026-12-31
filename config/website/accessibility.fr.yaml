@@ -1,55 +1,123 @@
-# Page "Accessibilité" of austral.dev in French (App\Website\ContentInstaller), also for doc.austral.dev. The rates are also in the
-# links of the footers (navigation-*-footer.*.yaml): change them together, with the date, after each evaluation.
+# Page "Accessibilité" of austral.dev in French (App\Website\ContentInstaller), also for doc.austral.dev. The first two <strong> are
+# the rates, also in the links of the footers (navigation-*-footer.*.yaml): change them together, with the date, after each evaluation.
 - component: site-text
   values:
     text: >-
       <p>Nous voulons que tout le monde puisse lire ces sites, au clavier, avec un lecteur d'écran ou avec un texte agrandi. Voici
-      où nous en sommes, ce qui reste à vérifier et comment nous signaler un problème.</p><p>Cette page concerne austral.dev et
+      où nous en sommes, ce que nous avons corrigé et comment nous signaler un problème.</p><p>Cette page concerne austral.dev et
       doc.austral.dev.</p>
     sections:
-      - title: Les résultats
+      - title: Le résultat
         text: >-
-          <p>Les deux sites sont partiellement conformes au <a href="https://accessibilite.numerique.gouv.fr">référentiel général
-          d'amélioration de l'accessibilité</a>, le RGAA 4.1. C'est une auto-évaluation du 31 décembre 2026 :</p><ul><li>austral.dev
-          respecte <strong>96 %</strong> des critères qui le concernent, 48 sur 50 ;</li><li>doc.austral.dev en respecte
-          <strong>98 %</strong>, 50 sur 51.</li></ul><p>Personne d'extérieur au projet n'a encore relu ces résultats.</p>
-      - title: Les défauts relevés
-        text: >-
-          <ul><li>Critère 12.8, sur les deux sites : après la copie d'un extrait de code, le clavier repartait du haut de la
-          page.</li><li>Critère 8.2, sur austral.dev : du code HTML n'était pas valide, dans le pied de page et sur l'accueil en
-          anglais.</li></ul><p>Nous les avons corrigés depuis. Les taux ci-dessus changeront après un nouveau contrôle, pas
-          avant.</p>
+          <p>Au 31 décembre 2026, nous ne connaissons plus de défaut sur les sept pages évaluées. Selon notre auto-évaluation, les
+          deux sites sont totalement conformes au <a href="https://accessibilite.numerique.gouv.fr">référentiel général
+          d'amélioration de l'accessibilité</a>, le RGAA 4.1 :</p><ul><li>austral.dev respecte <strong>100 %</strong> des critères
+          qui le concernent ;</li><li>doc.austral.dev en respecte <strong>100 %</strong> aussi.</li></ul><p>Ce taux n'est pas une
+          garantie. Personne d'extérieur au projet n'a encore relu ces résultats, et une page non évaluée peut avoir un
+          défaut.</p>
+
+- component: site-comparison
+  anchor: evolution
+  values:
+    title: Le détail des critères
+    text: Le RGAA a 106 critères. Ceux qui n'ont pas d'objet sur un site, comme les vidéos, ne comptent pas dans son taux.
+    first: austral.dev
+    second: doc.austral.dev
+    rows:
+      - { title: Conformes, first: "50", second: "51" }
+      - { title: Non conformes, first: "0", second: "0" }
+      - { title: Sans objet, first: "56", second: "55" }
+      - { title: Taux le 31 décembre, first: "100 %", second: "100 %" }
+      - { title: "Taux le 28 décembre, second contrôle", first: "93,9 %", second: "98,0 %" }
+      - { title: "Taux le 28 décembre, premier contrôle", first: "85,4 %", second: "85,7 %" }
+
+- component: site-comparison
+  anchor: corrections
+  values:
+    title: Ce que nous avons corrigé
+    text: Les derniers défauts trouvés, avec le numéro de leur critère.
+    first: Le problème
+    second: La correction
+    rows:
+      - { title: 5.6 En-têtes des tableaux, first: "Documentation : la première cellule d'une ligne n'était pas un en-tête.", second: "Chaque ligne a son en-tête, dans tous les tableaux." }
+      - { title: 8.2 Code valide, first: "austral.dev : du HTML non valide dans le pied de page et sur l'accueil en anglais.", second: "Plus aucune erreur sur les pages contrôlées." }
+      - { title: 10.11 Petit écran, first: "austral.dev : un lien sortait de sa carte, sur un écran de 320 pixels.", second: "Le lien passe à la ligne." }
+      - { title: 10.12 Texte espacé, first: "austral.dev : des mots étaient coupés quand on espaçait le texte.", second: "Les titres, les liens et le pied de page s'adaptent." }
+      - { title: 12.1 Se repérer, first: "austral.dev : le menu était le seul moyen de trouver une page.", second: "Un plan du site est dans le pied de page." }
+      - { title: 12.8 Ordre du clavier, first: "Les deux sites : après la copie d'un code, le clavier repartait du haut de la page.", second: "Le clavier reste sur le bouton." }
+    note: >-
+      <p>Nous avions déjà corrigé des contrastes (3.2 et 3.3), des étiquettes de champs et de boutons (11.1 et 11.9), et, sur la
+      documentation, des en-têtes de tableaux (5.7), des titres de page (8.6) et l'affichage sur petit écran (10.11).</p>
+
+- component: site-comparison
+  anchor: lecteurs-d-ecran
+  values:
+    title: Avec un lecteur d'écran
+    text: Les mêmes parcours, avec deux lecteurs d'écran et le navigateur Chrome.
+    first: "NVDA 2026.3.3, sous Windows 11"
+    second: "Orca 50.3, sous Ubuntu"
+    rows:
+      - { title: Parcourir les titres, first: "Bon, avec Firefox aussi", second: Non testé }
+      - { title: Lire un tableau, first: "Bon, avec Firefox aussi", second: "Bon. La lecture cellule par cellule n'a pas été testée" }
+      - { title: Déplier une question, first: Bon, second: Bon }
+      - { title: Chercher dans la documentation, first: Bon, second: Bon }
+      - { title: Entendre le nombre de résultats, first: "Bon, avec Firefox aussi", second: "Bon, après une correction" }
+      - { title: Copier un code, first: "Corrigé. La lecture de « Copié » reste à vérifier", second: Bon }
+      - { title: Changer de thème, first: Bon, second: "À améliorer : le nouvel état n'est pas lu" }
+      - { title: Comparer les captures claire et sombre, first: Bon, second: "À améliorer : le chiffre est lu sans son sens" }
+
+- component: site-comparison
+  anchor: criteres
+  values:
+    title: Les critères, thème par thème
+    text: Les numéros sont ceux du RGAA 4.1.
+    first: austral.dev
+    second: doc.austral.dev
+    rows:
+      - { title: 1. Images, first: "Conformes : 1.1 à 1.3. Sans objet : 1.4 à 1.9", second: "Conforme : 1.2. Sans objet : 1.1, 1.3 à 1.9" }
+      - { title: 2. Cadres, first: "Sans objet : 2.1, 2.2", second: "Sans objet : 2.1, 2.2" }
+      - { title: 3. Couleurs, first: "Conformes : 3.1 à 3.3", second: "Conformes : 3.1 à 3.3" }
+      - { title: 4. Multimédia, first: "Sans objet : 4.1 à 4.13", second: "Sans objet : 4.1 à 4.13" }
+      - { title: 5. Tableaux, first: "Sans objet : 5.1 à 5.8", second: "Conformes : 5.6, 5.7. Sans objet : 5.1 à 5.5, 5.8" }
+      - { title: 6. Liens, first: "Conformes : 6.1, 6.2", second: "Conformes : 6.1, 6.2" }
+      - { title: 7. Scripts, first: "Conformes : 7.1, 7.3 à 7.5. Sans objet : 7.2", second: "Conformes : 7.1, 7.3 à 7.5. Sans objet : 7.2" }
+      - { title: 8. Éléments obligatoires, first: "Conformes : 8.1 à 8.7, 8.9. Sans objet : 8.8, 8.10", second: "Conformes : 8.1 à 8.7, 8.9. Sans objet : 8.8, 8.10" }
+      - { title: 9. Structuration, first: "Conformes : 9.1 à 9.3. Sans objet : 9.4", second: "Conformes : 9.1 à 9.3. Sans objet : 9.4" }
+      - { title: 10. Présentation, first: "Conformes : 10.1 à 10.5, 10.7 à 10.12, 10.14. Sans objet : 10.6, 10.13", second: "Conformes : 10.1 à 10.12, 10.14. Sans objet : 10.13" }
+      - { title: 11. Formulaires, first: "Conformes : 11.1, 11.2, 11.9. Sans objet : 11.3 à 11.8, 11.10 à 11.13", second: "Conformes : 11.1 à 11.3, 11.9. Sans objet : 11.4 à 11.8, 11.10 à 11.13" }
+      - { title: 12. Navigation, first: "Conformes : 12.1, 12.2, 12.6 à 12.9, 12.11. Sans objet : 12.3 à 12.5, 12.10", second: "Conformes : 12.1, 12.2, 12.5 à 12.9, 12.11. Sans objet : 12.3, 12.4, 12.10" }
+      - { title: 13. Consultation, first: "Conformes : 13.2, 13.8 à 13.11. Sans objet : 13.1, 13.3 à 13.7, 13.12", second: "Conformes : 13.2, 13.9, 13.11. Sans objet : 13.1, 13.3 à 13.8, 13.10, 13.12" }
+
+- component: site-text
+  values:
+    sections:
       - title: Les pages évaluées
         text: >-
-          <p>Sept pages en français ont été évaluées sur les 106 critères du RGAA. Pour austral.dev, 56 critères ne s'appliquent pas,
-          par exemple ceux sur les vidéos. Pour doc.austral.dev, 55.</p><p>Sur austral.dev :</p><ul><li><a
+          <p>Sept pages en français ont été évaluées en détail.</p><p>Sur austral.dev :</p><ul><li><a
           href="https://austral.dev/fr">Accueil d'austral.dev</a></li><li><a href="https://austral.dev/fr/questions-frequentes">Questions
-          fréquentes</a></li></ul><p>Sur doc.austral.dev :</p><ul><li><a
+          fréquentes</a></li></ul><p>Sur doc.austral.dev :</p><ul><li><a
           href="https://doc.austral.dev/fr">Accueil de la documentation</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/demarrer/installer">Installer</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/admin-bundle/liste">La liste</a></li><li><a
           href="https://doc.austral.dev/fr/4-0/design-bundle/csp-et-accessibilite">CSP et accessibilité</a></li><li><a
-          href="https://doc.austral.dev/fr/search?q=liste">Recherche</a></li></ul>
-      - title: Les contrôles sur plus de pages
+          href="https://doc.austral.dev/fr/search?q=liste">Recherche</a></li></ul><p>Certains contrôles portent sur plus de pages :</p><ul><li>validité du code envoyé : 18 pages d'austral.dev et les 378 pages de doc.austral.dev, dans les deux
+          langues ;</li><li>validité du code après les animations et les scripts : 10 pages d'austral.dev et 6 de
+          doc.austral.dev ;</li><li>titres et tableaux : les 187 pages en français de doc.austral.dev.</li></ul>
+      - title: La méthode
         text: >-
-          <ul><li>Validité du code HTML envoyé : 18 pages d'austral.dev et les 378 pages de doc.austral.dev, dans les deux
-          langues.</li><li>Validité du code après les animations et les scripts : 10 pages d'austral.dev et 6 de
-          doc.austral.dev.</li><li>Titres et tableaux : les 187 pages en français de doc.austral.dev.</li></ul>
-      - title: Les outils et les tests
-        text: >-
-          <ul><li>Lecteurs d'écran : NVDA 2026.3.3 avec Chrome, et en partie avec Firefox ; Orca 50.3 avec Chrome, sous
-          Ubuntu.</li><li>Contrôles automatiques : axe-core 4.10.2 et html-validate.</li><li>À la main : le clavier seul, un écran de
-          320 pixels de large, un zoom de 200 %, un texte plus espacé, les thèmes clair et sombre.</li></ul><p>L'évaluation complète
-          date du 28 décembre 2026. Le 31 décembre, une partie des critères a été contrôlée de nouveau sur les sites en ligne. Le
-          parcours complet au clavier et les critères qui demandent un avis humain ne l'ont pas été.</p><p>Technologies des deux
-          sites : HTML, CSS, JavaScript, SVG et WAI-ARIA.</p>
+          <ul><li>Contrôles automatiques : axe-core 4.10.2 et html-validate.</li><li>À la main : le clavier seul, un écran de 320
+          pixels de large, un affichage équivalent à un zoom de 200 %, un texte plus espacé, les thèmes clair et
+          sombre.</li><li>Lecteurs d'écran : NVDA et Orca.</li></ul><p>L'évaluation complète date du 28 décembre 2026. Les défauts
+          ont été contrôlés de nouveau le 31 décembre, sur les sites en ligne. Une partie des critères qui demandent un avis humain
+          date encore du 28 décembre.</p><p>Technologies des deux sites : HTML, CSS, JavaScript, SVG et WAI-ARIA.</p>
       - title: Ce qui reste à faire
         text: >-
-          <ul><li>Contrôler les sites avec les lecteurs d'écran JAWS et VoiceOver.</li><li>Évaluer en détail les pages en anglais et
-          la page d'erreur.</li><li>Faire relire les résultats par une autre personne.</li><li>Évaluer design.austral.dev,
-          demo.austral.dev et l'administration d'Austral : cette page n'en dit rien.</li></ul>
+          <ul><li>Vérifier que NVDA lit « Copié » après la copie d'un code.</li><li>Faire relire les résultats par une autre
+          personne.</li><li>Contrôler les sites avec les lecteurs d'écran JAWS et VoiceOver.</li><li>Évaluer en détail les pages en
+          anglais et la page d'erreur.</li><li>Évaluer design.austral.dev, demo.austral.dev et l'administration d'Austral : cette
+          page n'en dit rien.</li></ul>
       - title: Signaler un problème
         text: >-
-          <p>Quelque chose vous bloque ? Écrivez à <a href="mailto:support@austral.dev">support@austral.dev</a>, avec l'adresse de la
+          <p>Quelque chose vous bloque ? Écrivez à <a href="mailto:support@austral.dev">support@austral.dev</a>, avec l'adresse de la
           page et, si possible, le navigateur et l'aide technique que vous utilisez.</p>
-    date: "Dernière mise à jour : 31 décembre 2026"
+    date: "Dernière mise à jour : 31 décembre 2026"
