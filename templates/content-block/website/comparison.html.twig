@@ -1,0 +1,25 @@
+{# Two or three products side by side, by criterion: the first column is Austral #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set columns = ['first', 'second', 'third']|filter(column => values[column] ?? '') %}
+<section class="section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <div class="comparison" tabindex="0" role="group" aria-label="{{ values.title.text ?? '' }}" data-reveal="up">
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          {% for column in columns %}<th scope="col">{{ values[column] }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in values.rows %}
+          <tr>
+            <th scope="row">{{ row.title }}</th>
+            {% for column in columns %}<td data-column="{{ values[column] }}">{{ row[column] }}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if values.note %}<div class="comparison-note"><twig:Austral:Text size="sm" wysiwyg="{{ true }}" value="{{ values.note|austral_content_block_wysiwyg }}"/></div>{% endif %}
+</section>

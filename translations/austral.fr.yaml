@@ -117,6 +117,7 @@ website:
     documentation: Voir dans la documentation
   compare: Afficher plus ou moins la seconde capture
   error: { homepage: Retour à l'accueil, documentation: Lire la documentation }
+  guides: { read: Lire le guide }
   sitemap: { homepage: Accueil, pages: Pages du site, sites: Autres sites }
   scene:
     rights: { recipes: Recettes, pages: Pages, users: Utilisateurs }

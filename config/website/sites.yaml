@@ -32,6 +32,55 @@ sites:
         description:
           fr: "Toutes les pages du site Austral : l'accueil et ses sections, les questions fréquentes, et les autres sites, dont la documentation."
           en: "Every page of the Austral site: the homepage and its sections, the frequent questions, and the other sites, including the documentation."
+      # Guides: a page on one subject each (App\Website\Guides), in this order in the footer and under each other
+      guide-administration:
+        name: { fr: "Administration Symfony", en: "Symfony admin panel" }
+        content: guide-administration
+        summary:
+          fr: "Une administration complète à partir de vos entités Doctrine : listes, formulaires, comptes et droits."
+          en: "A complete admin panel from your Doctrine entities: lists, forms, accounts and rights."
+        title:
+          fr: "Administration Symfony : créer un back office"
+          en: "Symfony admin panel: build your back office"
+        description:
+          fr: "Créer l'administration d'un projet Symfony à partir de vos entités Doctrine : listes, filtres, formulaires, comptes et droits, avec le code complet."
+          en: "Build the admin panel of a Symfony project from your Doctrine entities: lists, filters, forms, accounts and rights, with the complete code."
+      guide-comparison:
+        name: { fr: "Austral, EasyAdmin ou Sonata", en: "Austral, EasyAdmin or Sonata" }
+        content: guide-comparison
+        summary:
+          fr: "Trois outils pour une administration Symfony, leurs différences et quand choisir chacun."
+          en: "Three tools for a Symfony admin panel, how they differ and when to choose each one."
+        title:
+          fr: "EasyAdmin, Sonata ou Austral pour Symfony"
+          en: "EasyAdmin vs Sonata vs Austral for Symfony"
+        description:
+          fr: "Quel outil pour une administration Symfony ? Austral, EasyAdmin et Sonata comparés point par point, avec le même module écrit de deux façons."
+          en: "Which tool for a Symfony admin panel? Austral, EasyAdmin and Sonata compared point by point, with the same module written two ways."
+      guide-cms:
+        name: { fr: "CMS Symfony", en: "Symfony CMS" }
+        content: guide-cms
+        summary:
+          fr: "Des pages en blocs, plusieurs langues et le référencement, dans votre projet, avec Twig ou Next.js."
+          en: "Pages made of blocks, several languages and SEO, inside your project, with Twig or Next.js."
+        title:
+          fr: "CMS Symfony : pages en blocs, SEO, headless"
+          en: "Symfony CMS: page builder, SEO, headless"
+        description:
+          fr: "Un CMS open source pour Symfony : pages en blocs, menus, langues, plusieurs sites et SEO, avec Twig, Next.js ou Nuxt. Et la comparaison avec Sulu."
+          en: "An open source CMS for Symfony: pages made of blocks, menus, languages, several sites and SEO, with Twig, Next.js or Nuxt. And how it compares to Sulu."
+      guide-mcp:
+        name: { fr: "Serveur MCP pour Symfony", en: "MCP server for Symfony" }
+        content: guide-mcp
+        summary:
+          fr: "Une IA lit et modifie vos contenus dans l'administration, avec les droits de la personne qui l'a connectée."
+          en: "An AI reads and edits your content in the admin panel, with the rights of the person who connected it."
+        title:
+          fr: "Serveur MCP pour Symfony : Claude et ChatGPT"
+          en: "MCP server for Symfony: Claude and ChatGPT"
+        description:
+          fr: "Connecter Claude ou ChatGPT à un projet Symfony : ouvrir des modules, écrire un outil MCP, OAuth, droits et sécurité. Avec symfony/mcp-bundle en regard."
+          en: "Connect Claude or ChatGPT to a Symfony project: open modules, write an MCP tool, OAuth, rights and security. Compared with symfony/mcp-bundle."
     errors:
       error-404: &error-404
         name: { fr: Page introuvable, en: Page not found }

@@ -1,0 +1,188 @@
+# Page "Administration Symfony" of austral.dev in French (App\Website\ContentInstaller), then changed in the back office.
+- component: site-hero
+  values:
+    title: L'administration Symfony, sans la réécrire
+    text: >-
+      À chaque projet, les mêmes écrans : une connexion, un menu, des listes, des formulaires, des droits. Austral les
+      construit à partir de vos entités Doctrine. Vous gardez votre temps pour le métier.
+    primary: { label: Créer un premier module, page: demarrer/premier-module }
+    secondary: { label: Essayer la démo, url: 'https://demo.austral.dev' }
+    command: { language: bash, code: composer require austral/admin-bundle }
+    image: { file: module.webp, alt: "Une liste de l'administration : titre, catégorie, niveau et publication des recettes" }
+    image_dark: { file: module-dark.webp }
+
+- component: site-example
+  anchor: exemple
+  values:
+    title: De l'entité Doctrine à l'écran
+    text: >-
+      Prenons un site de cuisine. La recette est une entité comme les autres. Une seconde classe dit ce que l'administration
+      en montre, et c'est tout ce qu'il y a à écrire.
+    examples:
+      - title: Votre entité
+        text: "Du Doctrine habituel. La classe de base ajoute les événements d'Austral."
+        code:
+          language: php
+          code: |
+            #[ORM\Entity(repositoryClass: RecipeRepository::class)]
+            class Recipe extends Entity
+            {
+              use EntityTimestampableTrait;
+
+              #[ORM\Id]
+              #[ORM\Column(type: 'string', length: 40)]
+              protected string $id;
+
+              #[ORM\Column(type: 'string', length: 255)]
+              protected ?string $title = null;
+
+              #[ORM\Column(type: 'text', nullable: true)]
+              protected ?string $content = null;
+
+              #[ORM\Column(type: 'integer', nullable: true)]
+              protected ?int $servings = null;
+
+              #[ORM\Column(type: 'boolean')]
+              protected bool $isPublished = false;
+
+              // Le constructeur, les getters et les setters
+            }
+      - title: Son module d'administration
+        text: "Un attribut pour le menu, une méthode pour la liste, une pour le formulaire."
+        code:
+          language: php
+          code: |
+            #[AsAdminModule(
+              name: 'Recettes',
+              entityManager: RecipeEntityManager::class,
+              entity: Recipe::class,
+            )]
+            class RecipeAdmin extends Admin
+            {
+              public function configureListMapper(ListAdminEvent $event): void
+              {
+                $event->getMapper()
+                  ->add(new ValueColumn('title'))
+                  ->add(new SwitchColumn(
+                    'isPublished',
+                    $event->toggle('isPublished'),
+                  ));
+              }
+
+              public function configureFormMapper(FormAdminEvent $event): void
+              {
+                $event->getMapper()->addFieldset('recipe', 'fieldset.recipe')
+                  ->add(TextField::create('title', ['required' => true]))
+                  ->add(TextareaField::create('content'))
+                  ->add(NumberField::create('servings', ['min' => 1]))
+                  ->add(SwitchField::create('isPublished'));
+              }
+            }
+    points:
+      - { title: Une commande l'écrit, text: "austral:make:entity crée l'entité, son module et ses textes. Le code est à vous." }
+      - { title: Pas de contrôleur, text: "Les routes, les pages et l'enregistrement sont déjà là." }
+      - { title: Des formulaires Symfony, text: "Vos contraintes de validation et vos types de champs marchent toujours." }
+      - { title: Votre code quand il faut, text: "Une page à vous, un bouton sur une fiche, une requête filtrée : tout peut s'ajouter." }
+    link: { label: L'exemple complet, page: demarrer/premier-module }
+
+- component: site-feature
+  anchor: formulaire
+  values:
+    title: Un formulaire que l'équipe comprend
+    text: >-
+      <p>Les champs se rangent en blocs, en groupes et sur deux colonnes, sans template. Les erreurs s'affichent à côté du
+      champ concerné.</p><p>Texte, date, image recadrée, liste triable, relation : une vingtaine de champs sont fournis, et
+      vous pouvez créer le vôtre.</p>
+    link: { label: Tous les champs, page: form-bundle/champs }
+    image: { file: form.webp, alt: "Le formulaire d'une recette, avec sa catégorie et sa publication dans la colonne de droite" }
+    image_dark: { file: form-dark.webp }
+    color: green
+    side: left
+
+- component: site-feature
+  anchor: liste
+  values:
+    title: Une liste où l'on retrouve ses données
+    text: >-
+      <p>Recherche, filtres, tri, export en CSV, JSON ou Excel. Une valeur se change sans ouvrir la fiche, et une action
+      s'applique à toutes les lignes cochées.</p><p>Les filtres sont dans l'adresse : une liste filtrée se partage par un
+      simple lien.</p>
+    link: { label: Ce que fait une liste, page: admin-bundle/liste }
+    image: { file: filters.webp, alt: "La liste des recettes filtrée sur les desserts publiés" }
+    image_dark: { file: filters-dark.webp }
+    color: yellow
+    side: right
+
+- component: site-tiles
+  anchor: production
+  values:
+    title: Ce qu'un back office finit par demander
+    text: Le premier écran se fait vite avec n'importe quel outil. C'est la suite qui prend du temps, et elle est déjà écrite.
+    tiles:
+      - { title: Qui a le droit de quoi, scene: rights, text: "Un rôle par action : voir, créer, modifier, supprimer, exporter. Vous le donnez à un groupe ou à une personne.", color: blue }
+      - { title: Une connexion solide, scene: code, text: "Double authentification, passkeys, limite d'essais et mot de passe oublié.", color: yellow }
+      - { title: Une trace, scene: activity, text: "Chaque changement garde son auteur, sa date, et les valeurs avant et après.", color: green }
+      - { title: Un retour en arrière, scene: trash, text: "Une fiche supprimée par erreur revient avec ses liens.", color: pink }
+      - { title: Le travail à plusieurs, scene: live, text: "Vous voyez qui est ouvert sur la même fiche que vous.", color: purple }
+      - { title: Des emails modifiables, scene: email, text: "L'équipe change leur texte sans attendre une mise en ligne.", color: blue }
+
+- component: site-example
+  anchor: installer
+  values:
+    title: Dans un nouveau projet, ou dans le vôtre
+    text: Il faut PHP 8.4 et Symfony 7.4. Votre site public, vos contrôleurs et vos routes ne changent pas.
+    examples:
+      - title: Un nouveau projet
+        text: "Le squelette contient l'administration, sa configuration et ses fichiers Docker."
+        code:
+          language: bash
+          code: |
+            composer create-project austral/skeleton mon-projet 4.x-dev
+            cd mon-projet
+            php bin/console doctrine:migrations:diff
+            php bin/console doctrine:migrations:migrate
+            php bin/console austral:security:user --root --create \
+              --email=vous@example.com
+            npm install && npm run build
+      - title: Un projet qui existe déjà
+        text: "Ajoutez le bundle, puis suivez sa page d'installation pour le firewall et les styles."
+        code:
+          language: bash
+          code: |
+            composer require austral/admin-bundle
+            php bin/console doctrine:migrations:diff
+            php bin/console doctrine:migrations:migrate
+            npm install && npm run build
+    link: { label: Installer admin-bundle, page: admin-bundle }
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Avant de choisir
+    questions:
+      - question: Quel bundle pour une administration Symfony ?
+        answer: >-
+          <p>Symfony n'en fournit pas. Les plus connus sont EasyAdmin et Sonata, qui partent aussi de vos entités. Austral
+          ajoute autour les comptes, les droits, les emails, l'historique et, si vous le voulez, le site public. Notre
+          comparatif dit quand choisir l'un ou l'autre.</p>
+      - question: Mes entités doivent-elles changer ?
+        answer: >-
+          <p>Un peu. Une entité gérée par Austral étend sa classe de base et a son entity manager. Vos colonnes et vos
+          relations restent les mêmes. Les autres entités du projet n'ont rien à changer.</p>
+      - question: Peut-on faire un outil interne, sans site public ?
+        answer: >-
+          <p>Oui, c'est même l'installation de départ. Suivi de dossiers, gestion de stock, relation client :
+          l'administration est alors toute l'application.</p>
+      - question: L'administration est-elle traduite ?
+        answer: >-
+          <p>Oui, en français et en anglais. Chaque personne choisit sa langue dans son compte. Les autres langues s'ajoutent
+          avec les fichiers de traduction de Symfony.</p>
+      - question: Est-ce prêt pour la production ?
+        answer: >-
+          <p>Austral 4.0 est encore en développement : son code peut changer avant la version finale. Pour un projet qui
+          démarre, vous pouvez commencer dès maintenant et suivre son avancement.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Pour aller plus loin

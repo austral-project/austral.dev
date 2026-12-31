@@ -130,7 +130,22 @@ engines by those of the file.
 | Text of the footer | Variable `footer` |
 | Logo of the JSON-LD | Logo of the domain |
 | Title and introduction of the documentation | Title (H1) and summary of its pages |
+| Guides of austral.dev: a page on one subject each | Pages `guide-*` |
 | Error page 404 | Page `error-404` of each site |
+
+### Guides
+
+Four pages of austral.dev are each on one subject: the admin panel, the comparison with other tools, the CMS, the MCP server. Their key
+starts with `guide-` (`App\Website\Guides`), their name, summary and SEO texts are in `sites.yaml`, their sections in
+`config/website/guide-<subject>.<language>.yaml`. The footer, the section "Guides" and the sitemap show them as soon as they are
+published.
+
+`app:sites:install --reset` creates the sections of the pages of `sites.yaml` again from their files, after a confirmation: what was
+changed in the back office is lost. `app:website:install --add-missing` adds the section "Guides" to a homepage that does not have it.
+
+The comparisons have the date of their last check: check the other projects again before changing them.
+
+### Descriptions
 
 The description of a page comes from its URL in the back office. Without it, a page of the documentation has the one of
 `config/documentation/seo.<language>.yaml`, or its summary followed by the start of its text (`App\Documentation\DocumentExcerpt`),

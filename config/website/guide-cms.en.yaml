@@ -1,0 +1,171 @@
+# Page "Symfony CMS" of austral.dev in English (App\Website\ContentInstaller): the same sections as guide-cms.fr.yaml, in the
+# same order. Check the facts about Sulu again, and change the date, before any update.
+- component: site-hero
+  values:
+    title: A CMS inside your Symfony project
+    text: >-
+      Your editors compose the pages, you keep your code. Austral adds pages made of blocks, menus, several languages and SEO
+      to Symfony, without imposing a theme or a way of working.
+    primary: { label: Build a public site, page: demarrer/site-public }
+    secondary: { label: See a site made with Austral, url: 'https://demo.austral.dev' }
+    command: { language: bash, code: composer require austral/website-bundle }
+    image: { file: en/blocks.webp, alt: "The block editor of a page in the admin panel" }
+    image_dark: { file: en/blocks-dark.webp }
+
+- component: site-example
+  anchor: blocks
+  values:
+    title: Your blocks, your HTML
+    text: >-
+      A block is made of fields, chosen in the admin panel, and of a Twig template, written by you. The team fills in and
+      moves the blocks. It cannot break the layout.
+    examples:
+      - title: The template of a block
+        text: "The values entered come in a variable. The HTML is entirely yours."
+        code:
+          language: twig
+          code: |
+            {# templates/content-block/intro/intro.html.twig #}
+            <section class="intro"{% if anchor %} id="{{ anchor }}"{% endif %}>
+              <h2>{{ values.title.text }}</h2>
+              <p>{{ values.text }}</p>
+              {% if values.link %}
+                <a href="{{ values.link.href }}">{{ values.link.label }}</a>
+              {% endif %}
+            </section>
+      - title: The template of the page
+        text: "One line writes the SEO tags, another shows the blocks."
+        code:
+          language: twig
+          code: |
+            {# templates/website/page.html.twig #}
+            <!DOCTYPE html>
+            <html lang="{{ app.request.locale }}">
+              <head>
+                <meta charset="UTF-8">
+                <twig:Austral:SeoHead />
+              </head>
+              <body>
+                {{ austral_content_block(currentPage) }}
+              </body>
+            </html>
+    points:
+      - { title: Reusable blocks, text: "Written once, shown on several pages, fixed everywhere at the same time." }
+      - { title: Live data, text: "A block can read your entities: the latest recipes, the next workshops." }
+      - { title: Not only pages, text: "The same editor can be added to the form of your own entities." }
+      - { title: Links that follow, text: "An address changes, and the internal links change with it." }
+    link: { label: Create components, page: content-block-bundle/composants }
+
+- component: site-feature
+  anchor: fix
+  values:
+    title: A typo is fixed where you see it
+    text: >-
+      <p>A signed-in person sees a button on the page. They change the text in a short form, and the page comes back with
+      their fix.</p><p>No need to look for the right record in the admin panel.</p>
+    link: { label: Edit from the site, page: admin-bundle/modifier-depuis-le-site }
+    image: { file: en/quick-edit.webp, alt: "The edit form open on a page of the site" }
+    image_dark: { file: en/quick-edit-dark.webp }
+    color: yellow
+    side: right
+
+- component: site-feature
+  anchor: seo
+  values:
+    title: SEO from the very first page
+    text: >-
+      <p>Title, description, sharing image, address and structured data are set in the record. The sitemap and the
+      <code>robots.txt</code> file take care of themselves.</p><p>When an address changes, the old one redirects to the new
+      one.</p>
+    link: { label: SEO with Austral, page: seo-bundle }
+    image: { file: en/seo.webp, alt: "The SEO settings of a page, with the Google preview" }
+    image_dark: { file: en/seo-dark.webp }
+    color: green
+    side: left
+
+- component: site-tiles
+  anchor: sites
+  values:
+    title: One site today, three tomorrow
+    text: Adding a language or a domain does not take a new installation.
+    tiles:
+      - { title: Several sites, scene: sites, text: "Each one has its domain, its pages and its team. This page and the documentation share the same installation.", color: blue }
+      - { title: Several languages, scene: languages, text: "A page can be online in English and still a draft in French.", color: yellow }
+      - { title: Ready-to-use images, scene: crop, text: "Cropped for each screen, resized and converted to WebP.", color: pink }
+      - { title: Private pages, scene: password, text: "A password, or only the people who are signed in.", color: purple }
+      - { title: AI crawlers, scene: robots, text: "You choose which ones read your site.", color: green }
+      - { title: Calm updates, scene: maintenance, text: "The visitors see a waiting page, your team sees the site.", color: blue }
+
+- component: site-example
+  anchor: headless
+  values:
+    title: Twig, Next.js or Nuxt
+    text: The site can be made with Twig, or read the same pages as JSON. Your editors do not see the difference.
+    examples:
+      - title: Read a page from Next.js
+        code:
+          language: js
+          code: |
+            // app/[[...slug]]/page.jsx
+            export default async function Page({ params }) {
+              const { slug = [] } = await params;
+              const response = await fetch(`${process.env.AUSTRAL_API_URL}/pages?url=/${slug.join('/')}`, {
+                headers: { Authorization: `Bearer ${process.env.AUSTRAL_API_TOKEN}` },
+              });
+              const { data } = await response.json();
+
+              return <main><h1>{data.title}</h1><Blocks blocks={data.blocks?.master ?? []} /></main>;
+            }
+    points:
+      - { title: The pages and their blocks, text: "With the menus, the redirects and the images." }
+      - { title: The drafts, text: "A separate token shows them before they go online." }
+      - { title: Told about each change, text: "A webhook calls your front end when some content changes." }
+      - { title: Your entities too, text: "One PHP class adds your recipes to the API." }
+    link: { label: The API for Next.js and Nuxt, page: api-bundle }
+
+- component: site-comparison
+  anchor: sulu
+  values:
+    title: Austral or Sulu?
+    text: Sulu is one of the best known CMSs for Symfony, and a good choice. Here is what sets them apart.
+    first: Austral 4.0
+    second: Sulu 3
+    rows:
+      - { title: Starting point, first: "Your application, to which a site is added", second: "A site, to extend with your code" }
+      - { title: License, first: MIT, second: MIT }
+      - { title: Maturity, first: "In development. Small community", second: "Stable. A company offers support and training" }
+      - { title: PHP and Symfony, first: "PHP 8.4, Symfony 7.4", second: "PHP 8.2, Symfony 6.4, 7 and 8" }
+      - { title: Content models, first: "Components created in the admin panel, Twig template in the project", second: "Models described in XML, Twig template in the project" }
+      - { title: Managing your own entities, first: "One PHP class per entity", second: "Possible, with an API and XML files" }
+      - { title: Sites and languages, first: Several, second: Several }
+      - { title: JSON API, first: "With api-bundle", second: "With SuluHeadlessBundle" }
+    note: >-
+      <p>Checked on December 31, 2026 in the <a href="https://github.com/sulu/sulu">repository</a> and the
+      <a href="https://docs.sulu.io/">documentation</a> of Sulu (3.1). Choose Sulu for a large editorial site that has to rely
+      on an established product and paid support. Choose Austral when the site goes along with an application.</p>
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Before you decide
+    questions:
+      - question: Is Symfony a CMS?
+        answer: >-
+          <p>No, it is a framework: it helps you write an application, but it includes neither pages nor an admin panel. A CMS
+          such as Austral or Sulu is installed on top of it.</p>
+      - question: Why not WordPress?
+        answer: >-
+          <p>For a simple site managed without a developer, WordPress is a very good fit. A Symfony CMS makes sense when the
+          site shares its data with an application, or when your team already works with Symfony.</p>
+      - question: Do I need a theme?
+        answer: >-
+          <p>There is none. You write your templates and your styles, with the tools of your choice. The admin panel is already
+          designed.</p>
+      - question: Can I add the site later?
+        answer: >-
+          <p>Yes. The admin panel works on its own. The public site is added with a bundle on the day you need it.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Going further

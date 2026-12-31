@@ -1,0 +1,172 @@
+# Page "CMS Symfony" of austral.dev in French (App\Website\ContentInstaller), then changed in the back office.
+# The facts about Sulu come from its repository and its documentation: check them again, and change the date, before any update.
+- component: site-hero
+  values:
+    title: Un CMS dans votre projet Symfony
+    text: >-
+      Vos contributeurs composent les pages, vous gardez votre code. Austral ajoute à Symfony des pages en blocs, des menus,
+      plusieurs langues et le référencement, sans imposer un thème ni une façon de travailler.
+    primary: { label: Créer un site public, page: demarrer/site-public }
+    secondary: { label: Voir un site fait avec Austral, url: 'https://demo.austral.dev' }
+    command: { language: bash, code: composer require austral/website-bundle }
+    image: { file: blocks.webp, alt: "L'éditeur de blocs d'une page dans l'administration" }
+    image_dark: { file: blocks-dark.webp }
+
+- component: site-example
+  anchor: blocs
+  values:
+    title: Vos blocs, votre HTML
+    text: >-
+      Un bloc est fait de champs, choisis dans l'administration, et d'un template Twig, écrit par vous. L'équipe remplit et
+      déplace les blocs. Elle ne peut pas casser la mise en page.
+    examples:
+      - title: Le template d'un bloc
+        text: "Les valeurs saisies arrivent dans une variable. Le HTML est entièrement le vôtre."
+        code:
+          language: twig
+          code: |
+            {# templates/content-block/intro/intro.html.twig #}
+            <section class="intro"{% if anchor %} id="{{ anchor }}"{% endif %}>
+              <h2>{{ values.title.text }}</h2>
+              <p>{{ values.text }}</p>
+              {% if values.link %}
+                <a href="{{ values.link.href }}">{{ values.link.label }}</a>
+              {% endif %}
+            </section>
+      - title: Le template de la page
+        text: "Une ligne écrit les balises du référencement, une autre affiche les blocs."
+        code:
+          language: twig
+          code: |
+            {# templates/website/page.html.twig #}
+            <!DOCTYPE html>
+            <html lang="{{ app.request.locale }}">
+              <head>
+                <meta charset="UTF-8">
+                <twig:Austral:SeoHead />
+              </head>
+              <body>
+                {{ austral_content_block(currentPage) }}
+              </body>
+            </html>
+    points:
+      - { title: Des blocs réutilisables, text: "Écrit une fois, affiché sur plusieurs pages, corrigé partout en même temps." }
+      - { title: Des données en direct, text: "Un bloc peut lire vos entités : les dernières recettes, les prochains ateliers." }
+      - { title: Pas seulement les pages, text: "Le même éditeur s'ajoute au formulaire de vos propres entités." }
+      - { title: Des liens qui suivent, text: "Une adresse change, les liens internes changent avec elle." }
+    link: { label: Créer des composants, page: content-block-bundle/composants }
+
+- component: site-feature
+  anchor: corriger
+  values:
+    title: Une faute se corrige là où on la voit
+    text: >-
+      <p>Une personne connectée voit un bouton sur la page. Elle change le texte dans un court formulaire, et la page
+      s'affiche avec sa correction.</p><p>Pas besoin de retrouver la bonne fiche dans l'administration.</p>
+    link: { label: Modifier depuis le site, page: admin-bundle/modifier-depuis-le-site }
+    image: { file: quick-edit.webp, alt: "Le formulaire de modification ouvert sur une page du site" }
+    image_dark: { file: quick-edit-dark.webp }
+    color: yellow
+    side: right
+
+- component: site-feature
+  anchor: referencement
+  values:
+    title: Le référencement dès la première page
+    text: >-
+      <p>Titre, description, image de partage, adresse et données structurées se règlent dans la fiche. Le sitemap et le
+      fichier <code>robots.txt</code> se font tout seuls.</p><p>Quand une adresse change, l'ancienne redirige vers la
+      nouvelle.</p>
+    link: { label: Le SEO avec Austral, page: seo-bundle }
+    image: { file: seo.webp, alt: "Les réglages de référencement d'une page, avec l'aperçu de Google" }
+    image_dark: { file: seo-dark.webp }
+    color: green
+    side: left
+
+- component: site-tiles
+  anchor: sites
+  values:
+    title: Un site aujourd'hui, trois demain
+    text: Ajouter une langue ou un domaine ne demande pas une nouvelle installation.
+    tiles:
+      - { title: Plusieurs sites, scene: sites, text: "Chacun a son domaine, ses pages et son équipe. Cette page et la documentation partagent la même installation.", color: blue }
+      - { title: Plusieurs langues, scene: languages, text: "Une page peut être en ligne en français et encore en brouillon en anglais.", color: yellow }
+      - { title: Des images prêtes, scene: crop, text: "Recadrées pour chaque écran, réduites et converties en WebP.", color: pink }
+      - { title: Des pages réservées, scene: password, text: "Un mot de passe, ou seulement les personnes connectées.", color: purple }
+      - { title: Les robots d'IA, scene: robots, text: "Vous choisissez ceux qui lisent votre site.", color: green }
+      - { title: Une mise à jour sereine, scene: maintenance, text: "Les visiteurs voient une page d'attente, votre équipe voit le site.", color: blue }
+
+- component: site-example
+  anchor: headless
+  values:
+    title: Twig, Next.js ou Nuxt
+    text: Le site peut être fait avec Twig, ou lire les mêmes pages en JSON. Vos contributeurs ne voient pas la différence.
+    examples:
+      - title: Lire une page depuis Next.js
+        code:
+          language: js
+          code: |
+            // app/[[...slug]]/page.jsx
+            export default async function Page({ params }) {
+              const { slug = [] } = await params;
+              const response = await fetch(`${process.env.AUSTRAL_API_URL}/pages?url=/${slug.join('/')}`, {
+                headers: { Authorization: `Bearer ${process.env.AUSTRAL_API_TOKEN}` },
+              });
+              const { data } = await response.json();
+
+              return <main><h1>{data.title}</h1><Blocks blocks={data.blocks?.master ?? []} /></main>;
+            }
+    points:
+      - { title: Les pages et leurs blocs, text: "Avec les menus, les redirections et les images." }
+      - { title: Les brouillons, text: "Un jeton à part les montre avant leur mise en ligne." }
+      - { title: Prévenu à chaque changement, text: "Un webhook appelle votre front quand un contenu change." }
+      - { title: Vos entités aussi, text: "Une classe PHP ajoute vos recettes à l'API." }
+    link: { label: L'API pour Next.js et Nuxt, page: api-bundle }
+
+- component: site-comparison
+  anchor: sulu
+  values:
+    title: Austral ou Sulu ?
+    text: Sulu est l'un des CMS les plus connus pour Symfony, et un bon choix. Voici ce qui les sépare.
+    first: Austral 4.0
+    second: Sulu 3
+    rows:
+      - { title: Point de départ, first: "Votre application, à laquelle s'ajoute un site", second: "Un site, à étendre avec votre code" }
+      - { title: Licence, first: MIT, second: MIT }
+      - { title: Maturité, first: "En développement. Petite communauté", second: "Stable. Une entreprise propose du support et des formations" }
+      - { title: PHP et Symfony, first: "PHP 8.4, Symfony 7.4", second: "PHP 8.2, Symfony 6.4, 7 et 8" }
+      - { title: Modèles de contenu, first: "Composants créés dans l'administration, template Twig dans le projet", second: "Modèles décrits en XML, template Twig dans le projet" }
+      - { title: Administration de vos entités, first: "Une classe PHP par entité", second: "Possible, avec une API et des fichiers XML" }
+      - { title: Sites et langues, first: Plusieurs, second: Plusieurs }
+      - { title: API JSON, first: "Avec api-bundle", second: "Avec SuluHeadlessBundle" }
+    note: >-
+      <p>Vérifié le 31 décembre 2026 dans le <a href="https://github.com/sulu/sulu">dépôt</a> et la
+      <a href="https://docs.sulu.io/">documentation</a> de Sulu (3.1). Choisissez Sulu pour un grand site éditorial qui doit
+      s'appuyer sur un produit installé et un support payant. Choisissez Austral quand le site accompagne une
+      application.</p>
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Avant de vous décider
+    questions:
+      - question: Symfony est-il un CMS ?
+        answer: >-
+          <p>Non, c'est un framework : il aide à écrire une application, mais ne fournit ni pages ni administration. Un CMS
+          comme Austral ou Sulu s'installe par-dessus.</p>
+      - question: Pourquoi pas WordPress ?
+        answer: >-
+          <p>Pour un site simple géré sans développeur, WordPress convient très bien. Un CMS Symfony a du sens quand le site
+          partage ses données avec une application, ou quand votre équipe travaille déjà avec Symfony.</p>
+      - question: Faut-il un thème ?
+        answer: >-
+          <p>Il n'y en a pas. Vous écrivez vos templates et vos styles, avec les outils de votre choix. L'administration, elle,
+          est déjà dessinée.</p>
+      - question: Puis-je ajouter le site plus tard ?
+        answer: >-
+          <p>Oui. L'administration fonctionne seule. Le site public s'ajoute avec un bundle le jour où il devient utile.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Pour aller plus loin

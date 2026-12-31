@@ -27,7 +27,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * Creates what the two sites share (App\Website\SiteInstaller), after app:install, app:documentation:install and
  * app:website:install. Run it again at any time: what exists is not changed. --seo
- * replaces the titles and the descriptions for the search engines by those of config/website/sites.yaml.
+ * replaces the titles and the descriptions for the search engines by those of config/website/sites.yaml. --reset creates again
+ * the sections of the pages of this file, after a confirmation.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -50,6 +51,7 @@ final class SitesInstallCommand extends Command
   protected function configure(): void
   {
     $this->addOption('seo', null, InputOption::VALUE_NONE, 'Replaces the titles and the descriptions for the search engines by those of the project');
+    $this->addOption('reset', null, InputOption::VALUE_NONE, 'Creates the sections of the guides and of the sitemap again from their files: what was changed in the back office is lost');
   }
 
   /**
@@ -58,9 +60,14 @@ final class SitesInstallCommand extends Command
   protected function execute(InputInterface $input, OutputInterface $output): int
   {
     $io = new SymfonyStyle($input, $output);
+    $isReset = true === $input->getOption('reset');
+    if ($isReset && !$io->confirm('The sections of the guides and of the sitemap are created again from config/website: what was changed in the back office is lost. Continue?', false))
+    {
+      return Command::FAILURE;
+    }
     try
     {
-      $done = $this->siteInstaller->install(true === $input->getOption('seo'));
+      $done = $this->siteInstaller->install(true === $input->getOption('seo'), $isReset);
     }
     catch (WebsiteException $exception)
     {

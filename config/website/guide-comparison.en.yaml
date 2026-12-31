@@ -1,0 +1,171 @@
+# Page "Austral, EasyAdmin or Sonata" of austral.dev in English (App\Website\ContentInstaller): the same sections as
+# guide-comparison.fr.yaml, in the same order. Check the facts again, and change the date, before any update.
+- component: site-hero
+  values:
+    title: Austral, EasyAdmin or Sonata?
+    text: >-
+      Three open source tools for the admin panel of a Symfony project. They do not answer the same need. Here is how they
+      differ, and when we would not choose ourselves.
+    primary: { label: See the table, url: '#comparison' }
+    secondary: { label: Try Austral, url: 'https://demo.austral.dev' }
+    image: { file: en/list.webp, alt: "The list of recipes in the Austral admin panel" }
+    image_dark: { file: en/list-dark.webp }
+
+- component: site-example
+  anchor: choose
+  values:
+    title: In short
+    points:
+      - { title: EasyAdmin, text: "You want to manage your entities in a few minutes, with the most widely used tool. It needs little code and follows the Symfony releases closely." }
+      - { title: Sonata, text: "You use MongoDB, or a project that already runs on Sonata. It is proven, very configurable, and surrounded by other bundles." }
+      - { title: Austral, text: "Your project needs more than a management screen: accounts, precise rights, emails, history, sometimes a public site." }
+      - { title: None of the three, text: "Your screens do not look like lists and forms. Write them with Symfony, they will be easier to maintain." }
+
+- component: site-comparison
+  anchor: comparison
+  values:
+    title: Point by point
+    text: "“To add” means that it is possible, with another bundle or your own code."
+    first: Austral 4.0
+    second: EasyAdmin 5
+    third: Sonata Admin 4
+    rows:
+      - { title: License, first: MIT, second: "MIT. A few features are paid, with EasyAdmin Pro", third: MIT }
+      - { title: Maturity, first: "In development. Small community", second: "Stable. Large community", third: "Stable. Long-standing project" }
+      - { title: PHP and Symfony, first: "PHP 8.4, Symfony 7.4", second: "PHP 8.2, Symfony 6.4, 7 and 8", third: "PHP 8.2, Symfony 6.4, 7.4 and 8.1" }
+      - { title: Data, first: "Doctrine ORM. The entity extends an Austral class", second: "Doctrine ORM, with nothing to change in the entity", third: "Doctrine ORM or MongoDB" }
+      - { title: Generated code, first: "The entity and its module", second: "The dashboard and the CRUDs", third: "The Admin class" }
+      - { title: Lists, first: "Filters, batch actions, inline editing, manual sorting, export", second: "Filters, batch actions, switches. Export to add", third: "Filters, batch actions, inline editing, export" }
+      - { title: Accounts and rights, first: "Users, groups and roles, managed in the admin panel", second: "Login page included. The accounts and their management are up to you", third: "With SonataUserBundle" }
+      - { title: Two-factor authentication and passkeys, first: Included, second: To add, third: To add }
+      - { title: History and trash, first: Included, second: To add, third: "History with EntityAuditBundle. Trash to add" }
+      - { title: Two people on the same record, first: "Each one sees who is there", second: "Locked record, with EasyAdmin Pro", third: "Warning when saving, as an option" }
+      - { title: Public site, first: "Pages made of blocks, menus, SEO, several sites", second: "Not its purpose", third: "With SonataPageBundle" }
+      - { title: Artificial intelligence, first: "An AI reads and edits the content, with the rights of the user", second: "A guide for the AI that writes your code", third: "Nothing in its documentation" }
+    note: >-
+      <p>Checked on December 31, 2026 in the documentation of <a href="https://symfony.com/bundles/EasyAdminBundle/current/index.html">EasyAdmin</a>
+      (5.13) and <a href="https://docs.sonata-project.org/projects/SonataAdminBundle/en/4.x/">Sonata Admin</a> (4.46). We develop
+      Austral: a mistake about another project? <a href="https://github.com/austral-project">Tell us</a>, and we will fix
+      it.</p>
+
+- component: site-example
+  anchor: code
+  values:
+    title: The same module, written two ways
+    text: Recipes with a search, two filters, a list and a form. The imports are not shown.
+    examples:
+      - title: With Austral
+        text: "The list, the filters and the form each have their method."
+        code:
+          language: php
+          code: |
+            #[AsAdminModule(
+              name: 'Recipes',
+              entityManager: RecipeEntityManager::class,
+              entity: Recipe::class,
+            )]
+            class RecipeAdmin extends Admin
+            {
+              public function configureListMapper(ListAdminEvent $event): void
+              {
+                $event->getMapper()
+                  ->add(new ValueColumn('title'))
+                  ->add(new ValueColumn('category'))
+                  ->add(new SwitchColumn(
+                    'isPublished',
+                    $event->toggle('isPublished'),
+                  ));
+              }
+
+              public function configureFilterMapper(FilterAdminEvent $event): void
+              {
+                $event->getMapper()->filter()
+                  ->add(new SearchFilter('search', [
+                    'properties' => ['title', 'content'],
+                  ]))
+                  ->add(new EntityFilter('category', ['class' => Category::class]))
+                  ->add(new BooleanFilter('isPublished'));
+              }
+
+              public function configureFormMapper(FormAdminEvent $event): void
+              {
+                $event->getMapper()->addFieldset('recipe', 'fieldset.recipe')
+                  ->add(TextField::create('title', ['required' => true]))
+                  ->add(TextareaField::create('content'))
+                  ->add(EntityField::create('category', Category::class))
+                  ->add(SwitchField::create('isPublished'));
+              }
+            }
+      - title: With EasyAdmin
+        text: "A single description of the fields is used by the list and the form: it is shorter."
+        code:
+          language: php
+          code: |
+            class RecipeCrudController extends AbstractCrudController
+            {
+              public static function getEntityFqcn(): string
+              {
+                return Recipe::class;
+              }
+
+              public function configureCrud(Crud $crud): Crud
+              {
+                return $crud->setSearchFields(['title', 'content']);
+              }
+
+              public function configureFilters(Filters $filters): Filters
+              {
+                return $filters
+                  ->add('category')
+                  ->add('isPublished');
+              }
+
+              public function configureFields(string $pageName): iterable
+              {
+                yield TextField::new('title');
+                yield TextareaField::new('content')->hideOnIndex();
+                yield AssociationField::new('category');
+                yield BooleanField::new('isPublished');
+              }
+            }
+
+- component: site-feature
+  anchor: later
+  values:
+    title: The difference shows after the first screen
+    text: >-
+      <p>To manage data, EasyAdmin is faster, and it is often enough. Austral takes over when the project grows: a team per
+      site, translated content, a page to compose, a fix to make from the site itself.</p><p>These needs are covered by a
+      single set of bundles, with the same rights and the same interface.</p>
+    link: { label: All the bundles, page: demarrer }
+    image: { file: en/quick-edit.webp, alt: "A page of the public site edited without opening the admin panel" }
+    image_dark: { file: en/quick-edit-dark.webp }
+    color: pink
+    side: left
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Switching tools?
+    questions:
+      - question: Can Austral replace EasyAdmin in my project?
+        answer: >-
+          <p>Yes, but it is not automatic. You write one Admin class per entity, and extend the base class of Austral. If
+          EasyAdmin is enough for you, keep it.</p>
+      - question: Can I install both?
+        answer: >-
+          <p>Yes, on two different addresses, for example <code>/admin</code> and <code>/austral-admin</code>. You can try
+          Austral on one entity before you decide.</p>
+      - question: Does Austral work with Symfony 8?
+        answer: >-
+          <p>Not yet. Version 4.0 needs Symfony 7.4, the long-term support version. If you need Symfony 8 today, choose
+          EasyAdmin or Sonata.</p>
+      - question: Why a comparison on your own site?
+        answer: >-
+          <p>Because the question always comes up. We give our sources and the date we checked them, and we say when another
+          tool is a better fit.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Going further

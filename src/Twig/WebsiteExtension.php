@@ -15,9 +15,11 @@ namespace App\Twig;
 
 use App\Documentation\DocumentationRenderer;
 use App\Documentation\DocumentationSite;
+use App\Entity\Austral\WebsiteBundle\Page;
 use App\Entity\FaqCategory;
 use App\Entity\FaqQuestion;
 use App\Website\Faq;
+use App\Website\Guides;
 use App\Website\Sitemap;
 use App\Website\WebsiteMenu;
 use Austral\WebsiteBundle\Config\ConfigVariable;
@@ -42,6 +44,7 @@ final readonly class WebsiteExtension
    * @param ConfigVariable        $configVariable
    * @param Faq                   $faq
    * @param Sitemap               $sitemap
+   * @param Guides                $guides
    */
   public function __construct(
     private WebsiteMenu $websiteMenu,
@@ -50,6 +53,7 @@ final readonly class WebsiteExtension
     private ConfigVariable $configVariable,
     private Faq $faq,
     private Sitemap $sitemap,
+    private Guides $guides,
   ) {
   }
 
@@ -102,6 +106,18 @@ final readonly class WebsiteExtension
   public function sitemap(): Sitemap
   {
     return $this->sitemap;
+  }
+
+  /**
+   * guides
+   * The pages on one subject (App\Website\Guides).
+   *
+   * @return list<Page>
+   */
+  #[AsTwigFunction('website_guides')]
+  public function guides(): array
+  {
+    return $this->guides->all();
   }
 
   /**

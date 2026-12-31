@@ -1,0 +1,19 @@
+{# The guides (App\Website\Guides), except the page shown: their name and their summary #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set guides = website_guides()|filter(guide => guide.id != (context.owner.master.id ?? null)) %}
+{% if guides %}
+<section class="section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <ul class="guides">
+    {% for guide in guides %}
+      <li class="guide color-{{ cycle(['blue', 'yellow', 'green', 'pink'], loop.index0) }}" data-reveal="up">
+        <twig:Austral:Title htmlTag="h3" size="md" value="{{ guide.name|e }}"/>
+        {% if guide.summary %}<twig:Austral:Text size="md" value="{{ guide.summary|e }}"/>{% endif %}
+        <twig:Austral:Button href="{{ austral_path(guide) }}" theme="link" size="md" entitled="{{ 'website.guides.read'|trans({}, 'austral') }}" aria-label="{{ 'website.guides.read'|trans({}, 'austral') }} : {{ guide.name }}">
+          <twig:block name="pictoRight"><twig:Austral:Picto name="austral-picto/arrow-right" theme="fill" size="sm"/></twig:block>
+        </twig:Austral:Button>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

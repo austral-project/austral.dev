@@ -26,6 +26,7 @@ use App\Entity\Austral\ContentBlockBundle\Component;
 use App\Entity\Austral\SeoBundle\UrlParameter;
 use App\Entity\Bundle;
 use App\Handler\WebsiteHandler;
+use App\Website\Guides;
 use App\Website\PageLanguages;
 use App\Website\SiteInstaller;
 use App\Website\Sitemap;
@@ -55,6 +56,7 @@ use Symfony\Component\Yaml\Yaml;
 #[CoversClass(SitesInstallCommand::class)]
 #[CoversClass(SiteInstaller::class)]
 #[CoversClass(Sitemap::class)]
+#[CoversClass(Guides::class)]
 #[CoversClass(DocumentExcerpt::class)]
 #[CoversClass(DocumentSeo::class)]
 #[CoversClass(SocialImage::class)]
@@ -206,6 +208,80 @@ final class SitesInstallCommandTest extends WebTestCase
     $faq->setInSitemap(false);
     $this->entityManager()->flush();
     self::assertNotContains('/fr/questions-frequentes', $this->client->request('GET', 'http://www.austral.test'.$path)->filter('main a')->extract(['href']));
+  }
+
+  /**
+   * testTheGuides
+   * Their pages in the two languages, with links between them, in the footer and on the homepage.
+   *
+   * @return void
+   */
+  public function testTheGuides(): void
+  {
+    foreach (['fr', 'en'] as $language)
+    {
+      new Filesystem()->dumpFile($this->directory.'/mcp-bundle/'.$language.'/README.md', "# mcp-bundle\n\nThe server.\n");
+    }
+    $this->install();
+
+    foreach (['fr' => ['administration-symfony', 'austral-easyadmin-ou-sonata', 'cms-symfony', 'serveur-mcp-pour-symfony'], 'en' => ['symfony-admin-panel', 'austral-easyadmin-or-sonata', 'symfony-cms', 'mcp-server-for-symfony']] as $language => $names)
+    {
+      $paths = array_map(static fn (string $name): string => "/{$language}/{$name}", $names);
+      $homepage = $this->client->request('GET', 'http://www.austral.test/'.$language);
+      self::assertSame($paths, $homepage->filter('.guides a')->extract(['href']));
+      foreach ($paths as $path)
+      {
+        $page = $this->client->request('GET', 'http://www.austral.test'.$path);
+        self::assertResponseIsSuccessful($path);
+        self::assertCount(1, $page->filter('h1'), $path);
+        self::assertStringContainsString('Symfony', $page->filter('head title')->text());
+        self::assertSame(array_values(array_diff($paths, [$path])), $page->filter('.guides a')->extract(['href']), $path);
+        self::assertSame($paths, array_values(array_intersect($page->filter('.site-footer a')->extract(['href']), $paths)));
+        self::assertGreaterThanOrEqual(4, $page->filter('.faq-questions h3')->count());
+      }
+    }
+
+    // A comparison: as many cells as columns, each one with the name of its column
+    $table = $page->filter('.comparison table');
+    self::assertSame(['austral/mcp-bundle', 'symfony/mcp-bundle'], $table->filter('thead th')->each(static fn (Crawler $cell): string => $cell->text()));
+    self::assertSame(['austral/mcp-bundle', 'symfony/mcp-bundle'], $table->filter('tbody tr')->first()->filter('td')->extract(['data-column']));
+    // The documentation exists now: the key of a bundle is a link to its page
+    new CommandTester(self::getContainer()->get(SitesInstallCommand::class))
+      ->setInputs(['yes'])
+      ->execute(['--reset' => true]);
+    $page = $this->client->request('GET', 'http://www.austral.test/en/mcp-server-for-symfony');
+    self::assertStringEndsWith('/en/4-0/mcp-bundle', (string) $page->filter('.hero .buttons a')->first()->attr('href'));
+
+    // Not published: nowhere
+    $url = $this->entityManager()->getRepository(UrlParameter::class)->findOneBy(['path' => 'cms-symfony']) ?? self::fail();
+    $url->setIsIndex(false)->setInSitemap(false);
+    $this->entityManager()->flush();
+    self::assertNotContains('/fr/cms-symfony', $this->client->request('GET', 'http://www.austral.test/fr/administration-symfony')->filter('a')->extract(['href']));
+  }
+
+  /**
+   * testTheSectionsAreCreatedAgain
+   * Only when it is asked and confirmed.
+   *
+   * @return void
+   */
+  public function testTheSectionsAreCreatedAgain(): void
+  {
+    $this->install();
+    $count = fn (): int => $this->client->request('GET', 'http://www.austral.test/fr/cms-symfony')->filter('main section')->count();
+    $sections = $count();
+    $section = $this->entityManager()->getRepository(Component::class)->findOneBy(['anchor' => 'sulu']) ?? self::fail();
+    $this->entityManager()->remove($section);
+    $this->entityManager()->flush();
+    $command = new CommandTester(self::getContainer()->get(SitesInstallCommand::class));
+    $command->execute([]);
+    self::assertSame($sections - 1, $count());
+
+    self::assertSame(Command::FAILURE, $command->setInputs(['no'])->execute(['--reset' => true]));
+    self::assertSame($sections - 1, $count());
+    self::assertSame(Command::SUCCESS, $command->setInputs(['yes'])->execute(['--reset' => true]));
+    self::assertStringContainsString('sections of the page guide-cms (fr, en)', $command->getDisplay());
+    self::assertSame($sections, $count());
   }
 
   /**

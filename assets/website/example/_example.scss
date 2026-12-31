@@ -1,0 +1,36 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Extracts of code, one under the other, or side by side
+.examples {
+  display: grid;
+  gap: clamp(3.2rem, 4vw, 5.6rem);
+}
+
+.example {
+  min-width: 0;
+
+  .text-area {
+    --font-color: var(--base-500);
+
+    max-width: 70.4rem;
+    margin-top: 0.8rem;
+  }
+
+  .code {
+    margin: 2rem 0 0;
+  }
+}
+
+@media (min-width: 62.01rem) {
+  .examples-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.2rem;
+  }
+}

@@ -1,0 +1,17 @@
+{# Questions of this page only: those of the whole site are in the module FAQ (faq.html.twig) #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set id = anchor ?? 'questions' %}
+<section class="section faq"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="faq-group">
+    <div class="faq-title">
+      {{ site.title(values.title.text ?? '', 'h2', 'xl') }}
+      {{ site.text(values.text) }}
+      {% if values.link %}<div data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+    </div>
+    <div class="faq-questions">
+      {% for question in values.questions %}
+        {{ include('design/question.html.twig', {question: question|merge({pages: [], bundles: []}), id: id ~ '-' ~ loop.index, reveal: 'up'}) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+/*!
+ * This file is part of the austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Products side by side: the first column, Austral, is on a colored background
+.comparison {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 1.6rem 2rem;
+    border-bottom: 1px solid var(--content-border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  tbody th {
+    padding-left: 0;
+    font-weight: 600;
+  }
+
+  td {
+    color: var(--base-500);
+  }
+
+  thead th:nth-child(2),
+  tbody td:nth-child(2) {
+    background: var(--color-6-50);
+    color: var(--content-text-color);
+  }
+}
+
+.comparison-note {
+  max-width: 88rem;
+  margin-top: 2.4rem;
+
+  .text-area {
+    --font-color: var(--base-500);
+  }
+}
+
+// One card by criterion: each cell has the name of its column
+@media (max-width: 62rem) {
+  .comparison {
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    tr + tr {
+      margin-top: 3.2rem;
+    }
+
+    tbody th {
+      padding: 0 0 1.2rem;
+      font-size: 1.8rem;
+    }
+
+    td {
+      padding: 1.2rem 1.6rem;
+
+      &::before {
+        display: block;
+        color: var(--content-text-color);
+        content: attr(data-column);
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+    }
+  }
+}

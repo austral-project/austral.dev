@@ -1,0 +1,140 @@
+# Page "Serveur MCP pour Symfony" of austral.dev in French (App\Website\ContentInstaller), then changed in the back office.
+# The facts about symfony/mcp-bundle come from its documentation: check them again, and change the date, before any update.
+- component: site-hero
+  values:
+    title: Un serveur MCP pour votre projet Symfony
+    text: >-
+      Claude, ChatGPT ou une autre IA lit et modifie vos contenus, à la demande d'une personne de l'équipe et avec ses droits.
+      Vous ouvrez les modules de votre choix, sans écrire d'outil.
+    primary: { label: Installer le serveur, page: mcp-bundle }
+    secondary: { label: Droits et sécurité, page: mcp-bundle/securite }
+    command: { language: bash, code: composer require austral/mcp-bundle }
+    image: { file: module.webp, alt: "La liste des recettes dans l'administration, que l'IA peut lire et modifier" }
+    image_dark: { file: module-dark.webp }
+
+- component: site-conversation
+  anchor: exemple
+  values:
+    title: Une phrase, et le travail est fait
+    text: >-
+      MCP est le protocole qui permet à une IA de se servir d'un outil extérieur. Ici, l'outil est votre administration.
+      L'IA reste chez vous : le projet n'a besoin d'aucune clé d'API.
+    messages:
+      - { author: user, text: "Sur la page « Nos recettes », ajoute les desserts de Noël, et corrige « pattisserie » dans l'introduction." }
+      - { author: tool, text: "recipes_list { search: \"Noël\" }" }
+      - { author: tool, text: "pages_blocks_get { area: \"master\" }" }
+      - { author: tool, text: "pages_blocks_update { operations: [ add, update ] }" }
+      - { author: assistant, text: "C'est fait : les trois desserts sont sous l'introduction, et la faute est corrigée." }
+    points:
+      - { title: Corriger en série, text: "Une description manquante, une catégorie à changer, un mot à remplacer partout." }
+      - { title: Composer une page, text: "Elle ajoute, déplace et remplit vos blocs de contenu." }
+      - { title: Chercher, text: "Elle répond avec vos données, pas avec ce qu'elle croit savoir." }
+      - { title: Faire ce que vous avez prévu, text: "Publier, archiver, calculer : vous ajoutez vos propres outils." }
+
+- component: site-example
+  anchor: code
+  values:
+    title: Ouvrir un module, ou écrire un outil
+    text: Rien n'est ouvert par défaut. Quelques lignes suffisent pour un module de l'administration.
+    examples:
+      - title: Un module, en configuration
+        text: "L'IA reçoit trois outils : lister, lire et modifier. Les valeurs passent par votre formulaire et ses contrôles."
+        code:
+          language: yaml
+          code: |
+            # config/packages/austral_mcp.yaml
+            austral_mcp:
+                modules:
+                    recipes:
+                        admin_module: recipes
+                        description: 'Recettes de cuisine du site.'
+                        fields:
+                            exclude: [ internalNote ]
+      - title: Un outil à vous, en PHP
+        text: "Une classe, reconnue à son interface. Son rôle décide de qui peut s'en servir."
+        code:
+          language: php
+          code: |
+            final class RecipeStatsTool implements McpReadOnlyToolInterface
+            {
+              public function getName(): string
+              {
+                return 'recipe_stats';
+              }
+
+              public function getRequiredRole(): string
+              {
+                return 'ROLE_RECIPES';
+              }
+
+              public function execute(array $arguments): array
+              {
+                return ['count' => $this->recipes->count([])];
+              }
+
+              // Le constructeur, la description et les arguments
+            }
+    link: { label: Créer un outil, page: mcp-bundle/outils }
+
+- component: site-example
+  anchor: securite
+  values:
+    title: L'IA n'a jamais plus de droits que vous
+    text: >-
+      Donner un accès à une IA mérite de la prudence. Le serveur en tient compte, et sa documentation dit aussi ce qu'il ne
+      peut pas empêcher.
+    points:
+      - { title: Vos droits s'appliquent, text: "Un module, une fiche ou un site que vous ne voyez pas n'existe pas pour elle." }
+      - { title: Un accord explicite, text: "Avec OAuth, chacun se connecte, accepte, et peut limiter l'IA à la lecture." }
+      - { title: Un accès qui se retire, text: "Les jetons expirent. Chacun révoque les siens dans « Mon compte »." }
+      - { title: Un risque à connaître, text: "Un texte écrit par un visiteur peut contenir une consigne pour l'IA. Laissez ces contenus en lecture seule." }
+    link: { label: Tous les risques et les protections, page: mcp-bundle/securite }
+
+- component: site-comparison
+  anchor: symfony
+  values:
+    title: Et le bundle de Symfony ?
+    text: >-
+      Symfony a son propre bundle. Les deux utilisent la même bibliothèque PHP officielle, mais ne partent pas du même
+      endroit.
+    first: austral/mcp-bundle
+    second: symfony/mcp-bundle
+    rows:
+      - { title: À quoi il sert, first: "Ouvrir une administration Austral à une IA", second: "Écrire un serveur MCP dans n'importe quel projet Symfony" }
+      - { title: Outils fournis, first: "Lister, lire et modifier vos contenus, composer vos pages", second: "Aucun : vous écrivez les vôtres" }
+      - { title: Écrire un outil, first: "Une classe avec une interface", second: "Un attribut sur une classe ou une méthode" }
+      - { title: Qui peut quoi, first: "Les droits de l'administration", second: "Vos règles, avec la sécurité de Symfony" }
+      - { title: Connexion OAuth, first: Fournie, second: "Avec un serveur ou un bundle à part" }
+      - { title: Autres fonctions du protocole, first: "Outils seulement", second: "Outils, ressources, prompts, et client d'autres serveurs" }
+      - { title: Il faut, first: "L'administration Austral", second: "Symfony" }
+    note: >-
+      <p>Vérifié le 31 décembre 2026 dans la <a href="https://symfony.com/doc/current/ai/bundles/mcp-bundle.html">documentation
+      de symfony/mcp-bundle</a>, encore indiqué comme expérimental. Vous n'avez pas besoin d'une administration ? Prenez le
+      bundle de Symfony.</p>
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Avant de connecter une IA
+    questions:
+      - question: Quelles IA peuvent se connecter ?
+        answer: >-
+          <p>Celles qui savent utiliser un serveur MCP à distance : Claude, Claude Code, ChatGPT et d'autres. Selon l'IA, la
+          connexion se fait avec OAuth ou avec un jeton personnel.</p>
+      - question: Mes données partent-elles chez le fournisseur de l'IA ?
+        answer: >-
+          <p>Oui, ce que l'IA lit lui est envoyé. N'ouvrez pas un module qui contient des données personnelles sans y avoir
+          réfléchi, et cachez les champs sensibles.</p>
+      - question: L'IA peut-elle supprimer un contenu ?
+        answer: >-
+          <p>Pas une fiche, avec les outils fournis : ils listent, lisent et modifient. Dans une page faite de blocs, elle peut
+          en retirer un. Pour créer ou supprimer une fiche, vous écrivez l'action vous-même.</p>
+      - question: Sait-on ce que l'IA a changé ?
+        answer: >-
+          <p>Oui, avec activity-bundle : chaque changement est dans le journal, au nom de la personne qui a connecté l'IA, avec
+          les valeurs avant et après.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Pour aller plus loin

@@ -42,7 +42,7 @@ use Symfony\Component\Yaml\Yaml;
  * What the two sites share out of their sections, described in config/website/sites.yaml: the logo, the social networks, the
  * variables, the navigations, the title, the summary and the description of the pages, the sitemap, the error pages. Everything is
  * then changed in the back office: what exists, or has a value, is never changed, except the titles and the descriptions for the search
- * engines when it is asked. The texts are given by language: a language
+ * engines, and the sections of the pages, when it is asked. The texts are given by language: a language
  * that a page, a navigation or a variable does not have is added.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
@@ -90,12 +90,13 @@ final readonly class SiteInstaller
    * install
    *
    * @param bool $replaceSeo replaces the titles and the descriptions for the search engines by those of the file
+   * @param bool $resetContent creates again the sections of the pages that have a file: what was changed in the back office is lost
    *
    * @return list<string> what was created or completed
    *
    * @throws WebsiteException when a site or a file is missing
    */
-  public function install(bool $replaceSeo = false): array
+  public function install(bool $replaceSeo = false, bool $resetContent = false): array
   {
     $content = Yaml::parseFile($this->directory.'/config/website/sites.yaml');
     $done = array_map(static fn (string $keyname): string => 'component '.$keyname, $this->componentInstaller->install());
@@ -106,7 +107,7 @@ final readonly class SiteInstaller
       $done[] = $this->logo($domain, $site['logo']);
       foreach (array_filter($site['pages'] + $site['errors'], static fn (array $values): bool => isset($values['name'])) as $page => $values)
       {
-        $done[] = $this->createPage((string) $domain->getId(), (string) $page, $values['name'], $values['content'] ?? null, isset($site['errors'][$page]));
+        $done[] = $this->createPage((string) $domain->getId(), (string) $page, $values['name'], $values['content'] ?? null, isset($site['errors'][$page]), $resetContent);
       }
       // After the pages: they have links to them
       foreach ($site['navigations'] as $navigation => $values)
@@ -209,12 +210,13 @@ final readonly class SiteInstaller
    * @param array<string, string> $names    by language
    * @param string|null           $content  name of the file of its content, without its language
    * @param bool                  $isError
+   * @param bool                  $resetContent
    *
-   * @return string|null null when the page exists in every language
+   * @return string|null null when nothing was changed
    *
    * @throws WebsiteException when a component is missing
    */
-  private function createPage(string $domainId, string $keyname, array $names, ?string $content, bool $isError): ?string
+  private function createPage(string $domainId, string $keyname, array $names, ?string $content, bool $isError, bool $resetContent): ?string
   {
     $page = $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
     $languages = [];
@@ -241,16 +243,22 @@ final readonly class SiteInstaller
       }
     }
     $this->entityManager->flush();
-    foreach (null !== $content ? $languages : [] as $language)
+    $reset = [];
+    foreach (null !== $content ? ($resetContent ? array_keys($names) : $languages) : [] as $language)
     {
       $translate = $page->getTranslateByLanguage($language);
-      if ($translate instanceof ComponentsInterface)
+      if ($translate instanceof ComponentsInterface && ($resetContent ? $this->contentInstaller->reset($translate, $language, $content) : $this->contentInstaller->install($translate, $language, $content)))
       {
-        $this->contentInstaller->install($translate, $language, $content);
+        $reset[] = $language;
       }
     }
 
-    return [] !== $languages ? \sprintf('page %s (%s)', $keyname, implode(', ', $languages)) : null;
+    return match (true)
+    {
+      [] !== $languages => \sprintf('page %s (%s)', $keyname, implode(', ', $languages)),
+      [] !== $reset => \sprintf('sections of the page %s (%s)', $keyname, implode(', ', $reset)),
+      default => null,
+    };
   }
 
   /**

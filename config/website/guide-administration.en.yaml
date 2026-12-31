@@ -1,0 +1,188 @@
+# Page "Symfony admin panel" of austral.dev in English (App\Website\ContentInstaller): the same sections as
+# guide-administration.fr.yaml, in the same order.
+- component: site-hero
+  values:
+    title: A Symfony admin panel you don't rewrite
+    text: >-
+      Every project needs the same screens: a login, a menu, lists, forms, rights. Austral builds them from your Doctrine
+      entities. You keep your time for what makes your project different.
+    primary: { label: Create a first module, page: demarrer/premier-module }
+    secondary: { label: Try the demo, url: 'https://demo.austral.dev' }
+    command: { language: bash, code: composer require austral/admin-bundle }
+    image: { file: en/module.webp, alt: "A list of the admin panel: title, category, level and publication of the recipes" }
+    image_dark: { file: en/module-dark.webp }
+
+- component: site-example
+  anchor: example
+  values:
+    title: From the Doctrine entity to the screen
+    text: >-
+      Take a cooking site. The recipe is an entity like any other. A second class says what the admin panel shows of it, and
+      that is all there is to write.
+    examples:
+      - title: Your entity
+        text: "The Doctrine you know. The base class adds the events of Austral."
+        code:
+          language: php
+          code: |
+            #[ORM\Entity(repositoryClass: RecipeRepository::class)]
+            class Recipe extends Entity
+            {
+              use EntityTimestampableTrait;
+
+              #[ORM\Id]
+              #[ORM\Column(type: 'string', length: 40)]
+              protected string $id;
+
+              #[ORM\Column(type: 'string', length: 255)]
+              protected ?string $title = null;
+
+              #[ORM\Column(type: 'text', nullable: true)]
+              protected ?string $content = null;
+
+              #[ORM\Column(type: 'integer', nullable: true)]
+              protected ?int $servings = null;
+
+              #[ORM\Column(type: 'boolean')]
+              protected bool $isPublished = false;
+
+              // The constructor, the getters and the setters
+            }
+      - title: Its admin module
+        text: "An attribute for the menu, a method for the list, another for the form."
+        code:
+          language: php
+          code: |
+            #[AsAdminModule(
+              name: 'Recipes',
+              entityManager: RecipeEntityManager::class,
+              entity: Recipe::class,
+            )]
+            class RecipeAdmin extends Admin
+            {
+              public function configureListMapper(ListAdminEvent $event): void
+              {
+                $event->getMapper()
+                  ->add(new ValueColumn('title'))
+                  ->add(new SwitchColumn(
+                    'isPublished',
+                    $event->toggle('isPublished'),
+                  ));
+              }
+
+              public function configureFormMapper(FormAdminEvent $event): void
+              {
+                $event->getMapper()->addFieldset('recipe', 'fieldset.recipe')
+                  ->add(TextField::create('title', ['required' => true]))
+                  ->add(TextareaField::create('content'))
+                  ->add(NumberField::create('servings', ['min' => 1]))
+                  ->add(SwitchField::create('isPublished'));
+              }
+            }
+    points:
+      - { title: A command writes it, text: "austral:make:entity creates the entity, its module and its texts. The code is yours." }
+      - { title: No controller, text: "The routes, the pages and the saving are already there." }
+      - { title: Symfony forms, text: "Your validation constraints and your field types still work." }
+      - { title: Your code when needed, text: "A page of your own, a button on a record, a filtered query: everything can be added." }
+    link: { label: The complete example, page: demarrer/premier-module }
+
+- component: site-feature
+  anchor: form
+  values:
+    title: A form your team understands
+    text: >-
+      <p>The fields are arranged in blocks, in groups and in two columns, without a template. The errors are shown next to
+      the field they are about.</p><p>Text, date, cropped image, sortable list, relation: about twenty fields are included,
+      and you can create your own.</p>
+    link: { label: All the fields, page: form-bundle/champs }
+    image: { file: en/form.webp, alt: "The form of a recipe, with its category and its publication in the right column" }
+    image_dark: { file: en/form-dark.webp }
+    color: green
+    side: left
+
+- component: site-feature
+  anchor: list
+  values:
+    title: A list where you find your data
+    text: >-
+      <p>Search, filters, sorting, export to CSV, JSON or Excel. A value is changed without opening the record, and an action
+      applies to every ticked row.</p><p>The filters are in the address: a filtered list is shared with a simple link.</p>
+    link: { label: What a list can do, page: admin-bundle/liste }
+    image: { file: en/filters.webp, alt: "The list of recipes filtered on the published desserts" }
+    image_dark: { file: en/filters-dark.webp }
+    color: yellow
+    side: right
+
+- component: site-tiles
+  anchor: production
+  values:
+    title: What a back office always ends up needing
+    text: The first screen is quick with any tool. What comes next takes the time, and it is already written.
+    tiles:
+      - { title: Who can do what, scene: rights, text: "One role per action: see, create, edit, delete, export. You give it to a group or to a person.", color: blue }
+      - { title: A solid login, scene: code, text: "Two-factor authentication, passkeys, limited attempts and forgotten password.", color: yellow }
+      - { title: A trace, scene: activity, text: "Each change keeps its author, its date, and the values before and after.", color: green }
+      - { title: A way back, scene: trash, text: "A record deleted by mistake comes back with its links.", color: pink }
+      - { title: Teamwork, scene: live, text: "You see who has the same record open.", color: purple }
+      - { title: Editable emails, scene: email, text: "The team changes their text without waiting for a release.", color: blue }
+
+- component: site-example
+  anchor: install
+  values:
+    title: In a new project, or in yours
+    text: You need PHP 8.4 and Symfony 7.4. Your public site, your controllers and your routes do not change.
+    examples:
+      - title: A new project
+        text: "The skeleton contains the admin panel, its configuration and its Docker files."
+        code:
+          language: bash
+          code: |
+            composer create-project austral/skeleton my-project 4.x-dev
+            cd my-project
+            php bin/console doctrine:migrations:diff
+            php bin/console doctrine:migrations:migrate
+            php bin/console austral:security:user --root --create \
+              --email=you@example.com
+            npm install && npm run build
+      - title: An existing project
+        text: "Add the bundle, then follow its installation page for the firewall and the styles."
+        code:
+          language: bash
+          code: |
+            composer require austral/admin-bundle
+            php bin/console doctrine:migrations:diff
+            php bin/console doctrine:migrations:migrate
+            npm install && npm run build
+    link: { label: Install admin-bundle, page: admin-bundle }
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Before you choose
+    questions:
+      - question: Which bundle for a Symfony admin panel?
+        answer: >-
+          <p>Symfony does not include one. The best known are EasyAdmin and Sonata, which also start from your entities.
+          Austral adds accounts, rights, emails, history and, if you want it, the public site. Our comparison says when to
+          choose one or the other.</p>
+      - question: Do my entities have to change?
+        answer: >-
+          <p>A little. An entity managed by Austral extends its base class and has its entity manager. Your columns and your
+          relations stay the same. The other entities of the project have nothing to change.</p>
+      - question: Can I build an internal tool, without a public site?
+        answer: >-
+          <p>Yes, it is even the starting point. Case tracking, stock management, customer relations: the admin panel is then
+          the whole application.</p>
+      - question: Is the admin panel translated?
+        answer: >-
+          <p>Yes, in English and in French. Each person chooses their language in their account. Other languages are added with
+          the translation files of Symfony.</p>
+      - question: Is it ready for production?
+        answer: >-
+          <p>Austral 4.0 is still in development: its code can change before the final version. For a project that is
+          starting, you can begin now and follow its progress.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Going further

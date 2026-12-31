@@ -203,6 +203,75 @@ site-start:
     primary: { type: button, name: Bouton principal, en: Main button }
     secondary: { type: button, name: Second bouton, en: Second button }
 
+site-comparison:
+  name: Tableau comparatif
+  en: Comparison table
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    first: { type: text, name: Première colonne, en: First column }
+    second: { type: text, name: Deuxième colonne, en: Second column }
+    third: { type: text, name: Troisième colonne (facultative), en: Third column (optional) }
+    rows:
+      type: list
+      name: Lignes
+      en: Rows
+      fields:
+        title: { type: text, name: Critère, en: Criterion }
+        first: { type: textarea, name: Première colonne, en: First column }
+        second: { type: textarea, name: Deuxième colonne, en: Second column }
+        third: { type: textarea, name: Troisième colonne, en: Third column }
+    note: { type: wysiwyg, name: Date et sources, en: Date and sources }
+
+site-example:
+  name: Exemples de code
+  en: Examples of code
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    examples:
+      type: list
+      name: Exemples
+      en: Examples
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+        code: { type: code, name: Code, en: Code, options: { languages: [ php, yaml, twig, bash, js, html, json ] } }
+    points:
+      type: list
+      name: Points forts
+      en: Strong points
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+
+site-questions:
+  name: Questions de la page
+  en: Questions of the page
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Lien, en: Link }
+    questions:
+      type: list
+      name: Questions
+      en: Questions
+      fields:
+        question: { type: text, name: Question, en: Question }
+        answer: { type: wysiwyg, name: Réponse, en: Answer }
+
+site-guides:
+  name: Guides
+  en: Guides
+  fields:
+    menu: { type: text, name: Nom dans le menu, en: Name in the menu }
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+
 site-sitemap:
   name: Plan du site
   en: Sitemap

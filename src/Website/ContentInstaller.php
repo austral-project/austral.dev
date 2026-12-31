@@ -18,6 +18,7 @@ use App\Entity\Austral\ContentBlockBundle\ComponentValue;
 use App\Entity\Austral\ContentBlockBundle\EditorComponent;
 use App\Entity\Austral\ContentBlockBundle\EditorComponentType;
 use App\Entity\Austral\WebsiteBundle\Page;
+use App\Entity\Bundle;
 use App\Entity\DocumentationPage;
 use App\Website\Exception\WebsiteException;
 use Austral\ContentBlockBundle\Entity\Interfaces\ComponentInterface;
@@ -93,30 +94,31 @@ final readonly class ContentInstaller
 
   /**
    * reset
-   * Deletes the blocks of the homepage and creates those of the file. What was changed in the back office is lost.
+   * Deletes the blocks of the page and creates those of the file. What was changed in the back office is lost.
    *
    * @param ComponentsInterface $owner
    * @param string              $language
+   * @param string              $name     name of the file, without its language
    *
    * @return bool false when there is no content in this language: nothing is deleted
    *
    * @throws WebsiteException when a component is missing
    */
-  public function reset(ComponentsInterface $owner, string $language): bool
+  public function reset(ComponentsInterface $owner, string $language, string $name = self::HOMEPAGE): bool
   {
-    if ([] === $this->sections(self::HOMEPAGE, $language))
+    if ([] === $this->sections($name, $language))
     {
       return false;
     }
 
-    return $this->entityManager->wrapInTransaction(function () use ($owner, $language): bool {
+    return $this->entityManager->wrapInTransaction(function () use ($owner, $language, $name): bool {
       foreach ($this->blocks($owner) as $block)
       {
         $this->entityManager->remove($block);
       }
       $this->entityManager->flush();
 
-      return $this->install($owner, $language);
+      return $this->install($owner, $language, $name);
     });
   }
 
@@ -265,7 +267,7 @@ final readonly class ContentInstaller
    * link
    *
    * @param ComponentValue                                                      $value
-   * @param array{label: string, url?: string, page?: string, website?: string} $link  an address, or the key of a page of the documentation or of the site
+   * @param array{label: string, url?: string, page?: string, website?: string} $link  an address, or the key of a page of the documentation (a bundle, a page of a bundle or of a guide) or of the site
    *
    * @return void
    */
@@ -274,12 +276,13 @@ final readonly class ContentInstaller
     $value->setContent($link['label']);
     $page = match (true)
     {
-      isset($link['page']) => $this->entityManager->getRepository(DocumentationPage::class)->findOneBy(['keyname' => $link['page']]),
+      isset($link['page']) => $this->entityManager->getRepository(DocumentationPage::class)->findOneBy(['keyname' => $link['page']])
+        ?? $this->entityManager->getRepository(Bundle::class)->findOneBy(['keyname' => $link['page']]),
       isset($link['website']) => $this->entityManager->getRepository(Page::class)->findOneBy(['keyname' => $link['website']]),
       default => null,
     };
     null !== $page
-      ? $value->setLinkType('internal')->setLinkEntityKey(($page instanceof Page ? 'Page:' : 'DocumentationPage:').$page->getId())
+      ? $value->setLinkType('internal')->setLinkEntityKey(new \ReflectionClass($page)->getShortName().':'.$page->getId())
       : $value->setLinkType('external')->setLinkUrl($link['url'] ?? 'https://doc.austral.dev');
   }
 

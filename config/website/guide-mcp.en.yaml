@@ -1,0 +1,138 @@
+# Page "MCP server for Symfony" of austral.dev in English (App\Website\ContentInstaller): the same sections as
+# guide-mcp.fr.yaml, in the same order. Check the facts about symfony/mcp-bundle again, and change the date, before any update.
+- component: site-hero
+  values:
+    title: An MCP server for your Symfony project
+    text: >-
+      Claude, ChatGPT or another AI reads and edits your content, at the request of a person of the team and with their
+      rights. You open the modules of your choice, without writing a tool.
+    primary: { label: Install the server, page: mcp-bundle }
+    secondary: { label: Rights and security, page: mcp-bundle/securite }
+    command: { language: bash, code: composer require austral/mcp-bundle }
+    image: { file: en/module.webp, alt: "The list of recipes in the admin panel, which the AI can read and edit" }
+    image_dark: { file: en/module-dark.webp }
+
+- component: site-conversation
+  anchor: example
+  values:
+    title: One sentence, and the work is done
+    text: >-
+      MCP is the protocol that lets an AI use an external tool. Here, the tool is your admin panel. The AI stays on your side:
+      the project needs no API key.
+    messages:
+      - { author: user, text: "On the “Our recipes” page, add the Christmas desserts, and fix “pastery” in the introduction." }
+      - { author: tool, text: "recipes_list { search: \"Christmas\" }" }
+      - { author: tool, text: "pages_blocks_get { area: \"master\" }" }
+      - { author: tool, text: "pages_blocks_update { operations: [ add, update ] }" }
+      - { author: assistant, text: "Done: the three desserts are below the introduction, and the typo is fixed." }
+    points:
+      - { title: Fix in bulk, text: "A missing description, a category to change, a word to replace everywhere." }
+      - { title: Compose a page, text: "It adds, moves and fills in your content blocks." }
+      - { title: Search, text: "It answers with your data, not with what it thinks it knows." }
+      - { title: Do what you planned, text: "Publish, archive, compute: you add your own tools." }
+
+- component: site-example
+  anchor: code
+  values:
+    title: Open a module, or write a tool
+    text: Nothing is open by default. A few lines are enough for a module of the admin panel.
+    examples:
+      - title: A module, in the configuration
+        text: "The AI receives three tools: list, read and edit. The values go through your form and its checks."
+        code:
+          language: yaml
+          code: |
+            # config/packages/austral_mcp.yaml
+            austral_mcp:
+                modules:
+                    recipes:
+                        admin_module: recipes
+                        description: 'Cooking recipes of the site.'
+                        fields:
+                            exclude: [ internalNote ]
+      - title: A tool of your own, in PHP
+        text: "One class, recognized by its interface. Its role decides who can use it."
+        code:
+          language: php
+          code: |
+            final class RecipeStatsTool implements McpReadOnlyToolInterface
+            {
+              public function getName(): string
+              {
+                return 'recipe_stats';
+              }
+
+              public function getRequiredRole(): string
+              {
+                return 'ROLE_RECIPES';
+              }
+
+              public function execute(array $arguments): array
+              {
+                return ['count' => $this->recipes->count([])];
+              }
+
+              // The constructor, the description and the arguments
+            }
+    link: { label: Create a tool, page: mcp-bundle/outils }
+
+- component: site-example
+  anchor: security
+  values:
+    title: The AI never has more rights than you
+    text: >-
+      Giving access to an AI calls for caution. The server takes it into account, and its documentation also says what it
+      cannot prevent.
+    points:
+      - { title: Your rights apply, text: "A module, a record or a site you cannot see does not exist for it." }
+      - { title: An explicit consent, text: "With OAuth, each person signs in, accepts, and can limit the AI to reading." }
+      - { title: Access you can take back, text: "The tokens expire. Each person revokes theirs in “My account”." }
+      - { title: A risk to know, text: "A text written by a visitor can contain an instruction for the AI. Keep this content read-only." }
+    link: { label: All the risks and protections, page: mcp-bundle/securite }
+
+- component: site-comparison
+  anchor: symfony
+  values:
+    title: What about the Symfony bundle?
+    text: >-
+      Symfony has its own bundle. Both use the same official PHP library, but they do not start from the same place.
+    first: austral/mcp-bundle
+    second: symfony/mcp-bundle
+    rows:
+      - { title: What it is for, first: "Opening an Austral admin panel to an AI", second: "Writing an MCP server in any Symfony project" }
+      - { title: Included tools, first: "List, read and edit your content, compose your pages", second: "None: you write yours" }
+      - { title: Writing a tool, first: "A class with an interface", second: "An attribute on a class or a method" }
+      - { title: Who can do what, first: "The rights of the admin panel", second: "Your rules, with the security of Symfony" }
+      - { title: OAuth connection, first: Included, second: "With a separate server or bundle" }
+      - { title: Other features of the protocol, first: "Tools only", second: "Tools, resources, prompts, and client of other servers" }
+      - { title: You need, first: "The Austral admin panel", second: "Symfony" }
+    note: >-
+      <p>Checked on December 31, 2026 in the <a href="https://symfony.com/doc/current/ai/bundles/mcp-bundle.html">documentation of
+      symfony/mcp-bundle</a>, still marked as experimental. You do not need an admin panel? Take the Symfony bundle.</p>
+
+- component: site-questions
+  anchor: questions
+  values:
+    title: Before you connect an AI
+    questions:
+      - question: Which AIs can connect?
+        answer: >-
+          <p>Those that can use a remote MCP server: Claude, Claude Code, ChatGPT and others. Depending on the AI, the
+          connection uses OAuth or a personal token.</p>
+      - question: Does my data go to the provider of the AI?
+        answer: >-
+          <p>Yes, what the AI reads is sent to it. Do not open a module that contains personal data without thinking about it,
+          and hide the sensitive fields.</p>
+      - question: Can the AI delete content?
+        answer: >-
+          <p>Not a record, with the included tools: they list, read and edit. In a page made of blocks, it can remove one. To
+          create or delete a record, you write the action yourself.</p>
+      - question: Do we know what the AI changed?
+        answer: >-
+          <p>Yes, with activity-bundle: each change is in the log, in the name of the person who connected the AI, with the
+          values before and after.</p>
+
+- component: site-guides
+  anchor: guides
+  values:
+    title: Going further

@@ -117,6 +117,7 @@ website:
     documentation: Read in the documentation
   compare: Show more or less of the second capture
   error: { homepage: Back to the homepage, documentation: Read the documentation }
+  guides: { read: Read the guide }
   sitemap: { homepage: Homepage, pages: Pages of the site, sites: Other sites }
   scene:
     rights: { recipes: Recipes, pages: Pages, users: Users }

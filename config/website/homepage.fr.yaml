@@ -343,6 +343,12 @@
     color: purple
     side: right
 
+- component: site-guides
+  anchor: guides
+  values:
+    title: Un sujet, une page
+    text: Tout ce qu'il faut pour décider, avec du code et des comparaisons.
+
 - component: site-bundles
   anchor: bundles
   values:

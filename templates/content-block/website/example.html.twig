@@ -1,0 +1,16 @@
+{# Extracts of code: side by side when there are two of them #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.heading(values) }}
+  <div class="examples{{ values.examples|length == 2 ? ' examples-pair' }}">
+    {% for example in values.examples %}
+      <div class="example">
+        {% if example.title %}{{ site.title(example.title, 'h3', 'md') }}{% endif %}
+        {{ site.text(example.text) }}
+        {{ site.code(example.code, false) }}
+      </div>
+    {% endfor %}
+  </div>
+  {{ include('website/points.html.twig', {points: values.points ?? []}) }}
+  {% if values.link %}<div class="section-link" data-reveal="up">{{ site.link(values.link) }}</div>{% endif %}
+</section>

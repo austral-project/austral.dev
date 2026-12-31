@@ -303,6 +303,12 @@ final class WebsiteInstallCommandTest extends KernelTestCase
 
     foreach (Yaml::parseFile(self::getContainer()->getParameter('kernel.project_dir').'/config/website/homepage.fr.yaml') as $section)
     {
+      if ('site-guides' === $section['component'])
+      {
+        // Without guide (app:sites:install), nothing is shown
+        self::assertStringNotContainsString($section['values']['title'], $html);
+        continue;
+      }
       self::assertStringContainsString(htmlspecialchars($section['values']['title'], \ENT_QUOTES), $html);
       if (isset($section['anchor']))
       {
