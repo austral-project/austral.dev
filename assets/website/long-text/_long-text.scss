@@ -18,6 +18,19 @@
   .text-area {
     --font-color: var(--base-500);
   }
+
+  // The bullet of the browser, on the line of the text, in place of the one of the design system
+  ul {
+    padding-left: 2rem;
+  }
+
+  ul li {
+    padding-left: 0;
+
+    &::before {
+      content: none;
+    }
+  }
 }
 
 .long-text-part {

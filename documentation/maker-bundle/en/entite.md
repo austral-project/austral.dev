@@ -37,9 +37,10 @@ Each capability is a question, and an option to answer it in advance. `--no-<nam
 | `--file` | entity-file-bundle | What is needed to save files |
 | `--cropper` | entity-file-bundle | The cropping of the images. Needs `--file` |
 | `--domain` | domain-bundle | A content specific to a domain |
+| `--components` | content-block-bundle | A page made of blocks |
 
 ```bash
-php bin/console austral:make:entity Recipe --timestampable --no-translate --file --no-cropper --no-domain
+php bin/console austral:make:entity Recipe --timestampable --no-translate --file --no-cropper --no-domain --no-components
 ```
 
 ## Without questions
@@ -104,6 +105,16 @@ php bin/console austral:make:entity Offer --domain --no-domain-auto-id --no-doma
 ```
 
 The entity then receives a `domainIds` property. `austral:make:admin` does not create a field for it: add it yourself. See [domain-bundle](../../domain-bundle/en/entites.md).
+
+## An entity with blocks
+
+```bash
+php bin/console austral:make:entity Recipe --components --admin
+```
+
+The entity receives `ComponentsInterface` and its trait, and the form receives the block editor, in the `master` area. With `--translate`, they go to `RecipeTranslate`: each language has its own blocks.
+
+You still have to show the blocks on your site: see [content-block-bundle](../../content-block-bundle/en/README.md#first-page-of-blocks).
 
 ## Next
 

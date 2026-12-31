@@ -14,6 +14,7 @@ Given to `ListMapperFactory::create($name, $options)` or through `setOptions()`:
 | `attr`, `body_attr` | `[]` | Attributes of the list, of its body |
 | `row_url`, `row_class`, `row_attr` | `null` | Functions that receive the item |
 | `row_key` | `null` | Identifier of the row; the `id` property by default |
+| `row_header` | `null` | Name of the column that names the row for screen readers; the first `ValueColumn` by default, `false` for none |
 | `children` | `null` | Function that gives the sub-items |
 | `max_depth` | `10` | Levels of sub-items, `0` for none |
 

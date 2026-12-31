@@ -146,7 +146,7 @@ La première visite crée la miniature de 400 pixels de large. Les suivantes la 
 
 Un visiteur envoie `Été à la Plage.jpg` :
 
-1. le nom devient `ete-a-la-plage__UNIQID__6b2d00b290033.jpg` : deux fichiers ne portent jamais le même nom ;
+1. le nom devient `ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg` : deux fichiers ne portent jamais le même nom ;
 2. le fichier va dans `public/uploads/photo/image/` ;
 3. l'image est remise à l'endroit si besoin ;
 4. l'ancien fichier du champ et ses miniatures sont supprimés ;

@@ -4,8 +4,8 @@
 
 Deux façons de faire, au choix :
 
-| | Il vous faut |
-|---|--------------|
+| Méthode | Il vous faut |
+|---------|--------------|
 | [Avec PHP](#avec-php) | PHP 8.4 ou plus, Composer, Node.js 22.18 ou 24.11 au minimum, une base de données |
 | [Avec Docker](#avec-docker) | Docker et Compose v2, rien d'autre |
 

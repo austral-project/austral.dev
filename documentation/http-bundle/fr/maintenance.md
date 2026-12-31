@@ -91,7 +91,7 @@ austral_http:
 | Fichiers servis par le serveur web, pages gardées par un CDN | Restent visibles |
 | Contrôle de santé du conteneur | Reçoit 503 s'il passe par Symfony. Acceptez ce code, sinon le conteneur peut être redémarré |
 | Votre page d'attente | Ne doit pas lire la base. Si elle échoue, une page simple, en anglais, la remplace |
-| Langue de la page | `framework.default_locale` |
+| Langue de la page | Celle de l'adresse (`/en/…`), puis celle du navigateur : voir [La langue](#la-langue) |
 | Vos extensions Twig | Aucune lecture de la base dans leur constructeur, sinon la réponse est une erreur 500 |
 
 En PHP, injectez `Austral\HttpBundle\Maintenance\SiteClosure` : `close($secondes)`, `open()`, `isClosed()`, `getRetryAfter()`.
@@ -112,6 +112,17 @@ maintenance:
 | `maintenance.back_in` | Le retour prévu, avec `%duration%` |
 | `maintenance.reload`, `.auto_reload`, `.thanks` | Le lien, le rechargement automatique et le remerciement |
 | `maintenance.banner` | Le bandeau des administrateurs |
+
+### La langue
+
+La page s'affiche dans une langue de `austral_http.languages`, choisie dans cet ordre :
+
+1. celle de l'adresse, comme `/en/recettes` ;
+2. celle du domaine, avec [domain-bundle](../../domain-bundle/fr/administration.md) ;
+3. celles du navigateur ;
+4. `austral_http.default_language`.
+
+Quand le [site entier est fermé](#fermer-tout-le-site), la base n'est pas lue : la langue du domaine est ignorée. Les textes du bundle existent en français et en anglais.
 
 ### Les couleurs et le logo
 

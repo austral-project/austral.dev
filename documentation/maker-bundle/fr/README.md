@@ -57,7 +57,7 @@ php bin/console austral:make:entity Recipe --admin
 
 La commande pose ses questions l'une après l'autre :
 
-1. Les capacités : dates, traduction, fichiers, domaines. Répondez `yes` à la première (dates de création et de modification), `no` aux autres.
+1. Les capacités : dates, traduction, fichiers, domaines, blocs de contenu. Répondez `yes` à la première (dates de création et de modification), `no` aux autres.
 
 2. « Add the fields of Recipe now with make:entity? » : répondez `yes`. C'est la commande de Symfony qui demande alors chaque champ :
 

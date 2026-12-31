@@ -60,6 +60,7 @@ Le nom du module est ajouté à `translations/austral.en.yaml` et `translations/
 | Fichier (attribut d'entity-file-bundle) | | | `UploadField` |
 | Relation vers une seule entité | `ValueColumn` | | `EntityField` |
 | `updated` | `DateColumn`, en dernier | | |
+| Blocs de contenu | | | `ContentBlockField` |
 
 - Les collections et les types comme `json` sont ignorés.
 - Les champs gérés par Austral aussi : `id`, `created`, `language`, `domainId`, `position`…

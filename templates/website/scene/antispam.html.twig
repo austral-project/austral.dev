@@ -1,0 +1,5 @@
+{# A message sent by a person, those of a robot refused #}
+<ul>
+  <li>{{ 'website.scene.antispam.visitor'|trans({}, 'austral') }}<twig:Austral:Status status="success" value="{{ 'website.scene.antispam.sent'|trans({}, 'austral') }}"/></li>
+  <li>{{ 'website.scene.antispam.robot'|trans({}, 'austral') }}<twig:Austral:Status status="error" value="{{ 'website.scene.antispam.refused'|trans({}, 'austral') }}"/></li>
+</ul>

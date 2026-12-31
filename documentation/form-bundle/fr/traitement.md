@@ -57,7 +57,7 @@ errors:
 | `file.error.maxSize`, `file.error.mimeTypes` | Fichier trop lourd, format refusé |
 | `errors.plainPassword.regex`, `field.error.plainPassword.repeat` | Mot de passe trop faible, deux mots de passe différents |
 | `errors.phone.number`, `.full`, `.country` | Téléphone |
-| `errors.captcha` | Vérification anti-robot (`{{ reason }}`) |
+| `errors.antispam` | Envoi refusé par [l'anti-spam](antispam.md) |
 
 > Les clés d'un mot de passe contiennent le **nom du champ**. Pour un autre nom que `plainPassword`, écrivez-les dans votre projet, sinon le visiteur voit la clé.
 

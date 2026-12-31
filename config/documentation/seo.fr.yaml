@@ -293,6 +293,9 @@ form-bundle/collections:
 form-bundle/traitement:
   title: "Valider et enregistrer un formulaire Symfony"
   description: "Contraintes ajoutées d'après l'entité Doctrine, messages d'erreur, jeton CSRF et enregistrement d'un formulaire avec form-bundle."
+form-bundle/antispam:
+  title: "Anti-spam d'un formulaire Symfony, sans captcha"
+  description: "Protéger un formulaire Symfony contre les robots sans service extérieur : champ piège, délai, limite d'envois et calcul du navigateur."
 form-bundle/personnaliser:
   title: "Créer un champ de formulaire Symfony"
   description: "Modifier le formulaire d'un autre bundle, écrire un nouveau champ, changer le thème et ajouter des actions à la page."
@@ -338,6 +341,9 @@ log-bundle:
 log-bundle/suivre:
   title: "Suivre et corriger les erreurs Symfony"
   description: "Trier les erreurs par statut, repérer celles qui reviennent après une correction, recevoir un rapport par email et régler la purge."
+log-bundle/antispam:
+  title: "Compter les envois refusés par l'anti-spam"
+  description: "Voir dans l'administration quels formulaires sont visés par les robots et quel contrôle les arrête, avec des adresses IP masquées."
 log-bundle/enregistrer:
   title: "Enregistrer les erreurs d'une application"
   description: "Comment les erreurs Symfony sont regroupées, ce que garde chaque occurrence et comment masquer les données sensibles."

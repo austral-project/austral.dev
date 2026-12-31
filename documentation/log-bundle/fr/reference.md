@@ -17,6 +17,11 @@ austral_log:
     purge:
         after_days: 90
         statuses: [resolved, archived]
+    antispam:
+        enabled: true
+        retention_days: 30
+        layers: []
+        excluded_forms: []
     report:
         enabled: false
         frequency: daily
@@ -27,6 +32,7 @@ austral_log:
     entities:
         error: App\Entity\Austral\LogBundle\ErrorLog
         occurrence: App\Entity\Austral\LogBundle\ErrorOccurrence
+        antispam_rejection: App\Entity\Austral\LogBundle\AntispamRejection
 ```
 
 | Clé | Rôle |
@@ -37,6 +43,7 @@ austral_log:
 | `connection` | Connexion Doctrine des tables |
 | `occurrences_limit` | Occurrences gardées par erreur, de 1 à 1000 |
 | `purge.*` | [La purge](suivre.md#la-purge) |
+| `antispam.*` | [Les envois refusés](antispam.md#configuration) |
 | `report.*` | [Le rapport](suivre.md#le-rapport-par-e-mail). `limit` : erreurs listées, les autres sont comptées |
 | `entities` | Vos classes, si elles sont ailleurs |
 
@@ -108,6 +115,7 @@ final class ErrorResolvedListener
 |--------|-------|---------|
 | `ErrorLog` | `austral_log_error` | Une ligne par erreur : message, fichier, statut, compteur, dates |
 | `ErrorOccurrence` | `austral_log_error_occurrence` | Une ligne par occurrence gardée |
+| `AntispamRejection` | `austral_log_antispam_rejection` | [Les envois refusés](antispam.md), facultative |
 
 Vous pouvez ajouter des champs, à condition qu'ils acceptent une valeur vide ou aient une valeur par défaut **dans la base**. Ne renommez pas les colonnes existantes : le bundle les écrit par leur nom.
 

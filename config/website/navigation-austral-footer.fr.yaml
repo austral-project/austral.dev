@@ -6,5 +6,6 @@
       - link: { label: Plan du site, website: austral-sitemap }
       - link: { label: Mentions légales, website: legal-notice }
       - link: { label: Confidentialité, website: privacy }
+      - link: { label: "Accessibilité : 96 % conforme", website: accessibility }
       - link: { label: Documentation, website: documentation-homepage }
       - link: { label: Design, url: 'https://design.austral.dev' }

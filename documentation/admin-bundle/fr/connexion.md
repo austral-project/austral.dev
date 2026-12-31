@@ -134,6 +134,8 @@ Les essais, les appareils de confiance et la perte de la clé sont expliqués da
 
 Chacun l'active ensuite dans « Mon compte » et reçoit des codes de récupération, affichés une seule fois. Avec `required_roles`, un utilisateur sans protection est renvoyé vers « Mon compte ». Une fenêtre qu'il ne peut pas fermer lui explique pourquoi et le guide : il choisit l'application, l'email ou une [passkey](#passkeys).
 
+Une fois une méthode activée, « Mon compte » n'en montre que l'état. « Modifier » ouvre une fenêtre pour changer de méthode ou de téléphone, créer de nouveaux codes de récupération ou tout désactiver, avec le mot de passe actuel.
+
 Un utilisateur root peut retirer la double authentification d'un autre depuis sa fiche. En dernier recours :
 
 ```bash

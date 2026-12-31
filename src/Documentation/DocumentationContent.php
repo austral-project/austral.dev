@@ -21,7 +21,8 @@ namespace App\Documentation;
  * - the anchor of each title is unique in the page;
  * - the headers of the tables have a scope, the one of their column by default, and the first cell of a row is its header:
  *   Markdown has headers of columns only;
- * - the tables and the extracts of code are named by the title above them, after their own name: "Table Use";
+ * - the tables and the extracts of code are named by the title above them, or by the one of the page, after their own name: "Table
+ *   Use";
  * - the "%" are not the ones of a variable of the site: the documentation explains them (%site.name%).
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
@@ -83,10 +84,10 @@ final readonly class DocumentationContent
     }, $html) ?? $html;
     $html = preg_replace(self::ROW_HEADER_PATTERN, '$1<th scope="row"$2>$3</th>', $html) ?? $html;
     $html = preg_replace([self::EMPTY_HEADER_PATTERN, self::HEADER_PATTERN], ['<td></td>', '<th scope="col"'], $html) ?? $html;
-    $title = null;
+    $title = Anchors::PAGE_TITLE;
     $html = preg_replace_callback(self::NAME_PATTERN, static function (array $matches) use ($anchors, &$title): string {
       $title = $matches[1] ?? $title;
-      if (isset($matches[1]) || null === $title)
+      if (isset($matches[1]))
       {
         return $matches[0];
       }

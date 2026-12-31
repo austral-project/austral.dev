@@ -6,5 +6,6 @@
       - link: { label: Sitemap, website: austral-sitemap }
       - link: { label: Legal notice, website: legal-notice }
       - link: { label: Privacy, website: privacy }
+      - link: { label: "Accessibility: 96% compliant", website: accessibility }
       - link: { label: Documentation, website: documentation-homepage }
       - link: { label: Design, url: 'https://design.austral.dev' }

@@ -1,0 +1,55 @@
+# Page "Accessibilité" of austral.dev in French (App\Website\ContentInstaller), also for doc.austral.dev. The rates are also in the
+# links of the footers (navigation-*-footer.*.yaml): change them together, with the date, after each evaluation.
+- component: site-text
+  values:
+    text: >-
+      <p>Nous voulons que tout le monde puisse lire ces sites, au clavier, avec un lecteur d'écran ou avec un texte agrandi. Voici
+      où nous en sommes, ce qui reste à vérifier et comment nous signaler un problème.</p><p>Cette page concerne austral.dev et
+      doc.austral.dev.</p>
+    sections:
+      - title: Les résultats
+        text: >-
+          <p>Les deux sites sont partiellement conformes au <a href="https://accessibilite.numerique.gouv.fr">référentiel général
+          d'amélioration de l'accessibilité</a>, le RGAA 4.1. C'est une auto-évaluation du 31 décembre 2026 :</p><ul><li>austral.dev
+          respecte <strong>96 %</strong> des critères qui le concernent, 48 sur 50 ;</li><li>doc.austral.dev en respecte
+          <strong>98 %</strong>, 50 sur 51.</li></ul><p>Personne d'extérieur au projet n'a encore relu ces résultats.</p>
+      - title: Les défauts relevés
+        text: >-
+          <ul><li>Critère 12.8, sur les deux sites : après la copie d'un extrait de code, le clavier repartait du haut de la
+          page.</li><li>Critère 8.2, sur austral.dev : du code HTML n'était pas valide, dans le pied de page et sur l'accueil en
+          anglais.</li></ul><p>Nous les avons corrigés depuis. Les taux ci-dessus changeront après un nouveau contrôle, pas
+          avant.</p>
+      - title: Les pages évaluées
+        text: >-
+          <p>Sept pages en français ont été évaluées sur les 106 critères du RGAA. Pour austral.dev, 56 critères ne s'appliquent pas,
+          par exemple ceux sur les vidéos. Pour doc.austral.dev, 55.</p><p>Sur austral.dev :</p><ul><li><a
+          href="https://austral.dev/fr">Accueil d'austral.dev</a></li><li><a href="https://austral.dev/fr/questions-frequentes">Questions
+          fréquentes</a></li></ul><p>Sur doc.austral.dev :</p><ul><li><a
+          href="https://doc.austral.dev/fr">Accueil de la documentation</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/demarrer/installer">Installer</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/admin-bundle/liste">La liste</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/design-bundle/csp-et-accessibilite">CSP et accessibilité</a></li><li><a
+          href="https://doc.austral.dev/fr/search?q=liste">Recherche</a></li></ul>
+      - title: Les contrôles sur plus de pages
+        text: >-
+          <ul><li>Validité du code HTML envoyé : 18 pages d'austral.dev et les 378 pages de doc.austral.dev, dans les deux
+          langues.</li><li>Validité du code après les animations et les scripts : 10 pages d'austral.dev et 6 de
+          doc.austral.dev.</li><li>Titres et tableaux : les 187 pages en français de doc.austral.dev.</li></ul>
+      - title: Les outils et les tests
+        text: >-
+          <ul><li>Lecteurs d'écran : NVDA 2026.3.3 avec Chrome, et en partie avec Firefox ; Orca 50.3 avec Chrome, sous
+          Ubuntu.</li><li>Contrôles automatiques : axe-core 4.10.2 et html-validate.</li><li>À la main : le clavier seul, un écran de
+          320 pixels de large, un zoom de 200 %, un texte plus espacé, les thèmes clair et sombre.</li></ul><p>L'évaluation complète
+          date du 28 décembre 2026. Le 31 décembre, une partie des critères a été contrôlée de nouveau sur les sites en ligne. Le
+          parcours complet au clavier et les critères qui demandent un avis humain ne l'ont pas été.</p><p>Technologies des deux
+          sites : HTML, CSS, JavaScript, SVG et WAI-ARIA.</p>
+      - title: Ce qui reste à faire
+        text: >-
+          <ul><li>Contrôler les sites avec les lecteurs d'écran JAWS et VoiceOver.</li><li>Évaluer en détail les pages en anglais et
+          la page d'erreur.</li><li>Faire relire les résultats par une autre personne.</li><li>Évaluer design.austral.dev,
+          demo.austral.dev et l'administration d'Austral : cette page n'en dit rien.</li></ul>
+      - title: Signaler un problème
+        text: >-
+          <p>Quelque chose vous bloque ? Écrivez à <a href="mailto:support@austral.dev">support@austral.dev</a>, avec l'adresse de la
+          page et, si possible, le navigateur et l'aide technique que vous utilisez.</p>
+    date: "Dernière mise à jour : 31 décembre 2026"

@@ -69,6 +69,8 @@ php bin/console austral:log:purge
 
 Deletes the errors **resolved or archived for more than 90 days**, with their occurrences. The errors that are new, in progress and ignored are never deleted.
 
+The command also deletes the old [submissions refused](antispam.md#configuration) by the antispam.
+
 | Option | Effect |
 |--------|-------|
 | `--dry-run` | Counts without deleting |

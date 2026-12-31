@@ -57,7 +57,7 @@ errors:
 | `file.error.maxSize`, `file.error.mimeTypes` | File too heavy, format refused |
 | `errors.plainPassword.regex`, `field.error.plainPassword.repeat` | Password too weak, two different passwords |
 | `errors.phone.number`, `.full`, `.country` | Phone |
-| `errors.captcha` | Anti-robot check (`{{ reason }}`) |
+| `errors.antispam` | Submission refused by [the antispam](antispam.md) |
 
 > The keys of a password contain the **name of the field**. For a name other than `plainPassword`, write them in your project, otherwise the visitor sees the key.
 

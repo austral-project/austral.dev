@@ -1,6 +1,6 @@
 # log-bundle
 
-`austral/log-bundle` saves the errors of your site in the database, groups them and lets you follow them until they are fixed.
+`austral/log-bundle` saves the errors of your site in the database, groups them and lets you follow them until they are fixed. It also counts the form submissions refused by the antispam.
 
 To know **who changed what** in the back office, rather see [activity-bundle](../../activity-bundle/en/README.md).
 
@@ -12,6 +12,7 @@ A page that crashes 300 times gives **one** error with a counter, not 300 lines 
 |------|----------|---------|
 | This page | Everyone | Installation, what is saved |
 | [Follow the errors](suivre.md) | Everyone | Statuses, back office, purge, report by email |
+| [The refused submissions](antispam.md) | Projects with form-bundle | Count what the antispam stops |
 | [Save an error](enregistrer.md) | Developers | The logger, grouping, context, masked data |
 | [Reference](reference.md) | Everyone | Configuration, services, events, tables |
 
@@ -27,7 +28,7 @@ A page that crashes 300 times gives **one** error with a counter, not 300 lines 
 composer require austral/log-bundle
 ```
 
-With the Austral recipes, Symfony Flex declares the bundle, creates the configuration and the two entities. Then create the tables:
+With the Austral recipes, Symfony Flex declares the bundle, creates the configuration and the entities. Then create the tables:
 
 ```bash
 php bin/console doctrine:migrations:diff
@@ -88,6 +89,8 @@ class ErrorOccurrence extends BaseErrorOccurrence
 }
 ```
 
+The third entity, `AntispamRejection`, is optional: see [The refused submissions](antispam.md#enable-it).
+
 </details>
 
 ## What is saved
@@ -117,7 +120,7 @@ austral_log:
 
 | Command | When | Effect |
 |----------|-------|-------|
-| `austral:log:purge` | Every day | [Deletes the old settled errors](suivre.md#the-purge) |
+| `austral:log:purge` | Every day | [Deletes the old settled errors](suivre.md#the-purge), and the old [refused submissions](antispam.md#configuration) |
 | `austral:log:report` | Every hour, if the report is enabled | [Sends the new errors](suivre.md#the-report-by-email) |
 
 ## What if the database no longer answers?

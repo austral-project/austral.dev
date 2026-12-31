@@ -47,6 +47,8 @@ The form is sent in AJAX, thanks to `data-reload-trigger`. The controller does n
 {{ form_start(form, {attr: {'data-reload-trigger': false}}) }}   {# envoi classique #}
 ```
 
+An error of the form itself, such as a refusal of the [antispam](../../form-bundle/en/antispam.md), is shown in a frame and receives the focus.
+
 ### Write a field without a Symfony form
 
 `Austral:Form:Row` gives the row, `Austral:Form:Fields:*` the field:

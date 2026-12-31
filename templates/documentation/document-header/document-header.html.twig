@@ -6,7 +6,7 @@
 {% endif %}
 <header class="document-header">
   <twig:Austral:Breadcrumb items="{{ path|merge([{entitled: currentPage.title|replace({'`': ''}), url: '', translate: false}]) }}"/>
-  <twig:Austral:Title htmlTag="h1" size="lg" value="{{ currentPage.title|documentation_inline }}"/>
+  <twig:Austral:Title id="document-title" htmlTag="h1" size="lg" value="{{ currentPage.title|documentation_inline }}"/>
   {% if currentPage.package is defined and currentPage.package %}
     <div class="package">
       <twig:Austral:Tag value="{{ currentPage.package }}">

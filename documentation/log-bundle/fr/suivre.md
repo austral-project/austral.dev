@@ -69,6 +69,8 @@ php bin/console austral:log:purge
 
 Supprime les erreurs **résolues ou archivées depuis plus de 90 jours**, avec leurs occurrences. Les erreurs nouvelles, en cours et ignorées ne sont jamais supprimées.
 
+La commande supprime aussi les vieux [envois refusés](antispam.md#configuration) par l'anti-spam.
+
 | Option | Effet |
 |--------|-------|
 | `--dry-run` | Compte sans supprimer |

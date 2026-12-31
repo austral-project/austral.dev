@@ -27,9 +27,12 @@ On `localhost`, the last two are not needed. To check, open `https://www.example
 
 ## Connect an AI
 
-1. In the AI, add a connector with the address `https://www.example.com/mcp`.
-2. The AI opens the back office. The user signs in if they are not already.
-3. A page shows the name of the application, its address and the rights requested. The user accepts or refuses.
+1. In **My account**, **Connected applications** block, copy the address of the MCP server. The steps are explained there.
+2. In the AI, add a custom MCP connector and paste the address.
+3. The AI opens the back office. The user signs in if they are not already.
+4. A page shows the name of the application, its address and the rights requested. The user accepts or refuses.
+
+The name comes from the application itself: it is marked "not verified". Above all, look at its address before you accept.
 
 The user must have access to the back office. If they were recognized thanks to "remember me", they must sign in again.
 
@@ -60,7 +63,7 @@ austral_mcp:
 
 ## Connected applications
 
-In **My account**, the **Connected applications** block lists those the user has accepted. "Revoke" cuts the access immediately. The "forgotten password" link revokes them all: see [Forgotten or changed password](jetons.md#forgotten-or-changed-password).
+In **My account**, the **Connected applications** block explains how to connect an AI and lists those the user has accepted. "Revoke" cuts the access immediately. The "forgotten password" link revokes them all: see [Forgotten or changed password](jetons.md#forgotten-or-changed-password).
 
 The module **MCP > Connected applications** shows those of all the accounts, read-only. Its role is `ROLE_MCP_APPLICATIONS`. It disappears when OAuth is disabled.
 

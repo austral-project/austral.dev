@@ -47,6 +47,8 @@ Le formulaire part en AJAX, grâce à `data-reload-trigger`. Le contrôleur ne c
 {{ form_start(form, {attr: {'data-reload-trigger': false}}) }}   {# envoi classique #}
 ```
 
+Une erreur du formulaire lui-même, comme un refus de l'[anti-spam](../../form-bundle/fr/antispam.md), est affichée dans un cadre et reçoit le focus.
+
 ### Écrire un champ sans formulaire Symfony
 
 `Austral:Form:Row` donne la ligne, `Austral:Form:Fields:*` le champ :

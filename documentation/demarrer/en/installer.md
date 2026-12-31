@@ -4,8 +4,8 @@
 
 There are two ways to do it:
 
-| | What you need |
-|---|--------------|
+| Method | What you need |
+|--------|---------------|
 | [With PHP](#with-php) | PHP 8.4 or later, Composer, Node.js 22.18 or 24.11 at least, a database |
 | [With Docker](#with-docker) | Docker and Compose v2, nothing else |
 

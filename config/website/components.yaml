@@ -151,7 +151,7 @@ site-tiles:
       fields:
         title: { type: text, name: Titre, en: Title }
         text: { type: textarea, name: Texte, en: Text }
-        scene: { type: choice, name: Scène, en: Scene, options: { choices: { code: Code à six chiffres, rights: Droits, trash: Corbeille, activity: Activité, errors: Erreurs, email: Email, cache: Cache, live: Temps réel, sites: Sites, languages: Langues, crop: Recadrage, password: Mot de passe, robots: Robots, maintenance: Maintenance, cases: Dossiers, clients: Clients, order: Commande, booking: Réservations, page: Page } } }
+        scene: { type: choice, name: Scène, en: Scene, options: { choices: { code: Code à six chiffres, rights: Droits, trash: Corbeille, activity: Activité, errors: Erreurs, email: Email, cache: Cache, live: Temps réel, sites: Sites, languages: Langues, crop: Recadrage, password: Mot de passe, robots: Robots, antispam: Anti-spam, maintenance: Maintenance, cases: Dossiers, clients: Clients, order: Commande, booking: Réservations, page: Page } } }
         color: { type: choice, name: Couleur, en: Color, options: { choices: { none: Aucune, blue: Bleu, green: Vert, yellow: Jaune, pink: Rose, purple: Violet } } }
 
 site-terminal:

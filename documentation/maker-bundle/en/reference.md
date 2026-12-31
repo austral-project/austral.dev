@@ -18,6 +18,7 @@ The bundle has neither a configuration, nor a route, nor an event, nor a public 
 | `--domain-auto-id` | Asked for if `--domain`, yes | One domain per item |
 | `--domain-for-all` | Asked for if `--domain`, no | Common to all the domains |
 | `--domain-auto-attachement` | Asked for if `--domain`, yes | Attachment to the current domain |
+| `--components` | Asked for | Content blocks |
 | `--fields` | Asked for | Run `make:entity` at the end. No effect with `-n` |
 | `--admin` | No | Run `austral:make:admin` at the end |
 

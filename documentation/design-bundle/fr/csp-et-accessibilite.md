@@ -62,6 +62,8 @@ Les composants échappent les textes, sauf quelques propriétés qui acceptent d
 - Messages : annoncés par les lecteurs d'écran. Une erreur ne disparaît pas seule.
 - Champs : erreurs et aides reliées au champ.
 - Boutons sans texte visible : le texte de `entitled` reste lu. Les pictos ne sont pas lus.
+- Listes : chaque ligne a un nom. Un interrupteur est lu « Publiée : Tarte aux pommes », pas seulement « Publiée ».
+- Couleurs : textes, boutons, bordures des champs et repères du focus gardent un contraste suffisant.
 - La taille du texte suit le réglage du navigateur.
 
 ### Ce qui vous revient
@@ -79,6 +81,8 @@ Les composants échappent les textes, sauf quelques propriétés qui acceptent d
 ```twig
 <twig:Austral:Picto name="austral-picto/lock" role="img" aria-label="Recette protégée"/>
 ```
+
+**Nommer les lignes d'une liste.** La première colonne de texte sert de nom. Pour une autre, donnez [`row_header`](../../list-bundle/fr/reference.md#options-dune-liste).
 
 **Nommer les fenêtres.** Donnez `aria-label` ou `aria-labelledby` à `Austral:Modal`.
 

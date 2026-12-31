@@ -132,6 +132,7 @@ engines by those of the file.
 | Title and introduction of the documentation | Title (H1) and summary of its pages |
 | Guides of austral.dev: a page on one subject each | Pages `guide-*` |
 | Legal notice and privacy of the four sites | Pages `legal-notice` and `privacy` |
+| Accessibility of austral.dev and of its documentation | Page `accessibility` |
 | Links at the end of the pages of doc.austral.dev | Navigation `footer` (`navigation-documentation-footer.<language>.yaml`) |
 | Error page 404 | Page `error-404` of each site |
 
@@ -151,6 +152,13 @@ The comparisons have the date of their last check: check the other projects agai
 
 Both pages are for the four sites: austral.dev, its documentation, the design system and the demo, which have a link to them. Change
 `privacy.<language>.yaml`, with its date, when a site starts to keep something else: a form, a service, another duration.
+
+### Accessibility page
+
+The footer of each site has a link to `accessibility` with its rate of compliance with the RGAA. After an evaluation, change together
+the rates and the defects in `accessibility.<language>.yaml`, its date, and the rate in the links of `navigation-austral-footer` and
+`navigation-documentation-footer`, in both languages, then run `app:sites:install --reset`. A rate only comes from an evaluation: fixing
+a defect does not change it.
 
 ### Descriptions
 
@@ -216,9 +224,10 @@ the back office comes first. Keep a title under 52 characters, a description bet
 
 - A message for the screen readers (number of results...) goes through `assets/design/status/status.js`, in a hidden element
   `aria-live="polite"`: a new `role="status"` each time, Orca does not read a text changed in the same one.
-- `content`, `menu` and `search` are ids of the layout of the documentation: a title of the same name gets `-1`
+- `content`, `menu`, `search` and `document-title` are ids of the pages of the documentation: a title of the same name gets `-1`
   (`App\Documentation\Anchors`). On austral.dev, do not give the anchor `content` to a section.
-- The tables and the extracts of code of the documentation are named by the title above them (`App\Documentation\DocumentationContent`).
+- The tables and the extracts of code of the documentation are named by the title above them, or by the one of
+  the page (`document-title`, `App\Documentation\DocumentationContent`).
 
 ## Sharing on social networks
 

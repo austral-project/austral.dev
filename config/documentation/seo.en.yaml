@@ -293,6 +293,9 @@ form-bundle/collections:
 form-bundle/traitement:
   title: "Validate and save a Symfony form"
   description: "Constraints added from the Doctrine entity, error messages, CSRF token and saving of a form with form-bundle."
+form-bundle/antispam:
+  title: "Antispam for a Symfony form, without a captcha"
+  description: "Protect a Symfony form against robots without an external service: trap field, delay, limit of submissions and browser calculation."
 form-bundle/personnaliser:
   title: "Create a Symfony form field"
   description: "Change the form of another bundle, write a new field, change the theme and add actions to the page."
@@ -338,6 +341,9 @@ log-bundle:
 log-bundle/suivre:
   title: "Follow and fix the Symfony errors"
   description: "Sort the errors by status, spot those that come back after a fix, receive a report by email and set the purge."
+log-bundle/antispam:
+  title: "Count the submissions refused by the antispam"
+  description: "See in the back office which forms are targeted by robots and which check stops them, with masked IP addresses."
 log-bundle/enregistrer:
   title: "Record the errors of an application"
   description: "How the Symfony errors are grouped, what each occurrence keeps and how to mask the sensitive data."

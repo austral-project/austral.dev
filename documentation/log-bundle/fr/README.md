@@ -1,6 +1,6 @@
 # log-bundle
 
-`austral/log-bundle` enregistre les erreurs de votre site en base, les regroupe et permet de les suivre jusqu'à leur correction.
+`austral/log-bundle` enregistre les erreurs de votre site en base, les regroupe et permet de les suivre jusqu'à leur correction. Il compte aussi les envois de formulaires refusés par l'anti-spam.
 
 Pour savoir **qui a modifié quoi** dans l'administration, voyez plutôt [activity-bundle](../../activity-bundle/fr/README.md).
 
@@ -12,6 +12,7 @@ Une page qui plante 300 fois donne **une** erreur avec un compteur, pas 300 lign
 |------|----------|---------|
 | Cette page | Tous | Installation, ce qui est enregistré |
 | [Suivre les erreurs](suivre.md) | Tous | Statuts, administration, purge, rapport par e-mail |
+| [Les envois refusés](antispam.md) | Projets avec form-bundle | Compter ce que l'anti-spam arrête |
 | [Enregistrer une erreur](enregistrer.md) | Développeurs | Le logger, regroupement, contexte, données masquées |
 | [Référence](reference.md) | Tous | Configuration, services, événements, tables |
 
@@ -27,7 +28,7 @@ Une page qui plante 300 fois donne **une** erreur avec un compteur, pas 300 lign
 composer require austral/log-bundle
 ```
 
-Avec les recettes Austral, Symfony Flex déclare le bundle, crée la configuration et les deux entités. Créez ensuite les tables :
+Avec les recettes Austral, Symfony Flex déclare le bundle, crée la configuration et les entités. Créez ensuite les tables :
 
 ```bash
 php bin/console doctrine:migrations:diff
@@ -88,6 +89,8 @@ class ErrorOccurrence extends BaseErrorOccurrence
 }
 ```
 
+La troisième entité, `AntispamRejection`, est facultative : voir [Les envois refusés](antispam.md#lactiver).
+
 </details>
 
 ## Ce qui est enregistré
@@ -117,7 +120,7 @@ austral_log:
 
 | Commande | Quand | Effet |
 |----------|-------|-------|
-| `austral:log:purge` | Chaque jour | [Supprime les vieilles erreurs réglées](suivre.md#la-purge) |
+| `austral:log:purge` | Chaque jour | [Supprime les vieilles erreurs réglées](suivre.md#la-purge), et les vieux [envois refusés](antispam.md#configuration) |
 | `austral:log:report` | Chaque heure, si le rapport est activé | [Envoie les nouvelles erreurs](suivre.md#le-rapport-par-e-mail) |
 
 ## Et si la base ne répond plus ?

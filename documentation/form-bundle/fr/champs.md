@@ -27,7 +27,7 @@ $mapper->add(Field\TextField::create('title', ['required' => true]));
 | Téléphone | `PhoneField` |
 | Fichier, image | `UploadField` |
 | Plusieurs éléments | [`CollectionEmbedField`](collections.md) |
-| Protection contre les robots | `RecaptchaField` |
+| Protection contre les robots | Une option du formulaire : [l'anti-spam](antispam.md) |
 | Tout autre type Symfony | `SymfonyField` |
 | Un texte ou un template, sans saisie | `TemplateField` |
 
@@ -209,12 +209,10 @@ Il ne range pas le fichier. Avec [entity-file-bundle](../../entity-file-bundle/f
 Field\ColorField::create('color');
 Field\SymfonyField::create('email', EmailType::class, ['required' => true]);
 Field\TemplateField::create('help', 'recipe/_help.html.twig', vars: ['url' => $url]);
-Field\RecaptchaField::create(['public_key' => $publicKey, 'secret_key' => $secretKey]);
 ```
 
 - `ColorField` garde un texte `#RRGGBB`. Le format n'est pas vérifié.
 - `TemplateField` affiche un template à sa place dans la mise en page.
-- `RecaptchaField` n'a pas de nom à donner. Il est toujours vérifié auprès de Google.
 
 ## Ajouter du contenu autour
 

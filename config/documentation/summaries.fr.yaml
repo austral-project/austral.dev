@@ -4,7 +4,7 @@ tools-bundle: "Les outils communs à tous les bundles. Il est installé avec eux
 entity-bundle: "Le socle des entités : classe de base, événements, repository et attributs."
 entity-translate-bundle: "Une même fiche en plusieurs langues."
 entity-file-bundle: "Des images et des fichiers sur vos entités, avec leurs miniatures."
-form-bundle: "Les formulaires et leur mise en page, décrits au même endroit."
+form-bundle: "Les formulaires et leur mise en page, décrits au même endroit et protégés des robots."
 list-bundle: "Les listes : colonnes, boutons et pagination."
 filter-bundle: "La recherche et les filtres d'une liste."
 design-bundle: "Le design system de l'administration, utilisable aussi sur votre site."

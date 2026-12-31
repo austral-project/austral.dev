@@ -26,9 +26,14 @@ use Symfony\Component\String\UnicodeString;
 final class Anchors
 {
   /**
-   * @var array<string, int> number of uses by anchor, first those of templates/documentation/layout.html.twig
+   * The id of the title of the page, in its templates.
    */
-  private array $uses = ['content' => 1, 'menu' => 1, 'search' => 1];
+  public const string PAGE_TITLE = 'document-title';
+
+  /**
+   * @var array<string, int> number of uses by anchor, first those of the templates of the pages (templates/documentation)
+   */
+  private array $uses = ['content' => 1, 'menu' => 1, 'search' => 1, self::PAGE_TITLE => 1];
 
   /**
    * fromTitle

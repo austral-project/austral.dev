@@ -100,7 +100,7 @@ La première commande ajoute l'éditeur aux scripts de l'administration. Il n'y 
 
 ### 1. L'entité
 
-Elle implémente `ComponentsInterface` avec un trait :
+Elle implémente `ComponentsInterface` avec un trait. Pour une nouvelle entité, [maker-bundle](../../maker-bundle/fr/entite.md#une-entité-avec-des-blocs) l'écrit pour vous.
 
 ```php
 <?php

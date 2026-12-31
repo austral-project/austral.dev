@@ -120,7 +120,8 @@
       - question: Quelles IA peuvent se connecter ?
         answer: >-
           <p>Celles qui savent utiliser un serveur MCP à distance : Claude, Claude Code, ChatGPT et d'autres. Selon l'IA, la
-          connexion se fait avec OAuth ou avec un jeton personnel.</p>
+          connexion se fait avec OAuth ou avec un jeton personnel.</p><p>Avec OAuth, vous copiez l'adresse du serveur dans
+          « Mon compte », vous la collez dans votre IA, puis vous acceptez.</p>
       - question: Mes données partent-elles chez le fournisseur de l'IA ?
         answer: >-
           <p>Oui, ce que l'IA lit lui est envoyé. N'ouvrez pas un module qui contient des données personnelles sans y avoir

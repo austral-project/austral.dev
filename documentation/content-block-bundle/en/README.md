@@ -100,7 +100,7 @@ The first command adds the editor to the scripts of the back office. There is no
 
 ### 1. The entity
 
-It implements `ComponentsInterface` with a trait:
+It implements `ComponentsInterface` with a trait. For a new entity, [maker-bundle](../../maker-bundle/en/entite.md#an-entity-with-blocks) writes it for you.
 
 ```php
 <?php

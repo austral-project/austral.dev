@@ -89,8 +89,8 @@ The crop is stored next to the original, with `__CROP__` and its name:
 
 ```
 public/uploads/photo/image/
-├── ete-a-la-plage__UNIQID__6b2d00b290033.jpg
-└── ete-a-la-plage__UNIQID__6b2d00b290033__CROP__desktop.jpg
+├── ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg
+└── ete-a-la-plage__UNIQID__9f2c41d07be8a356__CROP__desktop.jpg
 ```
 
 It is deleted with the original. If it is missing, it is created again from the data of the `cropper_data` column.

@@ -27,7 +27,7 @@ $mapper->add(Field\TextField::create('title', ['required' => true]));
 | Phone | `PhoneField` |
 | File, image | `UploadField` |
 | Several items | [`CollectionEmbedField`](collections.md) |
-| Protection against robots | `RecaptchaField` |
+| Protection against robots | An option of the form: [the antispam](antispam.md) |
 | Any other Symfony type | `SymfonyField` |
 | A text or a template, without input | `TemplateField` |
 
@@ -209,12 +209,10 @@ It does not store the file. With [entity-file-bundle](../../entity-file-bundle/e
 Field\ColorField::create('color');
 Field\SymfonyField::create('email', EmailType::class, ['required' => true]);
 Field\TemplateField::create('help', 'recipe/_help.html.twig', vars: ['url' => $url]);
-Field\RecaptchaField::create(['public_key' => $publicKey, 'secret_key' => $secretKey]);
 ```
 
 - `ColorField` keeps a text `#RRGGBB`. The format is not checked.
 - `TemplateField` shows a template at its place in the layout.
-- `RecaptchaField` has no name to give. It is always checked with Google.
 
 ## Add content around it
 

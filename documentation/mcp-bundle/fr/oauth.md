@@ -27,9 +27,12 @@ Sur `localhost`, les deux derniers ne sont pas nécessaires. Pour vérifier, ouv
 
 ## Connecter une IA
 
-1. Dans l'IA, ajoutez un connecteur avec l'adresse `https://www.example.com/mcp`.
-2. L'IA ouvre l'administration. L'utilisateur se connecte s'il ne l'est pas.
-3. Une page montre le nom de l'application, son adresse et les droits demandés. L'utilisateur accepte ou refuse.
+1. Dans **Mon compte**, bloc **Applications connectées**, copiez l'adresse du serveur MCP. Les étapes y sont rappelées.
+2. Dans l'IA, ajoutez un connecteur MCP personnalisé et collez l'adresse.
+3. L'IA ouvre l'administration. L'utilisateur se connecte s'il ne l'est pas.
+4. Une page montre le nom de l'application, son adresse et les droits demandés. L'utilisateur accepte ou refuse.
+
+Le nom vient de l'application elle-même : il est marqué « non vérifié ». Regardez surtout son adresse avant d'accepter.
 
 L'utilisateur doit avoir accès à l'administration. S'il était reconnu grâce à « se souvenir de moi », il doit se reconnecter.
 
@@ -60,7 +63,7 @@ austral_mcp:
 
 ## Applications connectées
 
-Dans **Mon compte**, le bloc **Applications connectées** liste celles que l'utilisateur a acceptées. « Révoquer » coupe l'accès immédiatement. Le lien « mot de passe oublié » les révoque toutes : voir [Mot de passe oublié ou changé](jetons.md#mot-de-passe-oublié-ou-changé).
+Dans **Mon compte**, le bloc **Applications connectées** explique comment connecter une IA et liste celles que l'utilisateur a acceptées. « Révoquer » coupe l'accès immédiatement. Le lien « mot de passe oublié » les révoque toutes : voir [Mot de passe oublié ou changé](jetons.md#mot-de-passe-oublié-ou-changé).
 
 Le module **MCP > Applications connectées** montre celles de tous les comptes, en lecture seule. Son rôle est `ROLE_MCP_APPLICATIONS`. Il disparaît quand OAuth est désactivé.
 

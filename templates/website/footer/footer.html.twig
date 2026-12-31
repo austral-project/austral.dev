@@ -24,5 +24,6 @@
       {{ include('design/site-links.html.twig', {navigation: 'footer'}) }}
     </ul>
   </div>
-  <p class="site-footer-name" aria-hidden="true" data-footer-name>Austral</p>
+  {# Not a paragraph: its letters are elements div during the movement (footer.js) #}
+  <div class="site-footer-name" aria-hidden="true" data-footer-name>Austral</div>
 </footer>

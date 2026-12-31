@@ -14,6 +14,7 @@ Données à `ListMapperFactory::create($name, $options)` ou par `setOptions()` :
 | `attr`, `body_attr` | `[]` | Attributs de la liste, de son corps |
 | `row_url`, `row_class`, `row_attr` | `null` | Fonctions qui reçoivent l'élément |
 | `row_key` | `null` | Identifiant de la ligne ; la propriété `id` par défaut |
+| `row_header` | `null` | Nom de la colonne qui nomme la ligne pour les lecteurs d'écran ; la première `ValueColumn` par défaut, `false` pour aucune |
 | `children` | `null` | Fonction qui donne les sous-éléments |
 | `max_depth` | `10` | Niveaux de sous-éléments, `0` pour aucun |
 

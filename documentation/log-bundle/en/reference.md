@@ -17,6 +17,11 @@ austral_log:
     purge:
         after_days: 90
         statuses: [resolved, archived]
+    antispam:
+        enabled: true
+        retention_days: 30
+        layers: []
+        excluded_forms: []
     report:
         enabled: false
         frequency: daily
@@ -27,6 +32,7 @@ austral_log:
     entities:
         error: App\Entity\Austral\LogBundle\ErrorLog
         occurrence: App\Entity\Austral\LogBundle\ErrorOccurrence
+        antispam_rejection: App\Entity\Austral\LogBundle\AntispamRejection
 ```
 
 | Key | Role |
@@ -37,6 +43,7 @@ austral_log:
 | `connection` | Doctrine connection of the tables |
 | `occurrences_limit` | Occurrences kept per error, from 1 to 1000 |
 | `purge.*` | [The purge](suivre.md#the-purge) |
+| `antispam.*` | [The refused submissions](antispam.md#configuration) |
 | `report.*` | [The report](suivre.md#the-report-by-email). `limit`: errors listed, the others are counted |
 | `entities` | Your classes, if they are elsewhere |
 
@@ -108,6 +115,7 @@ final class ErrorResolvedListener
 |--------|-------|---------|
 | `ErrorLog` | `austral_log_error` | One row per error: message, file, status, counter, dates |
 | `ErrorOccurrence` | `austral_log_error_occurrence` | One row per occurrence kept |
+| `AntispamRejection` | `austral_log_antispam_rejection` | [The refused submissions](antispam.md), optional |
 
 You can add fields, as long as they accept an empty value or have a default value **in the database**. Do not rename the existing columns: the bundle writes them by their name.
 

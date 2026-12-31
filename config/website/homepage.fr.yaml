@@ -115,7 +115,7 @@
   values:
     title: Un nouveau contenu, une commande
     text: >-
-      Répondez aux questions : champs, traduction, fichiers. Vous recevez l'entité, son module d'administration et ses
+      Répondez aux questions : champs, traduction, fichiers, blocs. Vous recevez l'entité, son module d'administration et ses
       textes. Ce code est à vous, il ne dépend plus du générateur.
     link: { label: Générer une entité, page: maker-bundle/entite }
     code: { language: bash, code: php bin/console austral:make:entity Recipe --admin }
@@ -282,6 +282,7 @@
       - { title: Images recadrées, scene: crop, text: "Un cadrage par écran. L'original est gardé, les miniatures se créent seules.", color: pink }
       - { title: Pages protégées, scene: password, text: "Un mot de passe par page, qui peut expirer. Les pages en dessous suivent.", color: purple }
       - { title: Robots d'IA, scene: robots, text: "Laissez-les vous citer, refusez l'entraînement. Un réglage suffit.", color: green }
+      - { title: Formulaires sans spam, scene: antispam, text: "Les robots sont arrêtés sur votre serveur. Rien ne part chez Google.", color: blue }
 
 - component: site-api
   anchor: api

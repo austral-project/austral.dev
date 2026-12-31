@@ -187,7 +187,7 @@ final class SitesInstallCommandTest extends WebTestCase
     $this->install();
 
     $footer = $this->client->request('GET', 'http://www.austral.test/fr')->filter('.site-footer ul')->last();
-    self::assertSame(['Questions fréquentes', 'Plan du site', 'Mentions légales', 'Confidentialité', 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
+    self::assertSame(['Questions fréquentes', 'Plan du site', 'Mentions légales', 'Confidentialité', "Accessibilité\u{a0}: 96\u{a0}% conforme", 'Documentation', 'Design', 'GitHub', 'EN'], $this->links($footer, 'li'));
     $path = (string) $footer->filter('a')->eq(1)->attr('href');
 
     $page = $this->client->request('GET', 'http://www.austral.test'.$path);
@@ -269,7 +269,7 @@ final class SitesInstallCommandTest extends WebTestCase
   {
     $this->install();
 
-    foreach (['fr' => ['mentions-legales', 'confidentialite'], 'en' => ['legal-notice', 'privacy']] as $language => $names)
+    foreach (['fr' => ['mentions-legales', 'confidentialite', 'accessibilite'], 'en' => ['legal-notice', 'privacy', 'accessibility']] as $language => $names)
     {
       foreach ($names as $name)
       {
@@ -281,6 +281,28 @@ final class SitesInstallCommandTest extends WebTestCase
       }
       $links = $this->client->request('GET', 'http://doc.austral.test/'.$language)->filter('main footer a')->extract(['href']);
       self::assertSame(array_map(static fn (string $name): string => "https://www.austral.test/{$language}/{$name}", $names), $links);
+    }
+  }
+
+  /**
+   * testTheAccessibilityRates
+   * The one of a site, in its footer, is also in the page about them.
+   *
+   * @return void
+   */
+  public function testTheAccessibilityRates(): void
+  {
+    $this->install();
+
+    foreach (['fr' => 'accessibilite', 'en' => 'accessibility'] as $language => $name)
+    {
+      $rates = $this->client->request('GET', "http://www.austral.test/{$language}/{$name}")->filter('main strong')->each(static fn (Crawler $rate): string => $rate->text());
+      foreach (['www.austral.test', 'doc.austral.test'] as $index => $host)
+      {
+        $link = $this->client->request('GET', "http://{$host}/{$language}")->filter("footer a[href$=\"/{$language}/{$name}\"]")->text();
+        self::assertSame(1, preg_match('/\d+/', $link, $matches), $host);
+        self::assertSame($matches[0], (string) (int) ($rates[$index] ?? ''), $host);
+      }
     }
   }
 

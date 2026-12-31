@@ -136,6 +136,7 @@ website:
     languages: { title: Notre histoire, published: Publiée, draft: Brouillon }
     password: { title: Cette page est protégée }
     robots: { search: Recherche et citation, training: Entraînement, allowed: Autorisé, refused: Refusé }
+    antispam: { visitor: Message d'une cliente, robot: 412 envois d'un robot, sent: Envoyé, refused: Refusés }
     maintenance: { visitors: Visiteurs, you: Vous, waiting: Page d'attente, site: Site ouvert }
     page_builder: { title: Nos recettes, block: Desserts de Noël, added: Ajouté par l'IA, item_1: Bûche, item_2: Pain d'épices, item_3: Sablés }
     login: { methods: Méthode de connexion à montrer, passkey: Posez votre doigt, scan: Scannez avec votre téléphone, number: Quel nombre voyez-vous ?, code: Entrez votre code, mail: Votre code de connexion, done: Bienvenue Camille }

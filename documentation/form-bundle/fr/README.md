@@ -13,6 +13,7 @@ C'est lui qui construit tous les formulaires de l'administration d'Austral. Il s
 | [La mise en page](mise-en-page.md) | Tous | Blocs, groupes, fenêtres, visibilité |
 | [Les collections](collections.md) | Tous | Listes d'éléments à ajouter et retirer |
 | [Validation et enregistrement](traitement.md) | Tous | Contraintes automatiques, messages, événements |
+| [L'anti-spam](antispam.md) | Projets avec un formulaire public | Arrêter les robots, sans service extérieur |
 | [Personnaliser](personnaliser.md) | Auteurs de bundles et de thèmes | Créer un champ, modifier un formulaire, écrire un thème |
 | [Référence](reference.md) | Tous | Services, événements, méthodes |
 
@@ -39,7 +40,7 @@ return [
 ];
 ```
 
-Le bundle n'a pas de configuration.
+La configuration est facultative : elle ne règle que [l'anti-spam](antispam.md#configuration).
 
 ### Le thème
 

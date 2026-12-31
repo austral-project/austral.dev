@@ -175,7 +175,7 @@ Seules les variables écrites dans `compose.yaml` passent de `.env.docker.local`
 
 ```yaml
 x-php-environment: &php-environment
-  RECAPTCHA_SECRET: ${RECAPTCHA_SECRET:-}
+  PAYMENT_API_KEY: ${PAYMENT_API_KEY:-}
   # ... les lignes existantes
 ```
 

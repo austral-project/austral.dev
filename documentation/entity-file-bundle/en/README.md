@@ -146,7 +146,7 @@ The first visit creates the thumbnail, 400 pixels wide. The next ones use it aga
 
 A visitor uploads `Été à la Plage.jpg`:
 
-1. the name becomes `ete-a-la-plage__UNIQID__6b2d00b290033.jpg`: two files never have the same name;
+1. the name becomes `ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg`: two files never have the same name;
 2. the file goes in `public/uploads/photo/image/`;
 3. the image is turned the right way up if needed;
 4. the old file of the field and its thumbnails are deleted;

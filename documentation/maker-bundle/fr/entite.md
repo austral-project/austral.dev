@@ -37,9 +37,10 @@ Chaque capacité est une question, et une option pour y répondre d'avance. `--n
 | `--file` | entity-file-bundle | De quoi enregistrer des fichiers |
 | `--cropper` | entity-file-bundle | Le recadrage des images. Demande `--file` |
 | `--domain` | domain-bundle | Un contenu propre à un domaine |
+| `--components` | content-block-bundle | Une page composée de blocs |
 
 ```bash
-php bin/console austral:make:entity Recipe --timestampable --no-translate --file --no-cropper --no-domain
+php bin/console austral:make:entity Recipe --timestampable --no-translate --file --no-cropper --no-domain --no-components
 ```
 
 ## Sans question
@@ -104,6 +105,16 @@ php bin/console austral:make:entity Offer --domain --no-domain-auto-id --no-doma
 ```
 
 L'entité reçoit alors une propriété `domainIds`. `austral:make:admin` ne lui crée pas de champ : ajoutez-le vous-même. Voir [domain-bundle](../../domain-bundle/fr/entites.md).
+
+## Une entité avec des blocs
+
+```bash
+php bin/console austral:make:entity Recipe --components --admin
+```
+
+L'entité reçoit `ComponentsInterface` et son trait, et le formulaire l'éditeur de blocs, dans la zone `master`. Avec `--translate`, ils vont dans `RecipeTranslate` : chaque langue a ses propres blocs.
+
+Il reste à afficher les blocs sur votre site : voir [content-block-bundle](../../content-block-bundle/fr/README.md#première-page-de-blocs).
 
 ## Ensuite
 

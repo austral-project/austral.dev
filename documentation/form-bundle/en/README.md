@@ -13,6 +13,7 @@ It builds every form of the Austral back office. It can also be used alone.
 | [Layout](mise-en-page.md) | Everyone | Blocks, groups, dialogs, visibility |
 | [Collections](collections.md) | Everyone | Lists of items to add and remove |
 | [Validation and saving](traitement.md) | Everyone | Automatic constraints, messages, events |
+| [Antispam](antispam.md) | Projects with a public form | Stop robots, without an external service |
 | [Customize](personnaliser.md) | Authors of bundles and themes | Create a field, change a form, write a theme |
 | [Reference](reference.md) | Everyone | Services, events, methods |
 
@@ -39,7 +40,7 @@ return [
 ];
 ```
 
-The bundle has no configuration.
+The configuration is optional: it only sets [the antispam](antispam.md#configuration).
 
 ### The theme
 

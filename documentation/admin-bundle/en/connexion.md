@@ -134,6 +134,8 @@ The attempts, the trusted devices and the loss of the key are explained in [Two-
 
 People then enable it in "My account" and receive recovery codes, shown only once. With `required_roles`, a user without protection is sent to "My account". A dialog that they cannot close explains why and guides them: they choose the app, the email or a [passkey](#passkeys).
 
+Once a method is enabled, "My account" only shows its status. "Change" opens a dialog to change the method or the phone, create new recovery codes or disable everything, with the current password.
+
 A root user can remove the two-factor authentication of someone else from their record. As a last resort:
 
 ```bash

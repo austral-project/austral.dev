@@ -75,7 +75,7 @@ $contents = $inspector->inspect(CacheInspector::RENDER, [CacheTag::forRender('ar
 | `getGroups()` | Les deux nombres, par type |
 | `getEntries()` | Les premières entrées, 50 dans l'exemple |
 
-`CacheInspector::RESULT` lit les requêtes. `inspect()` renvoie `null` quand le cache [ne peut pas être lu](administration.md#les-entrées-de-ce-cache-ne-peuvent-pas-être-lues). Toutes les entrées sont lues à chaque appel : ne l'appelez pas dans une page du site.
+`CacheInspector::RESULT` lit les requêtes. `inspect()` renvoie `null` quand le cache [ne peut pas être lu](administration.md#-les-entrées-de-ce-cache-ne-peuvent-pas-être-lues-). Toutes les entrées sont lues à chaque appel : ne l'appelez pas dans une page du site.
 
 ### CacheTag
 

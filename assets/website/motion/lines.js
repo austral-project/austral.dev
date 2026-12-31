@@ -11,6 +11,7 @@
  * lines
  * Puts each line of a text in an element, behind a mask, where the browser breaks it. SplitText measures the words one by one:
  * without the kerning and the negative letter spacing between them, a word could change its line, then come back at the end.
+ * The screen readers get the whole text: they join the last word of a line and the first one of the next.
  *
  * @param {HTMLElement} element with a text only
  *
@@ -44,9 +45,13 @@ export default function lines(element)
 
     return child;
   });
-  element.replaceChildren(...elements.map((child) => {
+  const whole = document.createElement("span");
+  whole.className = "visually-hidden";
+  whole.textContent = text.trim();
+  element.replaceChildren(whole, ...elements.map((child) => {
     const mask = document.createElement("span");
     mask.className = "title-line-mask";
+    mask.setAttribute("aria-hidden", "true");
     mask.append(child);
 
     return mask;

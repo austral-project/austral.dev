@@ -18,6 +18,7 @@ Le bundle n'a ni configuration, ni route, ni événement, ni service public. Il 
 | `--domain-auto-id` | Demandé si `--domain`, oui | Un domaine par élément |
 | `--domain-for-all` | Demandé si `--domain`, non | Commun à tous les domaines |
 | `--domain-auto-attachement` | Demandé si `--domain`, oui | Rattachement au domaine courant |
+| `--components` | Demandé | Blocs de contenu |
 | `--fields` | Demandé | Lancer `make:entity` à la fin. Sans effet avec `-n` |
 | `--admin` | Non | Lancer `austral:make:admin` à la fin |
 

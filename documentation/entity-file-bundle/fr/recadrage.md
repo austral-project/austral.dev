@@ -89,8 +89,8 @@ Le recadrage est rangé à côté de l'original, avec `__CROP__` et son nom :
 
 ```
 public/uploads/photo/image/
-├── ete-a-la-plage__UNIQID__6b2d00b290033.jpg
-└── ete-a-la-plage__UNIQID__6b2d00b290033__CROP__desktop.jpg
+├── ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg
+└── ete-a-la-plage__UNIQID__9f2c41d07be8a356__CROP__desktop.jpg
 ```
 
 Il est supprimé avec l'original. S'il manque, il est recréé d'après les données de la colonne `cropper_data`.

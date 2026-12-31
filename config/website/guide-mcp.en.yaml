@@ -118,7 +118,8 @@
       - question: Which AIs can connect?
         answer: >-
           <p>Those that can use a remote MCP server: Claude, Claude Code, ChatGPT and others. Depending on the AI, the
-          connection uses OAuth or a personal token.</p>
+          connection uses OAuth or a personal token.</p><p>With OAuth, you copy the address of the server in “My account”,
+          you paste it in your AI, then you accept.</p>
       - question: Does my data go to the provider of the AI?
         answer: >-
           <p>Yes, what the AI reads is sent to it. Do not open a module that contains personal data without thinking about it,

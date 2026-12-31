@@ -180,7 +180,7 @@
       bundles: [ mcp-bundle ]
       pages: [ mcp-bundle/jetons, mcp-bundle/oauth ]
       answer: >-
-        <p>Non. L'IA reste chez l'utilisateur, qui la connecte avec son compte. Aucun module ne lui est ouvert au départ : c'est vous qui choisissez.</p>
+        <p>Non. L'IA reste chez l'utilisateur, qui la connecte avec son compte : il copie une adresse dans « Mon compte », la colle dans son IA, puis accepte. Aucun module ne lui est ouvert au départ : c'est vous qui choisissez.</p>
     - question: "Que peut faire l'IA dans mon administration ?"
       bundles: [ mcp-bundle, content-block-bundle ]
       pages: [ mcp-bundle/modules, content-block-bundle/blocs-et-ia, mcp-bundle/securite ]
@@ -270,6 +270,11 @@
       pages: [ form-bundle/traitement ]
       answer: >-
         <p>Non. Le formulaire lit la définition Doctrine de l'entité et ajoute les règles évidentes : champ obligatoire, longueur, valeur unique, taille d'un fichier. Vous n'écrivez que les vôtres.</p>
+    - question: "Faut-il reCAPTCHA pour protéger un formulaire ?"
+      bundles: [ form-bundle, log-bundle ]
+      pages: [ form-bundle/antispam, log-bundle/antispam ]
+      answer: >-
+        <p>Non. Austral arrête les robots lui-même, sans service extérieur et sans image à déchiffrer. Une option protège le formulaire, et l'administration montre les envois refusés.</p><p>Le niveau conseillé demande JavaScript. Un niveau plus simple s'en passe.</p>
     - question: "Peut-on modifier le formulaire d'un autre bundle ?"
       bundles: [ form-bundle ]
       pages: [ form-bundle/personnaliser ]
@@ -314,7 +319,7 @@
       bundles: [ http-bundle, domain-bundle ]
       pages: [ http-bundle/maintenance ]
       answer: >-
-        <p>Oui. Les visiteurs voient une page d'attente, que vous pouvez mettre à vos couleurs. Connecté à l'administration, vous voyez le site normal. Avec plusieurs sites, vous pouvez en fermer un seul.</p><p>Pour restaurer ou migrer la base de données, une commande ferme tout, administration comprise. Dans les deux cas, la page d'attente se recharge seule quand le site revient.</p>
+        <p>Oui. Les visiteurs voient une page d'attente, que vous pouvez mettre à vos couleurs. Elle s'affiche dans la langue du site ou du visiteur. Connecté à l'administration, vous voyez le site normal. Avec plusieurs sites, vous pouvez en fermer un seul.</p><p>Pour restaurer ou migrer la base de données, une commande ferme tout, administration comprise. Dans les deux cas, la page d'attente se recharge seule quand le site revient.</p>
     - question: "Quel cache choisir avec plusieurs serveurs ?"
       bundles: [ cache-bundle ]
       answer: >-

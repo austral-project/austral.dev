@@ -52,7 +52,7 @@ final class DocumentationContentTest extends TestCase
   {
     $anchors = new Anchors();
 
-    self::assertSame(['content-1', 'content-2', 'menu-1', 'search-1', 'use'], array_map($anchors->unique(...), ['content', 'content', 'menu', 'search', 'use']));
+    self::assertSame(['content-1', 'content-2', 'menu-1', 'search-1', Anchors::PAGE_TITLE.'-1', 'use'], array_map($anchors->unique(...), ['content', 'content', 'menu', 'search', Anchors::PAGE_TITLE, 'use']));
   }
 
   /**
@@ -82,7 +82,7 @@ final class DocumentationContentTest extends TestCase
 
   /**
    * testTheTablesAndTheExtractsOfCodeHaveTheNameOfTheirTitle
-   * Those above the first title keep their own name only.
+   * Those above the first title have the one of the page.
    *
    * @return void
    */
@@ -92,11 +92,10 @@ final class DocumentationContentTest extends TestCase
     $code = '<pre tabindex="0" role="group" aria-label="Code"><code>&lt;pre aria-label="a"&gt;</code></pre>';
     $content = DocumentationContent::fromHtml($code.$this->title('h2', 'Use').$table.$code.$this->title('h3', 'Use').$table);
 
-    self::assertStringStartsWith($code, $content->html);
-    self::assertSame(3, preg_match_all('~ id="([^"]+)" aria-labelledby="\1 ([^"]+)" aria-label="(Table|Code)"~', $content->html, $matches));
-    self::assertSame(['extract', 'extract-1', 'extract-2'], $matches[1]);
-    self::assertSame(['use', 'use', 'use-1'], $matches[2]);
-    self::assertSame(['Table', 'Code', 'Table'], $matches[3]);
+    self::assertSame(4, preg_match_all('~ id="([^"]+)" aria-labelledby="\1 ([^"]+)" aria-label="(Table|Code)"~', $content->html, $matches));
+    self::assertSame(['extract', 'extract-1', 'extract-2', 'extract-3'], $matches[1]);
+    self::assertSame([Anchors::PAGE_TITLE, 'use', 'use', 'use-1'], $matches[2]);
+    self::assertSame(['Code', 'Table', 'Code', 'Table'], $matches[3]);
   }
 
   /**

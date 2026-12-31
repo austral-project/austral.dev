@@ -62,6 +62,8 @@ The components escape the texts, except a few properties that accept HTML:
 - Messages: announced by screen readers. An error does not disappear by itself.
 - Fields: errors and help linked to the field.
 - Buttons without visible text: the text of `entitled` is still read. The icons are not read.
+- Lists: each row has a name. A switch is read "Published: Apple pie", not only "Published".
+- Colors: texts, buttons, borders of the fields and focus outlines keep a sufficient contrast.
 - The size of the text follows the setting of the browser.
 
 ### What is up to you
@@ -79,6 +81,8 @@ The components escape the texts, except a few properties that accept HTML:
 ```twig
 <twig:Austral:Picto name="austral-picto/lock" role="img" aria-label="Protected recipe"/>
 ```
+
+**Name the rows of a list.** The first text column is used as the name. For another one, give [`row_header`](../../list-bundle/en/reference.md#options-of-a-list).
 
 **Name the dialogs.** Give `aria-label` or `aria-labelledby` to `Austral:Modal`.
 

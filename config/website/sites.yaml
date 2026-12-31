@@ -44,6 +44,12 @@ sites:
         description:
           fr: "Ce que les sites d'Austral enregistrent, pourquoi et combien de temps : statistiques sans cookie, journaux du serveur, démonstration, et vos droits."
           en: "What the Austral sites record, why and for how long: statistics without cookies, server logs, demo, and your rights."
+      accessibility:
+        name: { fr: Accessibilité, en: Accessibility }
+        content: accessibility
+        description:
+          fr: "Le niveau d'accessibilité d'austral.dev et de sa documentation : résultats selon le RGAA, défauts relevés, contrôles restants et contact."
+          en: "How accessible austral.dev and its documentation are: results against the French RGAA guidelines, defects found, checks left and contact."
       # Guides: a page on one subject each (App\Website\Guides), in this order in the footer and under each other
       guide-administration:
         name: { fr: "Administration Symfony", en: "Symfony admin panel" }

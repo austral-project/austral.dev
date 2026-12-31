@@ -459,6 +459,7 @@
 
     .scene-sites li,
     .scene-robots li,
+    .scene-antispam li,
     .scene-maintenance li {
       @include play(scene-up);
       @include follow(3, 0.14s, 0.35s);
@@ -470,6 +471,7 @@
     }
 
     .scene-robots .status-area,
+    .scene-antispam .status-area,
     .scene-maintenance .status-area {
       @include play(scene-pop, 0.45s, cubic-bezier(0.34, 1.56, 0.64, 1));
 

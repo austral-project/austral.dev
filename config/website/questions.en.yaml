@@ -180,7 +180,7 @@
       bundles: [ mcp-bundle ]
       pages: [ mcp-bundle/jetons, mcp-bundle/oauth ]
       answer: >-
-        <p>No. The AI stays with the user, who connects it with their own account. No module is open to it at the start: you are the one who chooses.</p>
+        <p>No. The AI stays with the user, who connects it with their own account: they copy an address in “My account”, paste it in their AI, then accept. No module is open to it at the start: you are the one who chooses.</p>
     - question: "What can the AI do in my back office?"
       bundles: [ mcp-bundle, content-block-bundle ]
       pages: [ mcp-bundle/modules, content-block-bundle/blocs-et-ia, mcp-bundle/securite ]
@@ -270,6 +270,11 @@
       pages: [ form-bundle/traitement ]
       answer: >-
         <p>No. The form reads the Doctrine definition of the entity and adds the obvious rules: required field, length, unique value, size of a file. You only write your own.</p>
+    - question: "Do I need reCAPTCHA to protect a form?"
+      bundles: [ form-bundle, log-bundle ]
+      pages: [ form-bundle/antispam, log-bundle/antispam ]
+      answer: >-
+        <p>No. Austral stops robots itself, without an external service and without an image to decipher. One option protects the form, and the back office shows the refused submissions.</p><p>The recommended level needs JavaScript. A simpler level works without it.</p>
     - question: "Can I change the form of another bundle?"
       bundles: [ form-bundle ]
       pages: [ form-bundle/personnaliser ]
@@ -314,7 +319,7 @@
       bundles: [ http-bundle, domain-bundle ]
       pages: [ http-bundle/maintenance ]
       answer: >-
-        <p>Yes. Visitors see a waiting page, which you can adapt to your brand. When you are signed in to the back office, you see the normal site. With several sites, you can close only one of them.</p><p>To restore or migrate the database, a command closes everything, back office included. In both cases, the waiting page reloads itself when the site is back.</p>
+        <p>Yes. Visitors see a waiting page, which you can adapt to your brand. It is shown in the language of the site or of the visitor. When you are signed in to the back office, you see the normal site. With several sites, you can close only one of them.</p><p>To restore or migrate the database, a command closes everything, back office included. In both cases, the waiting page reloads itself when the site is back.</p>
     - question: "Which cache should I choose with several servers?"
       bundles: [ cache-bundle ]
       answer: >-

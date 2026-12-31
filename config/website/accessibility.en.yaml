@@ -1,0 +1,52 @@
+# Page "Accessibility" of austral.dev in English (App\Website\ContentInstaller): the same sections as accessibility.fr.yaml.
+- component: site-text
+  values:
+    text: >-
+      <p>We want everyone to be able to read these sites, with a keyboard, a screen reader or a larger text. Here is where we are,
+      what is still to be checked, and how to report a problem.</p><p>This page is about austral.dev and doc.austral.dev.</p>
+    sections:
+      - title: The results
+        text: >-
+          <p>Both sites are partially compliant with the <a href="https://accessibilite.numerique.gouv.fr">RGAA 4.1</a>, the French
+          accessibility guidelines, based on WCAG 2.1. This is a self-assessment of December 31, 2026:</p><ul><li>austral.dev meets
+          <strong>96%</strong> of the criteria that apply to it, 48 out of 50;</li><li>doc.austral.dev meets <strong>98%</strong> of
+          them, 50 out of 51.</li></ul><p>Nobody outside the project has reviewed these results yet.</p>
+      - title: The defects found
+        text: >-
+          <ul><li>Criterion 12.8, on both sites: after copying an extract of code, the keyboard started again from the top of the
+          page.</li><li>Criterion 8.2, on austral.dev: some HTML was not valid, in the footer and on the English
+          homepage.</li></ul><p>We have fixed them since. The rates above will change after a new check, not before.</p>
+      - title: The pages assessed
+        text: >-
+          <p>Seven pages in French were assessed against the 106 criteria of the RGAA. For austral.dev, 56 criteria do not apply, for
+          example those about videos. For doc.austral.dev, 55.</p><p>On austral.dev:</p><ul><li><a
+          href="https://austral.dev/fr">Homepage of austral.dev</a></li><li><a href="https://austral.dev/fr/questions-frequentes">Frequent
+          questions</a></li></ul><p>On doc.austral.dev:</p><ul><li><a
+          href="https://doc.austral.dev/fr">Homepage of the documentation</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/demarrer/installer">Install</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/admin-bundle/liste">The list</a></li><li><a
+          href="https://doc.austral.dev/fr/4-0/design-bundle/csp-et-accessibilite">CSP and accessibility</a></li><li><a
+          href="https://doc.austral.dev/fr/search?q=liste">Search</a></li></ul>
+      - title: The checks on more pages
+        text: >-
+          <ul><li>Validity of the HTML sent: 18 pages of austral.dev and the 378 pages of doc.austral.dev, in both
+          languages.</li><li>Validity of the HTML after the animations and the scripts: 10 pages of austral.dev and 6 of
+          doc.austral.dev.</li><li>Headings and tables: the 187 pages in French of doc.austral.dev.</li></ul>
+      - title: The tools and the tests
+        text: >-
+          <ul><li>Screen readers: NVDA 2026.3.3 with Chrome, and partly with Firefox; Orca 50.3 with Chrome, on
+          Ubuntu.</li><li>Automatic checks: axe-core 4.10.2 and html-validate.</li><li>By hand: the keyboard alone, a screen 320
+          pixels wide, a zoom of 200%, a text with more spacing, the light and dark themes.</li></ul><p>The full assessment is from
+          December 28, 2026. On December 31, part of the criteria was checked again on the sites online. The complete keyboard
+          journey and the criteria that need a human judgment were not.</p><p>Technologies of both sites: HTML, CSS, JavaScript, SVG
+          and WAI-ARIA.</p>
+      - title: What is left to do
+        text: >-
+          <ul><li>Check the sites with the screen readers JAWS and VoiceOver.</li><li>Assess the pages in English and the error page
+          in detail.</li><li>Have the results reviewed by someone else.</li><li>Assess design.austral.dev, demo.austral.dev and the
+          back office of Austral: this page says nothing about them.</li></ul>
+      - title: Report a problem
+        text: >-
+          <p>Is something blocking you? Write to <a href="mailto:support@austral.dev">support@austral.dev</a>, with the address of the
+          page and, if possible, the browser and the assistive technology you use.</p>
+    date: "Last updated: December 31, 2026"

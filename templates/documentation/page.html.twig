@@ -21,7 +21,7 @@
   {% elseif currentPage.keyname starts with 'error' %}
     {{ include('design/error.html.twig') }}
   {% else %}
-    <twig:Austral:Title class="overview-header" htmlTag="h1" size="xl" value="{{ currentPage.refH1OrDefault|e }}" text="{{ currentPage.summary|e }}"/>
+    <twig:Austral:Title id="document-title" class="overview-header" htmlTag="h1" size="xl" value="{{ currentPage.refH1OrDefault|e }}" text="{{ currentPage.summary|e }}"/>
     {% if content.html|striptags|trim %}
       <div class="document">{{ content.html|raw }}</div>
     {% endif %}

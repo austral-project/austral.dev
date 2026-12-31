@@ -27,6 +27,7 @@ The classes can also be injected in a constructor.
 | `setTranslationDomain($domain)` | Domain of the labels, `form` by default |
 | `setValidationGroups($groups)` | Validation groups |
 | `setHtml5Validate($bool)`, `setAttr($attr)` | `form` tag |
+| `setAntispam($value)`, `getAntispam()` | [The antispam](antispam.md) |
 | `setDefaultFieldsetWrapped(false)` | Default block without a frame |
 | `addAction()`, `hasAction()`, `removeAction()`, `getActions()` | [Actions of the page](personnaliser.md#actions-of-the-page) |
 
@@ -54,17 +55,21 @@ Constants of `Austral\FormBundle\Event\FormEvents`:
 | `SUBMIT` | `austral.form.submit` | `FormProcessEvent` |
 | `SAVE_BEFORE` | `austral.form.save_before` | `FormProcessEvent` |
 | `SAVE_AFTER` | `austral.form.save_after` | `FormProcessEvent` |
+| `ANTISPAM_REJECTED` | `austral.form.antispam.rejected` | `AntispamRejectedEvent` |
 
 | Object | Methods |
 |-------|----------|
 | `FormMapperEvent` | `getMapper()`, `getParent()`, `isRoot()`, `getObject()` |
 | `FieldBuildEvent` | `getMapper()`, `getField()`, `getBuilder()` |
 | `FormProcessEvent` | `getMapper()`, `getForm()`, `getRequest()`, `getData()`, `isRoot()` |
+| `AntispamRejectedEvent` | `getForm()` (the name), `getLayer()`, `getIp()` (masked), `getDate()` |
 
 ## AustralFormType
 
 | Option | Role |
 |--------|------|
 | `mapper` | Required: the description |
+
+The mapper also sets [the antispam](antispam.md), with `setAntispam()`.
 
 The other options are those of Symfony. Create the form with `createNamed($mapper->getName(), …)`: several forms can then live in the same page.

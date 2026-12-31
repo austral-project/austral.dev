@@ -91,7 +91,7 @@ austral_http:
 | Files served by the web server, pages kept by a CDN | Remain visible |
 | Health check of the container | Receives 503 if it goes through Symfony. Accept this code, otherwise the container can be restarted |
 | Your waiting page | Must not read the database. If it fails, a simple page, in English, replaces it |
-| Language of the page | `framework.default_locale` |
+| Language of the page | The one of the address (`/en/…`), then the one of the browser: see [The language](#the-language) |
 | Your Twig extensions | No reading of the database in their constructor, otherwise the response is a 500 error |
 
 In PHP, inject `Austral\HttpBundle\Maintenance\SiteClosure`: `close($seconds)`, `open()`, `isClosed()`, `getRetryAfter()`.
@@ -112,6 +112,17 @@ maintenance:
 | `maintenance.back_in` | The expected return, with `%duration%` |
 | `maintenance.reload`, `.auto_reload`, `.thanks` | The link, the automatic reloading and the thanks |
 | `maintenance.banner` | The banner of the administrators |
+
+### The language
+
+The page is shown in a language of `austral_http.languages`, chosen in this order:
+
+1. the one of the address, such as `/en/recettes`;
+2. the one of the domain, with [domain-bundle](../../domain-bundle/en/administration.md);
+3. those of the browser;
+4. `austral_http.default_language`.
+
+When the [whole site is closed](#close-the-whole-site), the database is not read: the language of the domain is ignored. The texts of the bundle exist in French and in English.
 
 ### The colors and the logo
 

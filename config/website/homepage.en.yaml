@@ -115,7 +115,7 @@
   values:
     title: A new type of content, one command
     text: >-
-      Answer the questions: fields, translation, files. You get the entity, its back office module and its texts. This
+      Answer the questions: fields, translation, files, blocks. You get the entity, its back office module and its texts. This
       code is yours, it no longer depends on the generator.
     link: { label: Generate an entity, page: maker-bundle/entite }
     code: { language: bash, code: php bin/console austral:make:entity Recipe --admin }
@@ -282,6 +282,7 @@
       - { title: Cropped images, scene: crop, text: "One crop per screen. The original is kept, the thumbnails are created for you.", color: pink }
       - { title: Protected pages, scene: password, text: "One password per page, which can expire. The pages below it follow.", color: purple }
       - { title: AI robots, scene: robots, text: "Let them quote you, refuse the training. One setting is enough.", color: green }
+      - { title: Forms without spam, scene: antispam, text: "Robots are stopped on your server. Nothing is sent to Google.", color: blue }
 
 - component: site-api
   anchor: api

@@ -28,7 +28,7 @@ export default function summary()
     const current = isAtEnd || next === -1 ? links.length - 1 : next - 1;
     links.forEach((link, index) => {
       link.classList.toggle("current", index === current);
-      link.toggleAttribute("aria-current", index === current);
+      index === current ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current");
     });
   };
   let isWaiting = false;

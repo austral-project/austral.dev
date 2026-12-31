@@ -27,6 +27,7 @@ Les classes s'injectent aussi dans un constructeur.
 | `setTranslationDomain($domain)` | Domaine des libellés, `form` par défaut |
 | `setValidationGroups($groups)` | Groupes de validation |
 | `setHtml5Validate($bool)`, `setAttr($attr)` | Balise `form` |
+| `setAntispam($value)`, `getAntispam()` | [L'anti-spam](antispam.md) |
 | `setDefaultFieldsetWrapped(false)` | Bloc par défaut sans cadre |
 | `addAction()`, `hasAction()`, `removeAction()`, `getActions()` | [Actions de la page](personnaliser.md#actions-de-la-page) |
 
@@ -54,17 +55,21 @@ Constantes de `Austral\FormBundle\Event\FormEvents` :
 | `SUBMIT` | `austral.form.submit` | `FormProcessEvent` |
 | `SAVE_BEFORE` | `austral.form.save_before` | `FormProcessEvent` |
 | `SAVE_AFTER` | `austral.form.save_after` | `FormProcessEvent` |
+| `ANTISPAM_REJECTED` | `austral.form.antispam.rejected` | `AntispamRejectedEvent` |
 
 | Objet | Méthodes |
 |-------|----------|
 | `FormMapperEvent` | `getMapper()`, `getParent()`, `isRoot()`, `getObject()` |
 | `FieldBuildEvent` | `getMapper()`, `getField()`, `getBuilder()` |
 | `FormProcessEvent` | `getMapper()`, `getForm()`, `getRequest()`, `getData()`, `isRoot()` |
+| `AntispamRejectedEvent` | `getForm()` (le nom), `getLayer()`, `getIp()` (masquée), `getDate()` |
 
 ## AustralFormType
 
 | Option | Rôle |
 |--------|------|
 | `mapper` | Obligatoire : la description |
+
+Le mapper règle aussi [l'anti-spam](antispam.md), avec `setAntispam()`.
 
 Les autres options sont celles de Symfony. Créez le formulaire avec `createNamed($mapper->getName(), …)` : plusieurs formulaires peuvent alors vivre dans la même page.
