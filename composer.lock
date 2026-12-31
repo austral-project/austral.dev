@@ -1738,12 +1738,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/mcp-bundle.git",
-                "reference": "4f6bf9b7968d4449460a42c51e38ed23b1919403"
+                "reference": "73b6f2a18c45404196092aa022faac83db863d6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/mcp-bundle/zipball/4f6bf9b7968d4449460a42c51e38ed23b1919403",
-                "reference": "4f6bf9b7968d4449460a42c51e38ed23b1919403",
+                "url": "https://api.github.com/repos/austral-project/mcp-bundle/zipball/73b6f2a18c45404196092aa022faac83db863d6c",
+                "reference": "73b6f2a18c45404196092aa022faac83db863d6c",
                 "shasum": ""
             },
             "require": {
@@ -1835,8 +1835,8 @@
                 "security": "https://github.com/austral-project/.github/blob/master/SECURITY.md",
                 "source": "https://github.com/austral-project/mcp-bundle"
             },
-            "time": "2026-12-31T08:13:38+00:00",
-            "published-time": "2026-12-31T08:13:44+00:00"
+            "time": "2026-12-31T10:57:34+00:00",
+            "published-time": "2026-12-31T10:57:44+00:00"
         },
         {
             "name": "austral/notify-bundle",
