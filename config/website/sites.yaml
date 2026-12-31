@@ -1,6 +1,6 @@
 # What the two sites share out of their sections (App\Website\SiteInstaller), created by app:sites:install, then changed in the back
 # office. The texts are given by language. content: file of the links of a navigation, or of the sections of a page
-# (<content>.<language>.yaml).
+# (<content>.<language>.yaml). title, description: for the search engines (h1: title on the page).
 sites:
   austral:
     logo: vendor/austral/design-bundle/public/images/logo-app.png
@@ -13,10 +13,16 @@ sites:
         content: navigation-austral-footer
     pages:
       austral-homepage:
+        title:
+          fr: "Austral : administration et CMS open source pour Symfony"
+          en: "Austral: open source admin panel and CMS for Symfony"
         description:
-          fr: Austral ajoute à un projet Symfony une administration complète, pour une application métier, un espace client, une boutique ou un site. Libre, sous licence MIT.
-          en: Austral adds a complete back office to a Symfony project, for a business application, a client area, a shop or a website. Open source, MIT license.
+          fr: "Austral ajoute à Symfony une administration complète : listes, formulaires, droits, pages en blocs et SEO. Pour une application, une boutique ou un site."
+          en: "Austral adds a complete admin panel to Symfony: lists, forms, rights, page builder and SEO. For a business application, a shop or a website. MIT license."
       austral-faq:
+        title:
+          fr: Questions fréquentes sur l'administration Symfony
+          en: FAQ about the Symfony admin panel
         description:
           fr: "Les réponses aux questions sur Austral : installation, contenus, sécurité, référencement, multi-sites, mise en ligne et évolution des projets."
           en: "Answers to the questions about Austral: installation, content, security, SEO, multiple sites, going live and keeping projects up to date."
@@ -42,15 +48,24 @@ sites:
     pages:
       documentation-homepage:
         h1: { fr: Documentation d'Austral, en: Austral documentation }
+        title:
+          fr: "Documentation d'Austral : administration et CMS Symfony"
+          en: "Austral documentation: Symfony admin panel and CMS"
         summary: &documentation-summary
           fr: Installer un projet, écrire un premier module, puis trouver le détail de chaque bundle.
           en: Install a project, write your first module, then find the details of each bundle.
         description:
           fr: "La documentation d'Austral, l'administration pour Symfony : installer un projet, écrire un premier module, et le détail de chaque bundle."
-          en: "The documentation of Austral, the back office for Symfony: install a project, write your first module, and the details of each bundle."
+          en: "The documentation of Austral, the admin panel for Symfony: install a project, write your first module, and the details of each bundle."
       version-4-0:
         h1: { fr: Documentation d'Austral 4.0, en: Austral 4.0 documentation }
+        title:
+          fr: Documentation d'Austral 4.0 pour Symfony
+          en: Austral 4.0 documentation for Symfony
         summary: *documentation-summary
+        description:
+          fr: "Tous les bundles d'Austral 4.0 pour Symfony : administration, formulaires, listes, sécurité, SEO, emails, blocs de contenu, API et serveur MCP."
+          en: "All the Austral 4.0 bundles for Symfony: admin panel, forms, lists, security, SEO, emails, content blocks, API and MCP server."
     errors:
       error-404: *error-404
 social_networks:

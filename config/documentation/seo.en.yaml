@@ -1,0 +1,490 @@
+# Titles and descriptions of the pages of the documentation for the search engines and the social networks (English),
+# read by App\Documentation\DocumentSeo. Key: the file of the page without its language (admin-bundle/droits, demarrer/installer).
+# The name of the site is added to the title. "*/reference": the pages without their own lines, {bundle} is the name of the bundle.
+# A title or a description given to a URL in the back office comes first.
+"*/reference":
+  title: "{bundle}: reference and configuration"
+  description: "The whole configuration of {bundle} for Symfony: options with their default values, services, events and commands, on a single page."
+demarrer:
+  title: "Start a Symfony project with Austral"
+  description: "The guide from an empty folder to a site in production: a Symfony admin panel, a first type of content and a public page."
+demarrer/installer:
+  title: "Install Austral on Symfony"
+  description: "Install Austral with PHP or Docker: create the Symfony project, the database and the first account of the admin panel."
+demarrer/premier-module:
+  title: "Create your first Symfony admin module"
+  description: "Generate an entity and its Symfony admin module, then set the list, the filters, the form and the rights, with a complete example."
+demarrer/site-public:
+  title: "Build a public site with Symfony and Austral"
+  description: "Add a public site to a Symfony project: home page, lists of content and Twig templates, all of it edited in the admin panel."
+demarrer/organiser-le-projet:
+  title: "Organize a Symfony project with Austral"
+  description: "Where to put the entities, the entity managers, the Admin classes and the templates of an Austral project, what to commit, how to update and test."
+demarrer/mise-en-production:
+  title: "Deploy a Symfony project to production"
+  description: "Deploy an Austral project to production: environment variables, Messenger worker, scheduled tasks, Docker images and a checklist."
+activity-bundle:
+  title: "activity-bundle: activity log for Symfony"
+  description: "Know who changed what, and when, in a Symfony admin panel: austral/activity-bundle records each action with the values before and after."
+activity-bundle/journal:
+  title: "Read the Symfony activity log"
+  description: "Read the log of the admin panel, choose who can see it, change how an entry is displayed and set the automatic purge."
+activity-bundle/enregistrer:
+  title: "Record an action in the activity log"
+  description: "Add your own actions to the activity log with ActivityRecorder, from a command, a controller or an action of the admin panel."
+activity-bundle/donnees:
+  title: "Activity log and personal data"
+  description: "Which values the log keeps before and after a change, how to mask a sensitive field and how to respect personal data."
+admin-bundle:
+  title: "admin-bundle: the Symfony admin panel"
+  description: "A complete admin panel for Symfony: login, menu, dashboard, lists, forms and rights, built from your Doctrine entities."
+admin-bundle/modules:
+  title: "Create Symfony admin modules"
+  description: "Declare an admin module in YAML or with a PHP attribute: its address, its name, its entity and the actions to keep or remove."
+admin-bundle/classe-admin:
+  title: "The Admin class of a Symfony module"
+  description: "Describe the list, the filters and the form of an entity in an Admin class, change the query and react to the actions, with a complete example."
+admin-bundle/liste:
+  title: "Admin list: sorting, export and buttons"
+  description: "Set up the list of a Symfony admin module: buttons, inline editing, sections, manual sorting, export, pagination and duplication."
+admin-bundle/actions-en-masse:
+  title: "Batch actions in a Symfony admin panel"
+  description: "Tick several rows of a list and apply the same action to them: enable the built-in actions, add your own and ask for a confirmation."
+admin-bundle/droits:
+  title: "Roles and rights of a Symfony admin panel"
+  description: "Give a role to each action of a module, limit the visible entities and set rights on each object in a Symfony admin panel."
+admin-bundle/connexion:
+  title: "Login to a Symfony admin panel"
+  description: 'The login pages you get: forgotten password, login link by email, two-factor authentication, passkeys and the "My account" page.'
+admin-bundle/menu-et-tableau-de-bord:
+  title: "Menu and dashboard of a Symfony admin panel"
+  description: "Organize the menu of the admin panel, add tiles and your own data to the dashboard, and read the configuration page."
+admin-bundle/modifier-depuis-le-site:
+  title: "Edit content from the Symfony site itself"
+  description: "Add an edit button to the pages of the site: a logged-in person fixes the content on screen, without going through the admin panel."
+admin-bundle/pages-et-actions:
+  title: "Custom pages and actions in the admin panel"
+  description: "Add a page of your own to a Symfony admin panel, an action on an entity and buttons in a form."
+admin-bundle/personnaliser:
+  title: "Customize a Symfony admin panel"
+  description: "Change the colors, the fonts and the templates of the admin panel, add your CSS and your JavaScript, or ship a module in a bundle."
+api-bundle:
+  title: "api-bundle: headless CMS with Symfony"
+  description: "Serve the content of a Symfony site as JSON for Next.js or Nuxt: pages, blocks, menus, SEO, preview and webhook."
+api-bundle/lire-les-contenus:
+  title: "Read the content as JSON with Next.js"
+  description: "The addresses of the Austral JSON API, the pages and their blocks, an example with Next.js, the language, the cache and the errors."
+api-bundle/previsualisation-et-webhook:
+  title: "Preview and webhook for Next.js"
+  description: "Read the drafts from Next.js or Nuxt with a dedicated token, and let a webhook tell you as soon as some content changes."
+api-bundle/explorer:
+  title: "Explore and test the JSON API"
+  description: "Try the Austral API in the admin panel, without writing code: choose an address, see the response and download the OpenAPI file."
+api-bundle/etendre:
+  title: "Add your content to the Symfony JSON API"
+  description: "Add your entities to the JSON API with a PHP class, complete some existing content and send its changes to the webhook."
+cache-bundle:
+  title: "cache-bundle: automatic Symfony cache"
+  description: "A Symfony cache that clears itself when some content changes: keep the HTML of a part of a page or the result of a Doctrine query."
+cache-bundle/rendus:
+  title: "Cache a part of a Twig page"
+  description: "Keep the HTML of a list, a menu or a card in the Symfony cache, and tell which content it depends on so that it is renewed."
+cache-bundle/requetes:
+  title: "Cache a Doctrine query"
+  description: "Keep the result of a Doctrine query and clear it automatically when an entity changes: when to use it, key, lifetime and example."
+cache-bundle/administration:
+  title: "Clear the cache from the admin panel"
+  description: "See what the Austral cache holds and clear it without a terminal, from the admin panel or the dashboard, with the rights you choose."
+content-block-bundle:
+  title: "content-block-bundle: page builder for Symfony"
+  description: "Compose Symfony pages with your own blocks, without touching the code: title, text, image, columns, and your components in Twig."
+content-block-bundle/composants:
+  title: "Create content components"
+  description: "Create the blocks your team uses to compose its pages: containers, columns, variants, styles and placement rules."
+content-block-bundle/champs:
+  title: "The fields of a content block"
+  description: "All the fields of a content component: text, link, image, video, choice, date, object and list, with their value in the Twig template."
+content-block-bundle/templates:
+  title: "Write the Twig template of a block"
+  description: "Where to put the Twig templates of the content blocks, which variables they receive, how to set the wrappers, the channels and the cache."
+content-block-bundle/editeur:
+  title: "Add the block editor to a form"
+  description: "Put the block editor in the form of a Symfony entity, with one or several zones and a content for each language."
+content-block-bundle/donnees-et-liens:
+  title: "Dynamic blocks and internal links"
+  description: "Show data computed at each visit in a block, choose entities and create internal links that follow the changes of address."
+content-block-bundle/bibliotheques-et-navigations:
+  title: "Reusable blocks and site menus"
+  description: "Write a block once and show it on several pages, and manage the menus of a Symfony site from the admin panel."
+content-block-bundle/administration:
+  title: "Manage the blocks in the admin panel"
+  description: "Use the block editor, the preview and the components in the admin panel, with the rights of each person and the state of the configuration."
+content-block-bundle/contenu-en-php:
+  title: "Create and read blocks in PHP"
+  description: "Install components, then create, read, duplicate and delete content blocks in PHP, for example for an import."
+content-block-bundle/blocs-et-ia:
+  title: "Compose pages with an AI"
+  description: "Let an AI connected through MCP add a block, change a text or move a section, and close a zone or a tool to it."
+content-block-bundle/etendre:
+  title: "Extend the block editor"
+  description: "Create a type of field, add a group to the link picker and render a block yourself with content-block-bundle."
+contracts:
+  title: "contracts: the shared interfaces of Austral"
+  description: "The interfaces, the actions and the enums the Austral bundles share to work together without depending on each other."
+contracts/actions:
+  title: "Describe a button or a link: the actions"
+  description: "An Action describes a button or a link of a list or a form: options, groups, theme and how to create your own type."
+contracts/interfaces:
+  title: "The interfaces of the Austral entities"
+  description: "The interfaces that give abilities to an entity: translation, files, domains, trash, internal links and publication status."
+design-bundle:
+  title: "design-bundle: design system for Symfony"
+  description: "A design system for Symfony: Twig components, forms, lists, light and dark themes and JavaScript, for the admin panel and your site."
+design-bundle/composants:
+  title: "Twig components for Symfony"
+  description: "The catalog of the Austral Twig components: button, modal, tabs, avatar, image and many more, with their options and examples."
+design-bundle/theme:
+  title: "Colors, dark mode and icons"
+  description: "Change the colors of the admin panel with CSS variables, set the dark mode, write your styles and add your icons."
+design-bundle/assets:
+  title: "Build the CSS and JavaScript with Encore"
+  description: "Set up Webpack Encore to build the styles and the scripts of the Austral design system with those of your project."
+design-bundle/javascript:
+  title: "Modals, messages and pages without reload"
+  description: "Open a modal, ask for a confirmation, show a message and load the pages without a reload, with plain HTML attributes."
+design-bundle/formulaires-et-listes:
+  title: "Twig themes for forms and lists"
+  description: "Render the forms, the lists and the filters of Austral with the Twig themes of design-bundle, in the admin panel or on your site."
+design-bundle/emails:
+  title: "Lay out the emails of Symfony"
+  description: "Put the text of an email in a layout with the logo and the name of the site, add your layouts and lay out an email in PHP."
+design-bundle/csp-et-accessibilite:
+  title: "CSP and accessibility of the components"
+  description: "Use the components with a strict Content Security Policy, escape the texts and keep an interface that works with the keyboard."
+domain-bundle:
+  title: "domain-bundle: multi-site with Symfony"
+  description: "Serve several sites, domains or languages with a single Symfony application, each with its own content and settings."
+domain-bundle/domaines:
+  title: "Manage several domains with Symfony"
+  description: "Choose the kind of domain: main site, other site, language or environment, then create it, edit it or disable it."
+domain-bundle/entites:
+  title: "Attach a Doctrine entity to a domain"
+  description: "Tell which sites an entity belongs to with the #[DomainFilter] attribute, attach it automatically and filter your Doctrine queries."
+domain-bundle/domaine-courant:
+  title: "Get the domain of the request"
+  description: "Read the current domain in PHP and in Twig, follow its language, redirect a domain and create an address to another site."
+domain-bundle/seo:
+  title: "Multi-site and multilingual SEO with Symfony"
+  description: "One address per site and per language for each content, with the right host, the SEO settings and the structured data of each domain."
+domain-bundle/administration:
+  title: "Manage several Symfony sites"
+  description: "Manage the domains in the admin panel, show one list per site and give each team access to its own site only."
+domain-bundle/elements-a-rattacher:
+  title: "Attach the content of a deleted domain"
+  description: "Find the content that no longer belongs to any site after a domain was deleted, and attach it to another one."
+elastic-search-bundle:
+  title: "elastic-search-bundle: search for Symfony"
+  description: "Add a search engine to a Symfony site with Elasticsearch: index your entities, search even with typos and show the results."
+elastic-search-bundle/indexer:
+  title: "Index entities in Elasticsearch"
+  description: "Choose the fields of a Doctrine entity to index with an attribute, run the command and keep the index up to date automatically."
+elastic-search-bundle/rechercher:
+  title: "Build an Elasticsearch search page"
+  description: "Write a Symfony search page that accepts typos: language, pagination, sorting, results and advanced queries."
+email-bundle:
+  title: "email-bundle: editable emails for Symfony"
+  description: "Symfony emails whose texts are edited in the admin panel, with variables, languages, preview, history and sending in the background."
+email-bundle/envoyer:
+  title: "Send an email with Symfony"
+  description: "Send an email from a template with TemplateEmail: variables, HTML, attachments, secret links and the result of the sending."
+email-bundle/modeles:
+  title: "Create a Symfony email template"
+  description: "Write an email template: key, variables, recipients, languages, layout and content in Twig, in the admin panel or in PHP."
+email-bundle/arriere-plan:
+  title: "Send the emails with Messenger"
+  description: "Send the emails in the background with Symfony Messenger: setup, what the worker does, a new try after a failure and how to check it."
+email-bundle/historique:
+  title: "History of the sent emails"
+  description: "Follow each email sent and its status, choose what is kept, send a message again, be warned of a failure and purge."
+email-bundle/emails-systeme:
+  title: "Customize the security emails"
+  description: "Change the texts of the emails sent by the admin panel: forgotten password, login link and security alerts."
+email-bundle/administration:
+  title: "Manage the emails in the admin panel"
+  description: "Write the templates, see the preview, send a test and read the history of the emails from the Symfony admin panel."
+entity-bundle:
+  title: "entity-bundle: base for Doctrine entities"
+  description: "The foundation of the Austral Doctrine entities: base class, repository, entity manager, events and PHP attributes."
+entity-bundle/entites:
+  title: "Create a Doctrine entity with Austral"
+  description: "Write an Austral entity: what the base class gives, the methods to override and the creation and update dates."
+entity-bundle/entity-manager:
+  title: "One entity manager per Doctrine entity"
+  description: "Create, save, duplicate and delete an entity with its own service, which dispatches an event at each step."
+entity-bundle/evenements:
+  title: "Events of the Doctrine entities"
+  description: "React before and after an entity is created, saved, copied or deleted, with an example of a Symfony listener."
+entity-bundle/repository:
+  title: "Repository and Doctrine queries"
+  description: "Read an object or a list, paginate, count and delete with the Austral repository, and complete all the queries of an entity."
+entity-bundle/attributs-et-mapping:
+  title: "PHP attributes and mapping of the entities"
+  description: "Give a slug to an entity, read the Austral mapping and create your own PHP attribute to describe your entities."
+entity-bundle/nettoyage-des-textes:
+  title: "Sanitize the HTML saved in the database"
+  description: "Prevent HTML and script injection in a text field with the #[AustralEntitySanitize] attribute, and write your own rule."
+entity-file-bundle:
+  title: "entity-file-bundle: files and images for Symfony"
+  description: "Add images and files to the Doctrine entities: upload, thumbnails, cropping, WebP and private files."
+entity-file-bundle/champs-fichier:
+  title: "Add a file field to an entity"
+  description: "Declare an image or file field with PHP attributes: accepted size and formats, dimensions and storage folder."
+entity-file-bundle/formulaires:
+  title: "Upload a file in a Symfony form"
+  description: "Add the upload of a file or an image to a form: checks, steps of the upload, the case of SVG files and the configuration page."
+entity-file-bundle/images:
+  title: "Resize images with Twig"
+  description: "Show an image resized, compressed or in WebP with two Twig functions, on signed and cached addresses."
+entity-file-bundle/recadrage:
+  title: "Crop an image in the admin panel"
+  description: "Choose the area of an image for each use, computer or phone, in the admin panel, then show it with Twig."
+entity-file-bundle/fichiers-prives:
+  title: "Protect private files with Symfony"
+  description: "Keep an invoice or a contract for the people allowed to see it: read rights, firewall, private folder and delivery by nginx."
+entity-file-bundle/fichiers-en-php:
+  title: "Manage files in PHP with Symfony"
+  description: "Save, import, read and delete the file of an entity in PHP, for an import, an API or an ordinary form."
+entity-translate-bundle:
+  title: "entity-translate-bundle: multilingual entities"
+  description: "Translate a Doctrine entity into several languages: a single record, a content per language, with its attributes and its queries."
+entity-translate-bundle/lire:
+  title: "Read an entity in the right language"
+  description: "Choose the language of a translated entity in PHP and in Twig, and understand the current language and the reference language."
+entity-translate-bundle/modifier:
+  title: "Create and edit Doctrine translations"
+  description: "Add, edit and delete the translation of an entity, without the usual mistake of a missing language, even in a command."
+entity-translate-bundle/requetes-et-attributs:
+  title: "Doctrine queries on translated fields"
+  description: "Search in a language with a join, use the Austral attributes on a translation and keep one file per language."
+filter-bundle:
+  title: "filter-bundle: list filters for Symfony"
+  description: "Add a search and filters to a Symfony list: text, choices, dates and relations, read from the address and applied to Doctrine."
+filter-bundle/filtres:
+  title: "Text, choice and date filters"
+  description: "All the filters of a Symfony list and their options: search, text, choice, enum, entity, yes or no, date and number."
+filter-bundle/requete:
+  title: "Apply filters to a Doctrine query"
+  description: "Add the conditions of the filters to a QueryBuilder, follow the relations and set a condition that is always there."
+filter-bundle/personnaliser:
+  title: "Create your own list filter"
+  description: "Change the filters of another bundle, write a new filter for a Symfony list and change how it is displayed."
+form-bundle:
+  title: "form-bundle: Symfony forms and their layout"
+  description: "Describe a Symfony form and its layout in the same place: fields, blocks, columns, collections and modals."
+form-bundle/champs:
+  title: "All the Symfony form fields"
+  description: "Text, number, choice, entity, date, image, color: all the fields of form-bundle and their options, with examples."
+form-bundle/mise-en-page:
+  title: "Lay out a Symfony form"
+  description: "Arrange the fields in blocks, groups and modals, change their order and show a part on a condition, without a template."
+form-bundle/collections:
+  title: "Collections in a Symfony form"
+  description: "Add, edit, sort and remove items in the same Symfony form, with several kinds of items and their validation."
+form-bundle/traitement:
+  title: "Validate and save a Symfony form"
+  description: "Constraints added from the Doctrine entity, error messages, CSRF token and saving of a form with form-bundle."
+form-bundle/personnaliser:
+  title: "Create a Symfony form field"
+  description: "Change the form of another bundle, write a new field, change the theme and add actions to the page."
+graphic-items-bundle:
+  title: "graphic-items-bundle: SVG icons for Symfony"
+  description: "Gather all the icons of a Symfony site: the Austral icons, the brand logos and your own SVG files, to show or to choose."
+graphic-items-bundle/afficher:
+  title: "Show an SVG icon with Twig"
+  description: "Show an icon with Twig or in PHP, choose its color and its size, and get the address of its file."
+graphic-items-bundle/bibliotheques:
+  title: "Add your SVG icons to Symfony"
+  description: "Add a folder of SVG files, replace an Austral icon, choose the brand logos and plug in another source in PHP."
+graphic-items-bundle/choisir:
+  title: "Icon picker for Symfony"
+  description: "Let people choose an icon in the admin panel or in a Symfony form, then show it in a list."
+http-bundle:
+  title: "http-bundle: HTTP security for Symfony"
+  description: "Security headers, Content Security Policy, language, compression and maintenance page for a Symfony site."
+http-bundle/securite:
+  title: "Content Security Policy with Symfony"
+  description: "Set the security headers and the CSP of a Symfony site, write a script with a nonce and test before blocking."
+http-bundle/maintenance:
+  title: "Put a Symfony site in maintenance mode"
+  description: "Show a waiting page to the visitors during an update, keep the access for your team and close the whole site if needed."
+http-bundle/evenements:
+  title: "HTTP events by context with Symfony"
+  description: "Separate the code of the admin panel, the site or a shop with events by context, a handler and its Twig data."
+list-bundle:
+  title: "list-bundle: lists and tables for Symfony"
+  description: "Show a Symfony list from a Doctrine query: columns, buttons, sorting and pagination, in the admin panel or elsewhere."
+list-bundle/colonnes:
+  title: "The columns of a Symfony list"
+  description: "Text, date, image, choice, yes or no: all the columns of list-bundle, with the editing of a value from the list."
+list-bundle/lignes-et-actions:
+  title: "Rows, buttons and pagination of a list"
+  description: "Make a row clickable, add buttons, show sub-items, set the pagination and export a Symfony list."
+list-bundle/personnaliser:
+  title: "Create a custom list column"
+  description: "Change the list of another bundle, change each row, write your own column and your Twig theme."
+log-bundle:
+  title: "log-bundle: error tracking for Symfony"
+  description: "Group and follow the errors of a Symfony site until they are fixed, in the admin panel, without an external service."
+log-bundle/suivre:
+  title: "Follow and fix the Symfony errors"
+  description: "Sort the errors by status, spot those that come back after a fix, receive a report by email and set the purge."
+log-bundle/enregistrer:
+  title: "Record the errors of an application"
+  description: "How the Symfony errors are grouped, what each occurrence keeps and how to mask the sensitive data."
+maker-bundle:
+  title: "maker-bundle: Symfony admin generator"
+  description: "Two commands to generate a Doctrine entity and its Symfony admin module: list, filters, form and translations."
+maker-bundle/entite:
+  title: "Generate a Doctrine entity with Austral"
+  description: "Create an entity with a command: translation, files, domain and other abilities, with or without questions."
+maker-bundle/module-admin:
+  title: "Generate a Symfony admin module"
+  description: "Create the list, the filters and the form of an entity with a command, then check and complete the generated code."
+mcp-bundle:
+  title: "mcp-bundle: MCP server for Symfony"
+  description: "Connect an AI such as Claude or ChatGPT to a Symfony project: it reads and edits the content with the rights of the user."
+mcp-bundle/modules:
+  title: "Open modules to an AI through MCP"
+  description: "Choose the admin modules an AI can read or edit, describe their fields well and handle the translated content."
+mcp-bundle/outils:
+  title: "Create an MCP tool with Symfony"
+  description: "Write a tool an AI can call, in PHP: action on a module or independent tool, arguments and response."
+mcp-bundle/oauth:
+  title: "OAuth for a Symfony MCP server"
+  description: "Let an AI connect to your MCP server with the consent of the user: setup, read or write access and lifetimes."
+mcp-bundle/jetons:
+  title: "Personal tokens of the MCP server"
+  description: 'Create an MCP token in "My account" or on the command line, know when it stops working and revoke it.'
+mcp-bundle/securite:
+  title: "Secure an MCP server"
+  description: "Who can do what with a connected AI, what to open or keep closed, and the checks before going to production."
+notify-bundle:
+  title: "notify-bundle: notifications for Symfony"
+  description: "Send notifications by email, SMS or chat with Symfony, and update the admin panel live with Mercure."
+notify-bundle/notifications:
+  title: "Send email, SMS and chat with Symfony"
+  description: "Send a notification on one or several channels, in the background with Messenger, handle the errors and add a channel."
+notify-bundle/temps-reel:
+  title: "Real time with Mercure and Symfony"
+  description: "Publish a live message with Mercure, choose who receives it and reload a part of the page, in the admin panel or on the site."
+notify-bundle/administration:
+  title: "See who is editing the same record"
+  description: "Show the other people who have the same record open, warn of a deletion and announce a deployment to the users."
+security-bundle:
+  title: "security-bundle: accounts and roles for Symfony"
+  description: "Accounts, roles, groups, two-factor authentication and passkeys for Symfony, with the login pages and their management in the admin panel."
+security-bundle/connexion:
+  title: "Set up the Symfony firewall and login"
+  description: "A complete Symfony firewall for the admin panel, what happens at login, when a session closes and the common mistakes."
+security-bundle/utilisateurs:
+  title: "Symfony users, roles and groups"
+  description: "Create an account and give it roles and groups, in the admin panel, in PHP or on the command line."
+security-bundle/droits:
+  title: "Check the rights of a Symfony user"
+  description: "Check a role or a right on an object in PHP and in Twig, understand the root account and remove a right at once."
+security-bundle/double-authentification:
+  title: "Two-factor authentication with Symfony"
+  description: "Enable two-factor authentication by application or by email, make it mandatory and plan for a lost phone."
+security-bundle/passkeys:
+  title: "Passkeys and WebAuthn with Symfony"
+  description: "Log in to Symfony with a fingerprint or a face: enable the passkeys, add them to your pages and handle a lost device."
+security-bundle/connexion-par-telephone:
+  title: "Log in with your phone (passkey)"
+  description: "Open a session on a computer by approving it on your phone: setup, requirements and limits of this login."
+security-bundle/liens-par-email:
+  title: "Forgotten password and login link"
+  description: "Send a login link or a new password link by email with Symfony, limit the requests and warn after a change."
+security-bundle/administration:
+  title: "Manage the accounts in the admin panel"
+  description: 'The modules of the users, the roles and the groups, the limits of an administrator and the "My account" page.'
+seo-bundle:
+  title: "seo-bundle: SEO with Symfony"
+  description: "Addresses, redirects, tags, sitemap, robots.txt and structured data for a Symfony site, set in the form of each content."
+seo-bundle/adresses:
+  title: "Clean URLs for your Symfony entities"
+  description: "Give an address to each entity: path, parent page, languages, domains and publication status, created when it is saved."
+seo-bundle/pages-et-liens:
+  title: "Pages, links and 301 redirects"
+  description: "Show the page of an address, write a link that follows the changes and redirect the old addresses automatically."
+seo-bundle/balises:
+  title: "Title, meta and Open Graph tags"
+  description: "The SEO tags written in the head of a Symfony site: title, description, canonical, hreflang and sharing on social networks."
+seo-bundle/donnees-structurees:
+  title: "JSON-LD structured data with Symfony"
+  description: "Describe an entity to Google with JSON-LD, by a PHP attribute or in the admin panel: variables, lists and types."
+seo-bundle/json-ld-en-php:
+  title: "Generate JSON-LD in PHP"
+  description: "Write a JSON-LD provider, add a variable or a type to the catalog and give the list of a page."
+seo-bundle/sitemap-et-robots:
+  title: "XML sitemap and robots.txt with Symfony"
+  description: "The XML sitemap and the robots.txt created automatically for a Symfony site, by language and by domain, and the choice of the AI crawlers."
+seo-bundle/protection:
+  title: "Protect a page with a password"
+  description: "Keep a Symfony page for some people or protect it with a password, with a limit of attempts and its private files."
+seo-bundle/administration:
+  title: "Manage the SEO in the admin panel"
+  description: "Set the title, the description and the sharing of each page, follow what can still be improved and manage the redirects."
+tools-bundle:
+  title: "tools-bundle: PHP tools for Symfony"
+  description: "Common tools for a Symfony project: texts, files, arrays, commands, Twig filters and Messenger worker."
+tools-bundle/australtools:
+  title: "AustralTools: useful PHP functions"
+  description: "Create a slug, read a value, handle files and arrays in PHP with the functions of the AustralTools class."
+tools-bundle/commandes:
+  title: "Write a Symfony command"
+  description: "Create a Symfony command with Austral: messages, progress bar, errors, clean stop and events, with a complete example."
+tools-bundle/twig:
+  title: "Twig filters and functions of Austral"
+  description: "The Twig filters and functions for files, arrays, prices and debugging, and the test of the class of an object."
+tools-bundle/worker-messenger:
+  title: "Check that the Messenger worker is running"
+  description: "Know whether the Symfony Messenger worker is running, even in another container, and follow another command the same way."
+tools-bundle/outils-pour-un-bundle:
+  title: "Tools to write a Symfony bundle"
+  description: "Read the configuration of a Symfony bundle by key and measure an execution time with the classes of tools-bundle."
+trash-bundle:
+  title: "trash-bundle: trash and soft delete for Doctrine"
+  description: "A trash for the Doctrine entities: restore a deleted item with its links, from the Symfony admin panel."
+trash-bundle/corbeille:
+  title: "Restore a deleted item"
+  description: "Restore an item or delete it for good in the admin panel, choose the modules concerned and set the automatic purge."
+trash-bundle/dans-le-code:
+  title: "Doctrine soft delete in PHP"
+  description: "Put an entity in the trash, restore it or really delete it in PHP, and keep your own data with it."
+trash-bundle/objets-lies:
+  title: "Trash: what happens to the linked objects"
+  description: "What happens to the relations of an entity put in the trash, the order to follow to restore it and the limits to know."
+website-bundle:
+  title: "website-bundle: a CMS for Symfony"
+  description: "Add a public site to a Symfony project: pages, menus, banners, languages, domains and settings, managed in the admin panel."
+website-bundle/pages:
+  title: "Create and organize the pages of a site"
+  description: "The tree of the pages, their addresses, the display templates, the drafts and the copy, in the admin panel or in PHP."
+website-bundle/affichage:
+  title: "Show a page with Twig and a handler"
+  description: "Write the template of a page, give it data with a handler and create the search and error pages."
+website-bundle/blocs-et-menus:
+  title: "Blocks, banners and menus of a Symfony site"
+  description: "Compose a page in several zones of blocks, add a banner and show the menus managed in the admin panel."
+website-bundle/langues-et-domaines:
+  title: "Multilingual and multi-domain Symfony site"
+  description: "Translate the pages, give a domain to each language or manage several sites with the same Symfony application."
+website-bundle/reglages-du-site:
+  title: "Variables and social networks of the site"
+  description: "Edit the texts, the contact details and the social networks of a Symfony site in the admin panel, and show them with Twig."
+website-bundle/administration:
+  title: "Manage the pages in the admin panel"
+  description: "The list and the form of the pages, editing from the site, the rights of each person and the modules to adapt."
+website-bundle/etendre:
+  title: "Extend website-bundle"
+  description: "Put your entities under a page, add a field to the pages, change the handler and act during a request of the site."

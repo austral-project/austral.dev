@@ -1,6 +1,8 @@
 {# Every page of doc.austral.dev: header, menu, content, summary of the page #}
 {% extends 'base.html.twig' %}
 
+{% block site_name %}Austral Docs{% endblock %}
+
 {% block stylesheets %}
   <link rel="icon" type="image/svg+xml" href="{{ asset('bundles/australdesign/images/logo.svg') }}">
   {{ austral_admin_styles('documentation') }}

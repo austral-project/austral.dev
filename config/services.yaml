@@ -13,6 +13,8 @@ parameters:
     app.bundles.branch: 4.x
     # Languages of the documentation, the folders of its Markdown files
     app.documentation.languages: [ fr, en ]
+    # Languages of the sites for the visitors: the first one when their browser asks for another language
+    app.site.languages: [ en, fr ]
     # Category and order given to a bundle when its files create it (App\Entity\Bundle::CATEGORIES)
     app.documentation.categories:
         base: [ contracts, tools-bundle ]

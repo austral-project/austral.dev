@@ -41,7 +41,8 @@ use Symfony\Component\Yaml\Yaml;
  *
  * What the two sites share out of their sections, described in config/website/sites.yaml: the logo, the social networks, the
  * variables, the navigations, the title, the summary and the description of the pages, the sitemap, the error pages. Everything is
- * then changed in the back office: what exists, or has a value, is never changed. The texts are given by language: a language
+ * then changed in the back office: what exists, or has a value, is never changed, except the titles and the descriptions for the search
+ * engines when it is asked. The texts are given by language: a language
  * that a page, a navigation or a variable does not have is added.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
@@ -88,11 +89,13 @@ final readonly class SiteInstaller
   /**
    * install
    *
+   * @param bool $replaceSeo replaces the titles and the descriptions for the search engines by those of the file
+   *
    * @return list<string> what was created or completed
    *
    * @throws WebsiteException when a site or a file is missing
    */
-  public function install(): array
+  public function install(bool $replaceSeo = false): array
   {
     $content = Yaml::parseFile($this->directory.'/config/website/sites.yaml');
     $done = array_map(static fn (string $keyname): string => 'component '.$keyname, $this->componentInstaller->install());
@@ -114,7 +117,7 @@ final readonly class SiteInstaller
       {
         foreach ($this->languages as $language)
         {
-          $done[] = $this->page((string) $domain->getId(), (string) $page, $language, $values);
+          $done[] = $this->page((string) $domain->getId(), (string) $page, $language, $values, $replaceSeo);
         }
       }
     }
@@ -252,16 +255,17 @@ final readonly class SiteInstaller
 
   /**
    * page
-   * The title (H1), the summary and the description for the search engines of a page in a language, those that are empty.
+   * The title (H1) and the summary of a page in a language, its title and its description for the search engines: those that are empty.
    *
    * @param string                               $domainId
    * @param string                               $keyname
    * @param string                               $language
-   * @param array<string, array<string, string>> $values   texts by language: h1, summary, description
+   * @param array<string, array<string, string>> $values   texts by language: h1, summary, title, description
+   * @param bool                                 $replaceSeo
    *
    * @return string|null null when nothing was changed, or without this page in this language
    */
-  private function page(string $domainId, string $keyname, string $language, array $values): ?string
+  private function page(string $domainId, string $keyname, string $language, array $values, bool $replaceSeo): ?string
   {
     $page = $this->pages->getRepository()?->findOneBy(['keyname' => $keyname, 'domainId' => $domainId]);
     if (!$page instanceof Page || null === $page->getTranslateByLanguage($language))
@@ -273,7 +277,7 @@ final readonly class SiteInstaller
     if (isset($values['h1'][$language]) && '' === trim((string) $page->getRefH1()))
     {
       $page->setRefH1($values['h1'][$language]);
-      $done[] = 'title';
+      $done[] = 'h1';
     }
     if (isset($values['summary'][$language]) && '' === trim((string) $page->getSummary()))
     {
@@ -284,17 +288,44 @@ final readonly class SiteInstaller
     {
       $this->pages->update($page);
     }
-    foreach (isset($values['description'][$language]) ? $this->urls($page) : [] as $url)
+    foreach ($this->urls($page) as $url)
     {
-      if ($language === $url->getLanguage() && '' === trim((string) $url->getSeoDescription()))
+      if ($language === $url->getLanguage())
       {
-        $url->setSeoDescription($values['description'][$language]);
-        $done[] = 'description';
+        $done = [...$done, ...$this->seo($url, $values['title'][$language] ?? null, $values['description'][$language] ?? null, $replaceSeo)];
       }
     }
     $this->entityManager->flush();
 
     return [] !== $done ? \sprintf('%s of the page %s (%s)', implode(', ', $done), $keyname, $language) : null;
+  }
+
+  /**
+   * seo
+   * The title and the description of a URL for the search engines.
+   *
+   * @param UrlParameterInterface $url
+   * @param string|null           $title
+   * @param string|null           $description
+   * @param bool                  $replace
+   *
+   * @return list<string> what was changed
+   */
+  private function seo(UrlParameterInterface $url, ?string $title, ?string $description, bool $replace): array
+  {
+    $done = [];
+    if (null !== $title && $title !== $url->getSeoTitle() && ($replace || '' === trim((string) $url->getSeoTitle())))
+    {
+      $url->setSeoTitle($title);
+      $done[] = 'title';
+    }
+    if (null !== $description && $description !== $url->getSeoDescription() && ($replace || '' === trim((string) $url->getSeoDescription())))
+    {
+      $url->setSeoDescription($description);
+      $done[] = 'description';
+    }
+
+    return $done;
   }
 
   /**

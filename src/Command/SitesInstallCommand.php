@@ -18,6 +18,7 @@ use App\Website\SiteInstaller;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -25,7 +26,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * Sites Install Command.
  *
  * Creates what the two sites share (App\Website\SiteInstaller), after app:install, app:documentation:install and
- * app:website:install. Run it again at any time: what exists is not changed.
+ * app:website:install. Run it again at any time: what exists is not changed. --seo
+ * replaces the titles and the descriptions for the search engines by those of config/website/sites.yaml.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -45,12 +47,20 @@ final class SitesInstallCommand extends Command
   /**
    * {@inheritDoc}
    */
+  protected function configure(): void
+  {
+    $this->addOption('seo', null, InputOption::VALUE_NONE, 'Replaces the titles and the descriptions for the search engines by those of the project');
+  }
+
+  /**
+   * {@inheritDoc}
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int
   {
     $io = new SymfonyStyle($input, $output);
     try
     {
-      $done = $this->siteInstaller->install();
+      $done = $this->siteInstaller->install(true === $input->getOption('seo'));
     }
     catch (WebsiteException $exception)
     {

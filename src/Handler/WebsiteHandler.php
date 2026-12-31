@@ -14,9 +14,11 @@ declare(strict_types=1);
 namespace App\Handler;
 
 use App\Documentation\DocumentExcerpt;
+use App\Documentation\DocumentSeo;
 use App\Entity\Austral\WebsiteBundle\Page;
-use App\Entity\Bundle;
 use App\Entity\DocumentationPage;
+use App\Entity\Interfaces\DocumentInterface;
+use App\Website\SocialImage;
 use Austral\SeoBundle\Context\UrlContextProviderInterface;
 use Austral\SeoBundle\Seo\SeoMetadata;
 use Austral\ToolsBundle\Services\Debug;
@@ -55,6 +57,8 @@ class WebsiteHandler extends BaseWebsiteHandler
    * @param SeoMetadata<object>                $seoMetadata
    * @param UrlContextProviderInterface        $urlContextProvider
    * @param DocumentExcerpt                    $documentExcerpt
+   * @param DocumentSeo                        $documentSeo
+   * @param SocialImage                        $socialImage
    */
   public function __construct(
     EventDispatcherInterface $dispatcher,
@@ -69,6 +73,8 @@ class WebsiteHandler extends BaseWebsiteHandler
     private readonly SeoMetadata $seoMetadata,
     private readonly UrlContextProviderInterface $urlContextProvider,
     private readonly DocumentExcerpt $documentExcerpt,
+    private readonly DocumentSeo $documentSeo,
+    private readonly SocialImage $socialImage,
   ) {
     parent::__construct($dispatcher, $translator, $router, $requestStack, $environment, $debug, $authorizationChecker, $websiteConfiguration, $configVariable);
   }
@@ -94,46 +100,47 @@ class WebsiteHandler extends BaseWebsiteHandler
   }
 
   /**
+   * initPageEntityBundle
+   * Step of the pages of the bundles.
+   *
+   * @return void
+   */
+  protected function initPageEntityBundle(): void
+  {
+    $this->initDocumentTitle();
+  }
+
+  /**
    * initPageEntityDocumentationPage
-   * Step of the pages of the documentation: the name of the bundle or of the guide is in the title of its pages, unless a
-   * title is given to the URL.
+   * Step of the pages of the documentation.
    *
    * @return void
    */
   protected function initPageEntityDocumentationPage(): void
   {
-    $page = $this->page;
-    $index = $page instanceof DocumentationPage ? $page->getBundle() ?? $page->getParent() : null;
-    if (null === $page || null === $index || null === $this->urlParameter || '' !== trim((string) $this->urlParameter->getSeoTitle()))
-    {
-      return;
-    }
-    $suffix = $this->urlContextProvider->getSettings($this->urlParameter->getContext())->titleSuffix;
-    $this->seoMetadata->setTitle(str_replace('`', '', trim(\sprintf('%s - %s %s', $page, $index, $suffix))));
+    $this->initDocumentTitle();
   }
 
   /**
    * init
-   * Step of every page, after initPageEntity<class>(): the description of a page without description in its URL is its summary,
-   * followed by the start of its text in the documentation.
+   * Step of every page, after initPageEntity<class>(): its description and its image, unless they are given to its URL.
    *
    * @return void
    */
   protected function init(): void
   {
-    if (null === $this->urlParameter || '' !== trim((string) $this->urlParameter->getSeoDescription()))
+    if (null === $this->urlParameter)
     {
       return;
     }
-    $description = match (true)
+    if ('' === trim((string) $this->urlParameter->getSeoDescription()))
     {
-      $this->page instanceof Bundle || $this->page instanceof DocumentationPage => $this->documentExcerpt->of($this->page),
-      $this->page instanceof Page => trim((string) $this->page->getSummary()),
-      default => '',
-    };
-    if ('' !== $description)
+      $this->initDescription();
+    }
+    if (null === $this->seoMetadata->getImage() && null !== $image = $this->socialImage->url($this->urlParameter->getContext()))
     {
-      $this->seoMetadata->setDescription($description);
+      $this->seoMetadata->setImage($image);
+      $this->templateParameters?->addParameters('socialImage', ['width' => SocialImage::WIDTH, 'height' => SocialImage::HEIGHT]);
     }
   }
 
@@ -145,5 +152,48 @@ class WebsiteHandler extends BaseWebsiteHandler
    */
   protected function pageAfter(): void
   {
+  }
+
+  /**
+   * initDocumentTitle
+   * The title of a document (App\Documentation\DocumentSeo), or its name with the one of its bundle or of its guide, unless a
+   * title is given to its URL.
+   *
+   * @return void
+   */
+  private function initDocumentTitle(): void
+  {
+    if (!$this->page instanceof DocumentInterface || null === $this->urlParameter || '' !== trim((string) $this->urlParameter->getSeoTitle()))
+    {
+      return;
+    }
+    $context = $this->urlParameter->getContext();
+    $index = $this->page instanceof DocumentationPage ? $this->page->getBundle() ?? $this->page->getParent() : null;
+    $title = $this->documentSeo->title($this->page, $context->language) ?? (null !== $index ? \sprintf('%s - %s', $this->page, $index) : null);
+    if (null !== $title)
+    {
+      $this->seoMetadata->setTitle(str_replace('`', '', trim($title.' '.$this->urlContextProvider->getSettings($context)->titleSuffix)));
+    }
+  }
+
+  /**
+   * initDescription
+   * The one of a document (App\Documentation\DocumentSeo), or its summary followed by the start of its text; the summary of
+   * another page.
+   *
+   * @return void
+   */
+  private function initDescription(): void
+  {
+    $description = match (true)
+    {
+      $this->page instanceof DocumentInterface => $this->documentSeo->description($this->page, (string) $this->urlParameter?->getContext()->language) ?? $this->documentExcerpt->of($this->page),
+      $this->page instanceof Page => trim((string) $this->page->getSummary()),
+      default => '',
+    };
+    if ('' !== $description)
+    {
+      $this->seoMetadata->setDescription($description);
+    }
   }
 }

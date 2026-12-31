@@ -151,16 +151,16 @@ final class DocumentationSearchControllerTest extends WebTestCase
   }
 
   /**
-   * testTheTitleOfAPageHasTheNameOfItsBundle
-   * Or of its guide, unless a title is given to its URL.
+   * testTheTitleOfAPage
+   * The one of the project, or its name with the one of its guide, unless a title is given to its URL.
    *
    * @return void
    */
-  public function testTheTitleOfAPageHasTheNameOfItsBundle(): void
+  public function testTheTitleOfAPage(): void
   {
     foreach ([
-      '4-0/admin-bundle/droits' => 'Les droits - admin-bundle - Austral Docs',
-      '4-0/admin-bundle' => 'admin-bundle - Austral Docs',
+      '4-0/admin-bundle/droits' => "Rôles et droits d'une administration Symfony - Austral Docs",
+      '4-0/admin-bundle' => "admin-bundle : l'administration Symfony - Austral Docs",
       '4-0/start/begin' => 'Begin - Start - Austral Docs',
       '4-0/start' => 'Start - Austral Docs',
       'search' => 'Recherche - Austral Docs',
@@ -172,11 +172,11 @@ final class DocumentationSearchControllerTest extends WebTestCase
 
     // The code of a title is without its backticks
     $entityManager = self::getContainer()->get(EntityManagerInterface::class);
-    $page = $entityManager->getRepository(DocumentationPage::class)->findOneBy(['keyname' => 'admin-bundle/droits']) ?? self::fail();
+    $page = $entityManager->getRepository(DocumentationPage::class)->findOneBy(['keyname' => 'start/begin']) ?? self::fail();
     $page->setCurrentLanguage('fr');
     $page->setTitle('Les `rôles`');
     $entityManager->flush();
-    self::assertSame('Les rôles - admin-bundle - Austral Docs', $this->page('4-0/admin-bundle/droits')->filter('head title')->text());
+    self::assertSame('Les rôles - Start - Austral Docs', $this->page('4-0/start/begin')->filter('head title')->text());
 
     $url = $entityManager->getRepository(UrlParameter::class)->findOneBy(['path' => '4-0/admin-bundle/droits']) ?? self::fail();
     $url->setSeoTitle('My title');

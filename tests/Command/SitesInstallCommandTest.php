@@ -17,18 +17,23 @@ use App\Command\DocumentationInstallCommand;
 use App\Command\InstallCommand;
 use App\Command\SitesInstallCommand;
 use App\Command\WebsiteInstallCommand;
+use App\Design\SiteLanguages;
 use App\Documentation\DocumentationLinkResolver;
 use App\Documentation\DocumentationSynchronizer;
 use App\Documentation\DocumentExcerpt;
+use App\Documentation\DocumentSeo;
 use App\Entity\Austral\ContentBlockBundle\Component;
 use App\Entity\Austral\SeoBundle\UrlParameter;
-use App\Design\SiteLanguages;
 use App\Entity\Bundle;
 use App\Handler\WebsiteHandler;
 use App\Website\PageLanguages;
 use App\Website\SiteInstaller;
 use App\Website\Sitemap;
+use App\Website\SocialImage;
 use Austral\DomainBundle\EntityManager\DomainEntityManager;
+use Austral\EntityBundle\Mapping\Mapping;
+use Austral\EntityFileBundle\File\Mapping\FieldFileMapping;
+use Austral\EntityFileBundle\File\Upload\FileUploader;
 use Austral\WebsiteBundle\EntityManager\ConfigEntityManager;
 use Austral\WebsiteBundle\EntityManager\PageEntityManager;
 use Austral\WebsiteBundle\EntityManager\SocialNetworkEntityManager;
@@ -41,6 +46,8 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * What the two sites share: created once, shown on the pages, then changed in the back office.
@@ -49,6 +56,8 @@ use Symfony\Component\Filesystem\Filesystem;
 #[CoversClass(SiteInstaller::class)]
 #[CoversClass(Sitemap::class)]
 #[CoversClass(DocumentExcerpt::class)]
+#[CoversClass(DocumentSeo::class)]
+#[CoversClass(SocialImage::class)]
 #[CoversClass(DocumentationLinkResolver::class)]
 #[CoversClass(WebsiteHandler::class)]
 #[CoversClass(PageLanguages::class)]
@@ -67,6 +76,7 @@ final class SitesInstallCommandTest extends WebTestCase
     $this->directory = sys_get_temp_dir().'/austral-sites-'.bin2hex(random_bytes(6));
     $_ENV['DOCUMENTATION_DIR'] = $_SERVER['DOCUMENTATION_DIR'] = $this->directory;
     new Filesystem()->dumpFile($this->directory.'/list-bundle/fr/README.md', "# list-bundle\n\n## Use\n\nThe `lists` of the back office.\n\nAnd ".str_repeat('their columns ', 20).".\n");
+    new Filesystem()->dumpFile($this->directory.'/other-bundle/fr/README.md', "# other-bundle\n\n## Use\n\nThe `lists` of the back office.\n\nAnd ".str_repeat('their columns ', 20).".\n");
 
     // The database is in memory: one kernel for the whole test
     $this->client = self::createClient();
@@ -199,8 +209,108 @@ final class SitesInstallCommandTest extends WebTestCase
   }
 
   /**
+   * testTheTitlesForTheSearchEngines
+   * What is changed in the back office stays, unless it is asked to replace it.
+   *
+   * @return void
+   */
+  public function testTheTitlesForTheSearchEngines(): void
+  {
+    $this->install();
+
+    self::assertSame('Austral : administration et CMS open source pour Symfony', $this->client->request('GET', 'http://www.austral.test/fr')->filter('head title')->text());
+    self::assertStringEndsWith(' - Austral', $this->client->request('GET', 'http://www.austral.test/fr/questions-frequentes')->filter('head title')->text());
+    self::assertStringEndsWith('Symfony - Austral Docs', $this->client->request('GET', 'http://doc.austral.test/fr/4-0')->filter('head title')->text());
+
+    $url = $this->entityManager()->getRepository(UrlParameter::class)->findOneBy(['path' => 'questions-frequentes']) ?? self::fail();
+    $url->setSeoTitle('My questions');
+    $url->setSeoDescription('My answers.');
+    $this->entityManager()->flush();
+    $command = new CommandTester(self::getContainer()->get(SitesInstallCommand::class));
+    $command->execute([]);
+    $page = $this->client->request('GET', 'http://www.austral.test/fr/questions-frequentes');
+    self::assertSame('My questions - Austral', $page->filter('head title')->text());
+    self::assertSame('My answers.', $this->description($page));
+
+    $command->execute(['--seo' => true]);
+    self::assertStringContainsString('title, description of the page austral-faq (fr)', $command->getDisplay());
+    $page = $this->client->request('GET', 'http://www.austral.test/fr/questions-frequentes');
+    self::assertStringContainsString('Symfony', $page->filter('head title')->text());
+    self::assertStringStartsWith('Les réponses', $this->description($page));
+    $command->execute(['--seo' => true]);
+    self::assertStringContainsString('Nothing was changed.', $command->getDisplay());
+  }
+
+  /**
+   * testTheSocialImage
+   * The one of the site in the language of the page, unless the page has its own.
+   *
+   * @return void
+   */
+  public function testTheSocialImage(): void
+  {
+    new Filesystem()->dumpFile($this->directory.'/list-bundle/en/README.md', "# list-bundle\n\nThe lists.\n");
+    $this->install();
+
+    foreach ([
+      'http://www.austral.test/fr' => ['austral-fr', 'Austral'],
+      'http://www.austral.test/en' => ['austral-en', 'Austral'],
+      'http://doc.austral.test/fr' => ['documentation-fr', 'Austral Docs'],
+      'http://doc.austral.test/en/4-0/list-bundle' => ['documentation-en', 'Austral Docs'],
+    ] as $url => [$name, $site])
+    {
+      $page = $this->client->request('GET', $url);
+      $image = (string) $page->filter('meta[property="og:image"]')->attr('content');
+      self::assertStringStartsWith(\sprintf('http://%s/images/social/%s.png?v=', parse_url($url, \PHP_URL_HOST), $name), $image);
+      self::assertSame($image, $page->filter('meta[name="twitter:image"]')->attr('content'));
+      self::assertSame('summary_large_image', $page->filter('meta[name="twitter:card"]')->attr('content'));
+      self::assertSame($site, $page->filter('meta[property="og:site_name"]')->attr('content'));
+      $size = getimagesize(self::getContainer()->getParameter('kernel.project_dir').'/public'.parse_url($image, \PHP_URL_PATH)) ?: self::fail();
+      self::assertSame([$size[0], $size[1]], [(int) $page->filter('meta[property="og:image:width"]')->attr('content'), (int) $page->filter('meta[property="og:image:height"]')->attr('content')]);
+    }
+
+    $url = $this->entityManager()->getRepository(UrlParameter::class)->findOneBy(['path' => 'questions-frequentes']) ?? self::fail();
+    $file = $this->directory.'/my-image.png';
+    new Filesystem()->copy(self::getContainer()->getParameter('kernel.project_dir').'/public/images/social/austral-fr.png', $file);
+    $mapping = self::getContainer()->get(Mapping::class)->getFieldsMappingByFieldname($url->getClassnameForMapping(), FieldFileMapping::class, 'socialImage');
+    self::getContainer()->get(FileUploader::class)->uploadFile($mapping, $url, new UploadedFile($file, 'my-image.png', test: true));
+    $this->entityManager()->flush();
+    $page = $this->client->request('GET', 'http://www.austral.test/fr/questions-frequentes');
+    self::assertStringNotContainsString('images/social', (string) $page->filter('meta[property="og:image"]')->attr('content'));
+    self::assertCount(0, $page->filter('meta[property="og:image:width"]'));
+    // Its file is deleted with it
+    $this->entityManager()->remove($this->entityManager()->find(UrlParameter::class, $url->getId()) ?? self::fail());
+    $this->entityManager()->flush();
+  }
+
+  /**
+   * testTheTextsOfTheDocuments
+   * Every page has its title and its description in each language, all different, at the length that the search engines show.
+   *
+   * @return void
+   */
+  public function testTheTextsOfTheDocuments(): void
+  {
+    $files = [];
+    foreach (['fr', 'en'] as $language)
+    {
+      $texts = Yaml::parseFile(self::getContainer()->getParameter('kernel.project_dir').'/config/documentation/seo.'.$language.'.yaml');
+      foreach ($texts as $key => $values)
+      {
+        self::assertLessThanOrEqual(52, mb_strlen($values['title']), $language.' '.$key);
+        self::assertGreaterThanOrEqual(80, mb_strlen($values['description']), $language.' '.$key);
+        self::assertLessThanOrEqual(DocumentExcerpt::LENGTH, mb_strlen($values['description']), $language.' '.$key);
+      }
+      self::assertSame(array_column($texts, 'title'), array_values(array_unique(array_column($texts, 'title'))));
+      self::assertSame(array_column($texts, 'description'), array_values(array_unique(array_column($texts, 'description'))));
+      $files[] = array_keys($texts);
+    }
+    self::assertSame($files[0], $files[1]);
+  }
+
+  /**
    * testTheDescriptionOfADocument
-   * Its summary, then the start of its text.
+   * The one of the project, or its summary, then the start of its text.
    *
    * @return void
    */
@@ -208,16 +318,18 @@ final class SitesInstallCommandTest extends WebTestCase
   {
     $this->install();
 
-    $description = $this->description($this->client->request('GET', 'http://doc.austral.test/fr/4-0/list-bundle'));
-    self::assertStringStartsWith('Les listes : colonnes, boutons et pagination. The lists of the back office. And their columns', $description);
+    self::assertStringStartsWith("Afficher une liste Symfony à partir d'une requête Doctrine", $this->description($this->client->request('GET', 'http://doc.austral.test/fr/4-0/list-bundle')));
+
+    $description = $this->description($this->client->request('GET', 'http://doc.austral.test/fr/4-0/other-bundle'));
+    self::assertStringStartsWith('The lists of the back office. And their columns', $description);
     self::assertStringEndsWith('…', $description);
     self::assertLessThanOrEqual(DocumentExcerpt::LENGTH, mb_strlen($description));
 
-    $bundle = $this->entityManager()->getRepository(Bundle::class)->findOneBy(['keyname' => 'list-bundle']) ?? self::fail();
+    $bundle = $this->entityManager()->getRepository(Bundle::class)->findOneBy(['keyname' => 'other-bundle']) ?? self::fail();
     $bundle->setCurrentLanguage('fr');
     $bundle->setSummary('Every list.');
     $this->entityManager()->flush();
-    self::assertStringStartsWith('Every list. The lists of the back office.', $this->description($this->client->request('GET', 'http://doc.austral.test/fr/4-0/list-bundle')));
+    self::assertStringStartsWith('Every list. The lists of the back office.', $this->description($this->client->request('GET', 'http://doc.austral.test/fr/4-0/other-bundle')));
   }
 
   /**

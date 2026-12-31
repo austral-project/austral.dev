@@ -118,7 +118,8 @@ comparison, tiles, terminal, bundles, roadmap, faq, start.
 ## Shared by the two sites
 
 `app:sites:install` creates, from `config/website/sites.yaml`, what is then changed in the back office. Run it again at any time:
-what exists, or has a value, is not changed.
+what exists, or has a value, is not changed. `app:sites:install --seo` replaces the titles and the descriptions for the search
+engines by those of the file.
 
 | On the sites | In the back office |
 |--------------|--------------------|
@@ -131,8 +132,9 @@ what exists, or has a value, is not changed.
 | Title and introduction of the documentation | Title (H1) and summary of its pages |
 | Error page 404 | Page `error-404` of each site |
 
-A page without description in its URL has its summary as description, followed by the start of its text in the documentation
-(`App\Documentation\DocumentExcerpt`).
+The description of a page comes from its URL in the back office. Without it, a page of the documentation has the one of
+`config/documentation/seo.<language>.yaml`, or its summary followed by the start of its text (`App\Documentation\DocumentExcerpt`),
+and another page has its summary.
 
 A link to a page of the other site has the host of the environment (`App\Documentation\DocumentationLinkResolver`).
 
@@ -148,8 +150,14 @@ too, as those of the back button; an anchor is not another page. The script has 
 
 ## Languages
 
-The two sites are in French, the default language, and in English: `app.documentation.languages` (`config/services.yaml`). The
-header and the footer have a link to the same page in the other language (`App\Design\SiteLanguages`), when it exists.
+The two sites are in French and in English. The contents are written in French first: `app.documentation.languages`
+(`config/services.yaml`). The visitors get English by default, the first language of `app.site.languages`:
+
+- the address without language (`/`) goes to `/fr` when the browser prefers French, to `/en` otherwise
+  (`App\Controller\RootController`);
+- the search engines give the English page to a visitor of another language (`hreflang` `x-default`).
+
+The header and the footer have a link to the same page in the other language (`App\Design\SiteLanguages`), when it exists.
 
 - The content of each language has its files in `config/website/`. The files of the questions and of the items to come have the
   same rows in the same order: a question is one record, with a translation by language. The texts of `sites.yaml` are given
@@ -174,9 +182,19 @@ php bin/console austral:cache:rebuild
 ## Titles of the pages
 
 The title of a page ends with the name of its site, `- Austral` or `- Austral Docs`: the suffix of the titles in the SEO
-settings of the domain. `app:install` gives it to a site that has none, and keeps the one of the back office. On
-doc.austral.dev, a page also has the name of its bundle or of its guide (`App\Handler\WebsiteHandler`), unless a SEO title is
-given to its URL.
+settings of the domain. `app:install` gives it to a site that has none, and keeps the one of the back office. The titles of the
+pages of the sites are in `config/website/sites.yaml`.
+
+On doc.austral.dev, the title and the description of a page are in `config/documentation/seo.<language>.yaml`
+(`App\Documentation\DocumentSeo`), by file: `admin-bundle/droits`, `demarrer/installer`. `*/reference` is for the reference page of
+every bundle. A new page without its lines has its name and the one of its bundle or of its guide. What is given to its URL in
+the back office comes first. Keep a title under 52 characters, a description between 80 and 160, and each one different.
+
+## Sharing on social networks
+
+A page that has no social image in the back office has the one of its site, by language:
+`public/images/social/<keyname of the site>-<language>.png`, 1200 x 630 pixels (`App\Website\SocialImage`). The title and the
+description are those of the search engines, unless others are given to its URL.
 
 ## Status of the bundles
 

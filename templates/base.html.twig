@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <twig:Austral:SeoHead />
+    <meta property="og:site_name" content="{% block site_name %}Austral{% endblock %}">
+    {% if socialImage is defined and socialImage %}
+    <meta property="og:image:width" content="{{ socialImage.width }}">
+    <meta property="og:image:height" content="{{ socialImage.height }}">
+    {% endif %}
     {{ include('design/audience.html.twig') }}
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}{% endblock %}

@@ -1,6 +1,7 @@
 austral_seo:
-    # Languages of each site, in the path: /fr/..., /en/... (config/routes.yaml)
-    languages: [ fr, en ]
+    # Languages of each site, in the path: /fr/..., /en/... (config/routes.yaml). The first one is given to the search engines for
+    # the visitors of another language (hreflang x-default)
+    languages: '%app.site.languages%'
 
     # defaults:
     #     index: true
