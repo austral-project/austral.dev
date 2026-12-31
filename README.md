@@ -136,6 +136,16 @@ A page without description in its URL has its summary as description, followed b
 
 A link to a page of the other site has the host of the environment (`App\Documentation\DocumentationLinkResolver`).
 
+## Audience
+
+The visits are counted by [Plausible](https://plausible.io), without cookie, only with `PLAUSIBLE_KEY`: the key of its script, `pa-...`
+in `https://plausible.io/js/pa-....js`. It is empty in the repository, and the pages then have no script. Set it on the production
+only, in `.env.local` or `.env.docker.local`.
+
+`templates/design/audience.html.twig` is in every page of the two sites. The pages loaded in AJAX by the design system are counted
+too, as those of the back button; an anchor is not another page. The script has the nonce of the Content Security Policy, and
+`connect-src` allows `https://plausible.io` (`config/packages/austral_http.yaml`).
+
 ## Languages
 
 The two sites are in French, the default language, and in English: `app.documentation.languages` (`config/services.yaml`). The

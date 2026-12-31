@@ -44,7 +44,11 @@ export default function motion()
       [hero, reveal, conversation, compare, footer].forEach((start) => start());
       ScrollTrigger.refresh();
       // The steps have changed the height of the page: back to the section of the address
-      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+      const id = window.location.hash.slice(1);
+      if (id !== "")
+      {
+        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+      }
     });
   }
 
