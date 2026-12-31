@@ -20,7 +20,7 @@
           cherchez dans la documentation font partie de l'adresse de la page, donc de ces journaux.</p><p>Quand une page échoue,
           les mêmes informations sont gardées avec l'erreur, le temps de la corriger, puis 90 jours.</p><p>Ces données servent
           seulement à faire fonctionner les sites et à les protéger. C'est notre intérêt légitime. Les
-          journaux sont gardés le temps utile à cette protection, puis effacés.</p>
+          journaux sont gardés six mois au plus, puis effacés.</p>
       - title: Ce qui reste dans votre navigateur
         text: >-
           <p>Si vous choisissez le thème clair ou sombre, votre navigateur s'en souvient. Ce choix ne nous est pas envoyé.</p>
