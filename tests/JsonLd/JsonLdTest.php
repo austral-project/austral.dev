@@ -174,7 +174,7 @@ final class JsonLdTest extends WebTestCase
     // The button of each question has its name, the search says the number of questions found
     self::assertSame($page->filter('main h3')->each(static fn (Crawler $title): string => $title->text()), $page->filter('main button[aria-expanded]')->extract(['aria-label']));
     $status = $page->filter('[data-faq-status]');
-    self::assertSame(['status', ''], [$status->attr('role'), $status->text()]);
+    self::assertSame(['polite', ''], [$status->attr('aria-live'), $status->text()]);
     self::assertStringContainsString('%count%', (string) $status->attr('data-text'));
     // Without category: at the end
     self::assertSame('First. Second', trim(str_replace('alert(1)', '', $entities[0]['acceptedAnswer']['text'])));

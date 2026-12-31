@@ -5,6 +5,6 @@
   <li><twig:Austral:Button href="{{ network.url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ network.name }}"/></li>
 {% endfor %}
 {% for language, url in site_languages() %}
-  {# Its code, to stay short in a header, and its name for a screen reader #}
-  <li><twig:Austral:Button href="{{ url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ language|upper }}" aria-label="{{ {fr: 'Français (FR)', en: 'English (EN)'}[language] ?? language|upper }}" lang="{{ language }}" hreflang="{{ language }}"/></li>
+  {# Its code, to stay short in a header, then its name for a screen reader: the name of a link starts with the text shown #}
+  <li><twig:Austral:Button href="{{ url }}" theme="link" size="sm" isInternal="{{ false }}" entitled="{{ language|upper }}" aria-label="{{ {fr: 'FR, Français', en: 'EN, English'}[language] ?? language|upper }}" lang="{{ language }}" hreflang="{{ language }}"/></li>
 {% endfor %}

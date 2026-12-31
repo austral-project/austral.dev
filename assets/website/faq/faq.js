@@ -7,6 +7,8 @@
  * file that was distributed with this source code.
  */
 
+import say from "../../design/status/status.js";
+
 /**
  * words
  *
@@ -49,7 +51,7 @@ export default function faq()
       });
       section.classList.toggle("is-searched", searched.length > 0);
       empty.textContent = count === 0 ? empty.dataset.text : "";
-      status.textContent = searched.length > 0 && count > 0 ? status.dataset.text.replace("%count%", count) : "";
+      say(status, searched.length > 0 && count > 0 ? status.dataset.text.replace("%count%", count) : empty.textContent);
     });
   });
 }

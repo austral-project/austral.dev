@@ -12,16 +12,28 @@ const KEY = "austral-theme";
 /**
  * theme
  * The button of the header changes the theme, light or dark, and the browser keeps it. Without choice (class "auto"), the
- * design system follows the system. The first theme is set by templates/design/theme.html.twig.
+ * design system follows the system. The first theme is set by templates/design/theme.html.twig. The button is pressed in the
+ * dark theme: the screen readers say it.
  *
  * @return {void}
  */
 export default function theme()
 {
-  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-    const { classList } = document.body;
+  const button = document.querySelector("[data-theme-toggle]");
+  const { classList } = document.body;
+  const press = () => button?.setAttribute("aria-pressed", String(classList.contains("dark")));
+  press();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+    if (classList.contains("auto"))
+    {
+      classList.toggle("dark", matches);
+      press();
+    }
+  });
+  button?.addEventListener("click", () => {
     classList.remove("auto");
     classList.toggle("dark");
+    press();
     try
     {
       localStorage.setItem(KEY, classList.contains("dark") ? "dark" : "light");

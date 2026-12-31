@@ -9,6 +9,7 @@
 
 import { DomEventManager } from "@austral/design";
 import { refresh } from "../../design/navigation/navigation.js";
+import say from "../../design/status/status.js";
 
 const DELAY = 150;
 
@@ -52,14 +53,14 @@ export default function search()
       results.scrollTop = 0;
       refresh(results);
       const count = results.querySelectorAll("a").length;
-      status.textContent = count > 0 ? status.dataset.text.replace("%count%", count) : results.querySelector(".results-empty")?.textContent ?? "";
+      say(status, count > 0 ? status.dataset.text.replace("%count%", count) : results.querySelector(".results-empty")?.textContent ?? "");
     }
     catch (error)
     {
       if (!signal.aborted)
       {
         results.textContent = results.dataset.searchError;
-        status.textContent = results.dataset.searchError;
+        say(status, results.dataset.searchError);
       }
     }
   };

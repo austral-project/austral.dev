@@ -21,6 +21,7 @@ namespace App\Documentation;
  * - the anchor of each title is unique in the page;
  * - the headers of the tables have a scope, the one of their column by default, and the first cell of a row is its header:
  *   Markdown has headers of columns only;
+ * - the tables and the extracts of code are named by the title above them, after their own name: "Table Use";
  * - the "%" are not the ones of a variable of the site: the documentation explains them (%site.name%).
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
@@ -46,6 +47,11 @@ final readonly class DocumentationContent
    * First cell of a row, unless it is empty.
    */
   private const string ROW_HEADER_PATTERN = '~(<tr(?:\s[^>]*)?>\s*)<td((?:\s[^>]*)?)>(?!\s*</td>)(.*?)</td>~is';
+
+  /**
+   * A title (its anchor), or the start of a table or of an extract of code, up to its name: templates/content-block/documentation.
+   */
+  private const string NAME_PATTERN = '~<div (?=[^>]*\bdocumentation-title\b)[^>]*\bid="([^"]*)"|<(?:div class="documentation-table|pre)\b[^>]*(?=\saria-label=)~';
 
   /**
    * DocumentationContent constructor
@@ -77,6 +83,16 @@ final readonly class DocumentationContent
     }, $html) ?? $html;
     $html = preg_replace(self::ROW_HEADER_PATTERN, '$1<th scope="row"$2>$3</th>', $html) ?? $html;
     $html = preg_replace([self::EMPTY_HEADER_PATTERN, self::HEADER_PATTERN], ['<td></td>', '<th scope="col"'], $html) ?? $html;
+    $title = null;
+    $html = preg_replace_callback(self::NAME_PATTERN, static function (array $matches) use ($anchors, &$title): string {
+      $title = $matches[1] ?? $title;
+      if (isset($matches[1]) || null === $title)
+      {
+        return $matches[0];
+      }
+
+      return \sprintf('%1$s id="%2$s" aria-labelledby="%2$s %3$s"', $matches[0], $anchors->unique('extract'), $title);
+    }, $html) ?? $html;
 
     return new self(str_replace('%', '&#37;', $html), $titles);
   }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f480f33f06fd9f50d703ff7f4dbdf87e",
+    "content-hash": "0137d03428f51c81ac69aface1400519",
     "packages": [
         {
             "name": "adbario/php-dot-notation",
@@ -636,12 +636,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/design-bundle.git",
-                "reference": "9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a"
+                "reference": "01dbab2bc39c62142d26f6e5a6949ed9b7990d5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a",
-                "reference": "9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a",
+                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/01dbab2bc39c62142d26f6e5a6949ed9b7990d5f",
+                "reference": "01dbab2bc39c62142d26f6e5a6949ed9b7990d5f",
                 "shasum": ""
             },
             "require": {
@@ -709,8 +709,8 @@
                 "issues": "https://github.com/austral-project/design-bundle/issues",
                 "source": "https://github.com/austral-project/design-bundle/tree/4.x"
             },
-            "time": "2026-12-31T08:08:19+00:00",
-            "published-time": "2026-12-31T08:08:25+00:00"
+            "time": "2026-12-31T12:42:55+00:00",
+            "published-time": "2026-12-31T12:43:04+00:00"
         },
         {
             "name": "austral/domain-bundle",
@@ -4360,16 +4360,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.13.1",
+            "version": "2.13.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "7ea1aebc15cdaf5323cdf9986f4567880ee2946a"
+                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/7ea1aebc15cdaf5323cdf9986f4567880ee2946a",
-                "reference": "7ea1aebc15cdaf5323cdf9986f4567880ee2946a",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
+                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
                 "shasum": ""
             },
             "require": {
@@ -4459,8 +4459,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T21:14:48+00:00",
-            "published-time": "2026-12-30T21:23:33+00:00"
+            "time": "2026-12-31T11:53:51+00:00",
+            "published-time": "2026-12-31T12:02:37+00:00"
         },
         {
             "name": "league/config",

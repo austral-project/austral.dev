@@ -18,9 +18,9 @@
           {% endfor %}
         </ul>
       </nav>
-      {# Number of questions found, for the screen readers; without question, the text below is said #}
-      <p class="visually-hidden" role="status" data-faq-status data-text="{{ 'website.faq.count'|trans({}, 'austral') }}"></p>
-      <p class="faq-empty" role="status" data-faq-empty data-text="{{ 'website.faq.empty'|trans({}, 'austral') }}"></p>
+      {# Number of questions found, or the text below without question, for the screen readers (assets/design/status/status.js) #}
+      <div class="visually-hidden" aria-live="polite" data-faq-status data-text="{{ 'website.faq.count'|trans({}, 'austral') }}"></div>
+      <p class="faq-empty" data-faq-empty data-text="{{ 'website.faq.empty'|trans({}, 'austral') }}"></p>
     </div>
   {% endif %}
   {% for group in groups %}

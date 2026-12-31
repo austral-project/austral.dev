@@ -57,7 +57,7 @@ errors:
 documentation:
   skip: Aller au contenu
   menu: { entitled: Menu, guides: Guides }
-  theme: Changer de thème, clair ou sombre
+  theme: Thème sombre
   breadcrumb: Fil d'Ariane
   repository: Voir sur GitHub
   summary: Sur cette page
@@ -115,7 +115,7 @@ website:
     count: "Questions trouvées : %count%"
     empty: Aucune question ne contient ces mots. Essayez un seul mot, ou cherchez dans la documentation.
     documentation: Voir dans la documentation
-  compare: Afficher plus ou moins la seconde capture
+  compare: { entitled: Comparer les deux captures, value: "Première capture : %first% %, seconde capture : %second% %" }
   error: { homepage: Retour à l'accueil, documentation: Lire la documentation }
   guides: { read: Lire le guide }
   sitemap: { homepage: Accueil, pages: Pages du site, sites: Autres sites }

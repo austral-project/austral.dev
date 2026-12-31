@@ -231,7 +231,7 @@
       - { title: Websites and portals, scene: page, text: "Pages made of blocks, on one or several domains.", color: green }
 
 - component: site-feature
-  anchor: content
+  anchor: contents
   values:
     menu: Public site
     title: Pages are built with your blocks

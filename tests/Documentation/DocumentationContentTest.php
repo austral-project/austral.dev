@@ -44,6 +44,18 @@ final class DocumentationContentTest extends TestCase
   }
 
   /**
+   * testATitleNeverHasTheIdOfAPartOfTheLayout
+   *
+   * @return void
+   */
+  public function testATitleNeverHasTheIdOfAPartOfTheLayout(): void
+  {
+    $anchors = new Anchors();
+
+    self::assertSame(['content-1', 'content-2', 'menu-1', 'search-1', 'use'], array_map($anchors->unique(...), ['content', 'content', 'menu', 'search', 'use']));
+  }
+
+  /**
    * testTheHeadersOfTheTablesHaveAScope
    *
    * @return void
@@ -66,6 +78,25 @@ final class DocumentationContentTest extends TestCase
     $content = DocumentationContent::fromHtml("<table><thead><tr><th></th><th>PHP</th></tr></thead><tbody><tr><td><code>a</code></td><td>b</td></tr>\n<tr>\n<td class=\"name\">c</td><td></td></tr><tr><td></td><td>d</td></tr></tbody></table>");
 
     self::assertSame("<table><thead><tr><td></td><th scope=\"col\">PHP</th></tr></thead><tbody><tr><th scope=\"row\"><code>a</code></th><td>b</td></tr>\n<tr>\n<th scope=\"row\" class=\"name\">c</th><td></td></tr><tr><td></td><td>d</td></tr></tbody></table>", $content->html);
+  }
+
+  /**
+   * testTheTablesAndTheExtractsOfCodeHaveTheNameOfTheirTitle
+   * Those above the first title keep their own name only.
+   *
+   * @return void
+   */
+  public function testTheTablesAndTheExtractsOfCodeHaveTheNameOfTheirTitle(): void
+  {
+    $table = '<div class="documentation-table text-area" role="group" aria-label="Table"><table></table></div>';
+    $code = '<pre tabindex="0" role="group" aria-label="Code"><code>&lt;pre aria-label="a"&gt;</code></pre>';
+    $content = DocumentationContent::fromHtml($code.$this->title('h2', 'Use').$table.$code.$this->title('h3', 'Use').$table);
+
+    self::assertStringStartsWith($code, $content->html);
+    self::assertSame(3, preg_match_all('~ id="([^"]+)" aria-labelledby="\1 ([^"]+)" aria-label="(Table|Code)"~', $content->html, $matches));
+    self::assertSame(['extract', 'extract-1', 'extract-2'], $matches[1]);
+    self::assertSame(['use', 'use', 'use-1'], $matches[2]);
+    self::assertSame(['Table', 'Code', 'Table'], $matches[3]);
   }
 
   /**

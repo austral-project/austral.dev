@@ -230,7 +230,7 @@ final class DocumentationSearchControllerTest extends WebTestCase
     self::assertSame(array_fill(0, 2, [$label, $label, $label]), $page->filter('input[name="q"]')->extract(['placeholder', 'aria-label', 'title']));
 
     $status = $page->filter('[data-search-status]');
-    self::assertSame(['status', ''], [$status->attr('role'), $status->text()]);
+    self::assertSame(['polite', ''], [$status->attr('aria-live'), $status->text()]);
     self::assertStringContainsString('%count%', (string) $status->attr('data-text'));
     self::assertCount(1, $page->filter('[data-search-results]:not([aria-live])'));
   }

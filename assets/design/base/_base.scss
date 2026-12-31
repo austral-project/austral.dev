@@ -101,9 +101,19 @@ main:focus {
   --button-min-width: auto;
 }
 
-// On a small screen, or with more space between the letters, the text of a link goes to the next line (the margin of the links
-// of a section is negative)
+// On a small screen, or with more space between the letters, the text of a button goes to the next line, the one of a link too (the
+// margin of the links of a section is negative)
 @media (max-width: 40rem) {
+  main .button:not(.hide-entitled) {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--button-height);
+
+    .entitled {
+      text-wrap: wrap;
+    }
+  }
+
   main .button.theme-link,
   .site-footer .button.theme-link {
     max-width: calc(100% + 0.5rem);

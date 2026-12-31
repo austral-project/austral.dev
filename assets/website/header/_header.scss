@@ -55,8 +55,8 @@
   display: none;
 }
 
-// The whole menu on a small computer: closer links
-@media (max-width: 90rem) {
+// The whole menu on a small computer: closer links. With the usual space, it needs 153 rem in French
+@media (max-width: 100rem) {
   .site-header,
   .site-menu {
     gap: 2rem;

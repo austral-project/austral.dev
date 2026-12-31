@@ -90,4 +90,10 @@
     gap: 0.4rem;
     padding: 0 1.2rem;
   }
+
+  // With more space between the letters, the name is on two lines
+  .header-logo {
+    line-height: 1.1;
+    white-space: normal;
+  }
 }

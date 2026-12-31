@@ -20,7 +20,7 @@
   <a class="skip-link" href="#content">{{ 'documentation.skip'|trans({}, 'austral') }}</a>
   {{ include('documentation/header/header.html.twig') }}
   <div class="layout">
-    <aside class="layout-menu" id="menu" data-menu>
+    <aside class="layout-menu" id="menu" aria-label="{{ 'documentation.menu.entitled'|trans({}, 'austral') }}" data-menu>
       {{ include('documentation/links/links.html.twig') }}
       {{ documentation_menu(currentPage ?? null) }}
     </aside>
@@ -31,7 +31,7 @@
       {# A person connected to the back office edits the page here. In the part replaced by ReloadTrigger: it follows the page #}
       <twig:Austral:QuickEdit/>
     </main>
-    <aside class="layout-summary">
+    <aside class="layout-summary" aria-label="{{ 'documentation.summary'|trans({}, 'austral') }}">
       {% block summary %}{% endblock %}
     </aside>
   </div>

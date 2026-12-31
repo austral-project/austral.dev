@@ -19,16 +19,16 @@ use Symfony\Component\String\UnicodeString;
  * Anchors.
  *
  * The anchors of the titles of one page, the ones of GitHub: the links between the Markdown files work on the site too.
- * A title already used in the page gets "-1", "-2"...
+ * A title already used in the page, or that is the id of a part of the layout, gets "-1", "-2"...
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
 final class Anchors
 {
   /**
-   * @var array<string, int> number of uses by anchor
+   * @var array<string, int> number of uses by anchor, first those of templates/documentation/layout.html.twig
    */
-  private array $uses = [];
+  private array $uses = ['content' => 1, 'menu' => 1, 'search' => 1];
 
   /**
    * fromTitle

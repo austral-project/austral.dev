@@ -57,7 +57,7 @@ errors:
 documentation:
   skip: Skip to the content
   menu: { entitled: Menu, guides: Guides }
-  theme: Change the theme, light or dark
+  theme: Dark theme
   breadcrumb: Breadcrumb
   repository: View on GitHub
   summary: On this page
@@ -115,7 +115,7 @@ website:
     count: "Questions found: %count%"
     empty: No question has these words. Try one word, or search the documentation.
     documentation: Read in the documentation
-  compare: Show more or less of the second capture
+  compare: { entitled: Compare the two captures, value: "First capture: %first%%, second capture: %second%%" }
   error: { homepage: Back to the homepage, documentation: Read the documentation }
   guides: { read: Read the guide }
   sitemap: { homepage: Homepage, pages: Pages of the site, sites: Other sites }

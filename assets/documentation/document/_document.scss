@@ -87,6 +87,8 @@
 }
 
 .documentation-table {
+  // The hidden texts of its cells stay in it
+  position: relative;
   margin: 0 0 2.4rem;
   overflow-x: auto;
 
