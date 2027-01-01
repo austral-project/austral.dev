@@ -31,11 +31,11 @@ final class InstallComponentsCommand
   {
     $this->component('section', 'Section', 'container', [], true);
     $this->component('intro', 'Introduction', 'text', [
-      ['title', 'Titre', 'title', ['tags' => ['h2', 'h3']]],
-      ['text', 'Texte', 'wysiwyg', []],
-      ['link', 'Bouton', 'button', []],
+      ['title', 'Title', 'title', ['tags' => ['h2', 'h3']]],
+      ['text', 'Text', 'wysiwyg', []],
+      ['link', 'Button', 'button', []],
     ]);
-    $this->component('columns', 'Deux colonnes', 'layout', [
+    $this->component('columns', 'Two columns', 'layout', [
       ['left', 'Left column', 'group', ['slot' => true]],
       ['right', 'Right column', 'group', ['slot' => true]],
     ]);

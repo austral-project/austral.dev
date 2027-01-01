@@ -19,7 +19,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class SearchController extends AbstractController
 {
-  #[Route('/recherche', name: 'app_search', methods: ['GET'])]
+  #[Route('/search', name: 'app_search', methods: ['GET'])]
   public function __invoke(Request $request, ElasticSearch $elasticSearch): Response
   {
     $query = trim($request->query->getString('q'));
@@ -44,8 +44,8 @@ final class SearchController extends AbstractController
 
 ```twig
 <form action="{{ path('app_search') }}">
-  <input type="search" name="q" value="{{ query }}" aria-label="Rechercher">
-  <button>Rechercher</button>
+  <input type="search" name="q" value="{{ query }}" aria-label="Search">
+  <button>Search</button>
 </form>
 
 {% if error %}

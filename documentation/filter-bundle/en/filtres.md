@@ -43,7 +43,7 @@ new TextFilter('category_name', ['property_path' => 'category.name'])
 With `format`, you choose the text shown:
 
 ```php
-new NumberFilter('servings', ['format' => fn (int|float $value): string => "$value personnes"])
+new NumberFilter('servings', ['format' => fn (int|float $value): string => "$value servings"])
 ```
 
 ## SearchFilter

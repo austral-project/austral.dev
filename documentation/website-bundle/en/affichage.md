@@ -118,7 +118,7 @@ The other shortcuts are those of the [handler of http-bundle](../../http-bundle/
 ```php
 protected function pageAfter(): void
 {
-  if ('ancienne' === $this->page?->getKeyname())
+  if ('old-page' === $this->page?->getKeyname())
   {
     $this->setRedirectUrl('/recipes')->setRedirectStatus(302);
   }
@@ -174,7 +174,7 @@ Without `_austral_page`, no page is looked for. The template that has the name o
 ```yaml
 # config/routes.yaml
 app_search:
-    path: /recherche
+    path: /search
     controller: Austral\WebsiteBundle\Controller\WebsiteController::page
     defaults:
         _austral_http_event: Austral\WebsiteBundle\Event\WebsiteHttpEvent

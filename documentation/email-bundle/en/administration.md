@@ -54,7 +54,7 @@ final class EmailPreviewListener
     if ('recipe-published' === $event->getTemplate()->getKeyname())
     {
       $event->addVars(['name' => 'Jane', 'object.title' => 'Apple pie'])
-        ->addHtmlVars(['ingredients' => '<ul><li>3 pommes</li></ul>']);
+        ->addHtmlVars(['ingredients' => '<ul><li>3 apples</li></ul>']);
     }
   }
 }

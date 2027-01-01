@@ -114,7 +114,7 @@ pages:
       plural: Recipes
 fields:
   title:
-    entitled: Titre
+    entitled: Title
   content:
     entitled: Method
   servings:

@@ -117,7 +117,7 @@ As for any Symfony bundle, a file of `templates/bundles/AustralAdminBundle/` rep
 {% extends '@!AustralAdmin/dashboard.html.twig' %}
 
 {% block content %}
-  <p>Bienvenue !</p>
+  <p>Welcome!</p>
   {{ parent() }}
 {% endblock %}
 ```

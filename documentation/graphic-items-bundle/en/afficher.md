@@ -36,7 +36,7 @@ An SVG is written in the page:
 An icon of the back office that is not an SVG becomes an image:
 
 ```html
-<img src="/graphic-items/icons/custom/photo.svg" alt="Texte" class="graphic-item category-custom">
+<img src="/graphic-items/icons/custom/photo.svg" alt="Text" class="graphic-item category-custom">
 ```
 
 The address always ends with `.svg`, even for a PNG: the type sent to the browser is the right one.

@@ -156,7 +156,7 @@ For another site, the form of the back office checks the host:
 ```yaml
 austral_seo:
     redirection:
-        allowed_domains: ['www.exemple.fr']
+        allowed_domains: ['www.example.com']
 ```
 
 In PHP, this list is not checked. Use the constraint `Austral\SeoBundle\Validator\AllowedDomain` on your own forms.

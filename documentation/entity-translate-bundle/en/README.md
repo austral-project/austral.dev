@@ -207,7 +207,7 @@ $page = $this->pages->create();
 $page->setIsPublished(true);
 
 $page->setCurrentLanguage('fr');
-$page->title = 'Hello';
+$page->title = 'Bonjour';
 
 $this->pages->update($page);
 ```

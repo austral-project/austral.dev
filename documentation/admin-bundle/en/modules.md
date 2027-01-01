@@ -21,7 +21,7 @@ A container with a single child visible to the user redirects to it.
 austral_admin:
     modules:
         cooking:
-            name:           Cuisine
+            name:           Cooking
             picto:          austral-picto/book
             navigation:     { position: 10 }
             children:
@@ -94,7 +94,7 @@ recipes:
 # translations/austral.en.yaml
 pages:
   names:
-    cooking: { singular: Cuisine, plural: Cuisine }
+    cooking: { singular: Cooking, plural: Cooking }
     cookingRecipes: { singular: Recipe, plural: Recipes }
 ```
 

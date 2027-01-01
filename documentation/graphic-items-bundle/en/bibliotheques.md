@@ -143,7 +143,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AutoconfigureTag('austral.graphic_items.picto_source', ['priority' => 50])]
 final class LevelPictoSource implements PictoSourceInterface
 {
-  private const array LEVELS = ['easy' => 'Facile', 'hard' => 'Difficile'];
+  private const array LEVELS = ['easy' => 'Easy', 'hard' => 'Hard'];
 
   public function __construct(
     #[Autowire('%kernel.project_dir%/assets/levels')]
@@ -178,7 +178,7 @@ final class LevelPictoSource implements PictoSourceInterface
 
   public function groups(): array
   {
-    return [new PictoGroup('level', 'Niveaux', false, $this->all())];
+    return [new PictoGroup('level', 'Levels', false, $this->all())];
   }
 }
 ```

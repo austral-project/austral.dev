@@ -109,8 +109,8 @@ austral_http:
 When a request has the type `application/json` and contains an object, its values can be read like those of a form:
 
 ```php
-// corps : {"email": "a@exemple.fr"}
-$request->request->get('email');   // a@exemple.fr
+// body: {"email": "a@example.com"}
+$request->request->get('email');   // a@example.com
 ```
 
 A list, a simple value or an invalid JSON are ignored, without an error.

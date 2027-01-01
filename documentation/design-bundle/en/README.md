@@ -90,7 +90,7 @@ This example is for the public site. It assumes that the files are already [buil
 {% block body %}
   <twig:Austral:Headband title="{{ recipe.title }}" subTitle="Recipe" backUrl="{{ path('app_recipe_list') }}">
     <twig:block name="actions">
-      <twig:Austral:Button entitled="Modifier" href="{{ path('app_recipe_edit', {id: recipe.id}) }}"/>
+      <twig:Austral:Button entitled="Edit" href="{{ path('app_recipe_edit', {id: recipe.id}) }}"/>
     </twig:block>
   </twig:Austral:Headband>
 

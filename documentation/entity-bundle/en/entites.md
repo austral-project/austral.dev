@@ -68,13 +68,13 @@ For an entity `App\Entity\BlogPost`:
 
 `getSluggerClassname()` is not the slug of the mapping, which is `blog-post`.
 
-`keynameGenerator()` turns a text into a key: `Mon Été Au Soleil` becomes `mon-ete-au-soleil`.
+`keynameGenerator()` turns a text into a key: `Café By The Sea` becomes `cafe-by-the-sea`.
 
 ## Read and write a field by its name
 
 ```php
 $article->getValueByFieldname('title');
-$article->setValueByFieldname('title', 'Nouveau titre');
+$article->setValueByFieldname('title', 'New title');
 ```
 
 These methods follow the rules of the PropertyAccess component of Symfony (getters, setters, public properties). **A field that cannot be accessed triggers no error**: reading returns `null`, writing does nothing. So check the name of the field if a value seems to be ignored.
@@ -82,7 +82,7 @@ These methods follow the rules of the PropertyAccess component of Symfony (gette
 ### `hydrate()`
 
 ```php
-$article->hydrate(['title' => 'Titre', 'isPublished' => true]);
+$article->hydrate(['title' => 'Title', 'isPublished' => true]);
 ```
 
 `hydrate()` writes **directly in the properties**, without going through the setters. The keys that are not properties are ignored. Use it only for data that you control: never give it the content of an HTTP request, because every property can be changed, `id` included.
@@ -97,7 +97,7 @@ use Austral\EntityBundle\PropertyAccess\FieldAccessor;
 FieldAccessor::isReadable(Article::class, 'title'); // a class is enough
 FieldAccessor::isWritable($article, 'title');
 FieldAccessor::getValue($article, 'title');
-FieldAccessor::setValue($article, 'title', 'Titre');
+FieldAccessor::setValue($article, 'title', 'Title');
 ```
 
 Unlike the methods of the entity, `getValue()` and `setValue()` throw an exception when the field cannot be accessed.

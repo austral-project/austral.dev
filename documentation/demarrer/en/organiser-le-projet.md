@@ -141,7 +141,7 @@ final class RecipeAdminTest extends WebTestCase
   {
     $this->client->loginUser($this->root(), 'austral_admin');
     $this->client->request('GET', '/austral-admin/recipe/new');
-    $title = 'Tarte '.uniqid();
+    $title = 'Pie '.uniqid();
     $this->client->submitForm('_save', ['form[title]' => $title, 'form[servings]' => 6]);
 
     self::assertResponseRedirects();

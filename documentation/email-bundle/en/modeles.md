@@ -32,7 +32,7 @@ The keynames that start with `system-` are reserved for the [system emails](emai
 A variable is written `%name%` in the subject, the addresses and the content. Its name contains letters without accents, digits, `_`, `.` and `-`, and starts with a letter, a digit or `_`.
 
 ```
-Destinataire : %email%
+Recipient:      %email%
 Subject:        Your recipe %title% is online
 Content:        Hello %name%, …
 ```

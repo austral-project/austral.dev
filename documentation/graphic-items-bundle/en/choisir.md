@@ -70,7 +70,7 @@ security:
     firewalls:
         austral_admin:
             pattern: ^%austral_admin.path%
-            # ... rien ne change
+            # ... nothing changes
 
         austral_graphic_items:
             pattern: ^/graphic-items/libraries/

@@ -125,16 +125,16 @@ Three steps: the **description** (`ListMapper`), the **items** (your entities or
 # translations/recipe.en.yaml
 fields:
   title:
-    entitled: Titre
+    entitled: Title
   level:
     entitled: Difficulty
   updatedAt:
     entitled: Updated on
 level:
-  easy: Facile
-  hard: Difficile
+  easy: Easy
+  hard: Hard
 actions:
-  show: Voir
+  show: View
 list:
   empty: No recipe.
   actions: Actions

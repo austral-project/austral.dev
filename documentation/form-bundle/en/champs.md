@@ -134,7 +134,7 @@ The property then contains a list of texts. Any value is accepted: add your cons
 ```php
 Field\SelectField::create('city', [], [
   'dynamic_choices' => fn (mixed $data): array => $this->cities($data instanceof Address ? $data->getCountry() : ($data['country'] ?? null)),
-  'select_options' => ['source' => ['url' => '/villes?pays={value}', 'from' => 'country']],
+  'select_options' => ['source' => ['url' => '/cities?country={value}', 'from' => 'country']],
 ]);
 ```
 

@@ -37,7 +37,7 @@ The components escape the texts, except a few properties that accept HTML:
 > The automatic escaping of Twig does not protect these properties. A title typed by a visitor can contain a script.
 
 ```twig
-{# Dangereux #}
+{# Dangerous #}
 <twig:Austral:Title value="{{ recipe.title }}"/>
 
 {# Safe #}
@@ -71,7 +71,7 @@ The components escape the texts, except a few properties that accept HTML:
 **Name the buttons without text.** Always give `entitled`, even with `hideEntitled`: it is the name read by screen readers.
 
 ```twig
-<twig:Austral:Button entitled="Modifier" hideEntitled="{{ true }}" href="{{ url }}">
+<twig:Austral:Button entitled="Edit" hideEntitled="{{ true }}" href="{{ url }}">
   <twig:block name="picto"><twig:Austral:Picto name="austral-picto/edit"/></twig:block>
 </twig:Austral:Button>
 ```

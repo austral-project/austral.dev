@@ -49,9 +49,9 @@ Three steps:
 
 > - The source file is **moved**, not copied. Work on a copy if you need to keep it.
 > - `test: true` is necessary when the file does not come from a web form.
-> - **Nothing is checked**: neither the size, nor the type, nor the SVG files. First validate any file that comes from a visitor.
+> - **Neither the size, nor the type, nor the SVG files are checked.** Only an image with too many pixels is refused (`max_pixels`, 40 million by default). First validate any file that comes from a visitor.
 
-`uploadFile()` deletes the old file of the field right away, before the entity is saved.
+`uploadFile()` changes the field at once, but the old file is only deleted once the entity is saved. If the saving fails, the old file stays and the new one is removed at the end of the request or of the command.
 
 From a Symfony form, pass `uploadFile()` the file received, without `new UploadedFile()`:
 

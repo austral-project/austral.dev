@@ -212,7 +212,7 @@ austral_http:
     content_security_policy:
         shop:
             directives:
-                img-src: ["'self'", 'https://cdn.exemple.fr']
+                img-src: ["'self'", 'https://cdn.example.com']
     compression_gzip:
         shop: false
 ```

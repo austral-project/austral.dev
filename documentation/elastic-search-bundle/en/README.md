@@ -137,7 +137,7 @@ That is all: an article created, changed or deleted afterwards is updated in the
 ## Place in Austral
 
 ```
-contracts  ←  tools-bundle, entity-bundle  ←  elastic-search-bundle  ←  seo-bundle (facultatif)
+contracts  ←  tools-bundle, entity-bundle  ←  elastic-search-bundle  ←  seo-bundle (optional)
 ```
 
 With seo-bundle, an entity that has addresses is saved once per public address. See [With seo-bundle](indexer.md#with-seo-bundle).

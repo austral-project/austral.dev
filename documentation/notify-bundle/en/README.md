@@ -168,5 +168,5 @@ final class RecipePublisher
 ## Place in Austral
 
 ```
-http-bundle, tools-bundle  ←  notify-bundle  →  email-bundle, admin-bundle (facultatifs)
+http-bundle, tools-bundle  ←  notify-bundle  →  email-bundle, admin-bundle (optional)
 ```

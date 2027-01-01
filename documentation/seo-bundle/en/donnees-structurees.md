@@ -20,7 +20,7 @@ use Austral\SeoBundle\Attribute\JsonLd;
 #[JsonLd('Recipe', [
   'description' => '%object.intro%',
   'datePublished' => '%object.created%',
-  'recipeYield' => '%object.servings% personnes',
+  'recipeYield' => '%object.servings% servings',
   'recipeInstructions' => '%object.steps%',
   'recipeInstructions.text' => '%item.text%',
 ])]
@@ -38,10 +38,10 @@ Result, on `/desserts/apple-pie`:
     "name": "Apple pie",
     "description": "A simple pie.",
     "datePublished": "2026-12-24T16:59:39+00:00",
-    "recipeYield": "4 personnes",
+    "recipeYield": "4 servings",
     "recipeInstructions": [
       {"@type": "HowToStep", "text": "Peel."},
-      {"@type": "HowToStep", "text": "Cuire."}
+      {"@type": "HowToStep", "text": "Bake."}
     ]
   },
   {"@type": "BreadcrumbList", "itemListElement": ["…"]}

@@ -103,8 +103,8 @@ austral_log:
     report:
         enabled: true
         frequency: daily         # hourly, daily or weekly
-        recipients: [dev@exemple.fr]
-        from: site@exemple.fr
+        recipients: [dev@example.com]
+        from: site@example.com
         subject: Errors of the site
 ```
 

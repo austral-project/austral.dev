@@ -49,8 +49,8 @@ Sitemap: https://www.example.com/sitemap.xml
 austral_seo:
     robots:
         rules:
-            - { user_agent: '*', allow: ['/'], disallow: ['/recherche'] }
-            - { user_agent: [Googlebot, Bingbot], disallow: ['/essais'] }
+            - { user_agent: '*', allow: ['/'], disallow: ['/search'] }
+            - { user_agent: [Googlebot, Bingbot], disallow: ['/drafts'] }
 ```
 
 Your rules replace the default one.

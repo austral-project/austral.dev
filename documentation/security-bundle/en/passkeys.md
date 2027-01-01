@@ -109,7 +109,7 @@ This refusal is on purpose: otherwise, someone who stole the password would get 
 ## Lost device
 
 ```bash
-php bin/console austral:security:passkey jane@example.com            # ses passkeys
+php bin/console austral:security:passkey jane@example.com            # their passkeys
 php bin/console austral:security:passkey jane@example.com --remove   # removes them all
 ```
 

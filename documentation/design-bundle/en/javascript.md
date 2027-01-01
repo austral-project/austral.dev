@@ -35,13 +35,13 @@ The JavaScript handles the keyboard, the focus and the `aria-*` attributes.
 ```twig
 <form method="post" action="{{ path('app_recipe_delete', {id: recipe.id}) }}"
   data-confirm="Delete this recipe?"
-  data-confirm-yes="Supprimer"
-  data-confirm-no="Annuler"
+  data-confirm-yes="Delete"
+  data-confirm-no="Cancel"
   data-confirm-color="tertiary"
   data-reload-trigger=""
 >
   <input type="hidden" name="_token" value="{{ csrf_token('delete_recipe') }}">
-  <twig:Austral:Button htmlTag="button" type="submit" entitled="Supprimer" color="tertiary"/>
+  <twig:Austral:Button htmlTag="button" type="submit" entitled="Delete" color="tertiary"/>
 </form>
 ```
 
@@ -160,7 +160,7 @@ DomEventManager.addListener("component::initialize", () => Servings.initComponen
 ```
 
 ```js
-// assets/app.js, avant Loader.initialize()
+// assets/app.js, before Loader.initialize()
 import "./components/servings.js";
 ```
 

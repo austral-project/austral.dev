@@ -93,7 +93,7 @@ austral_mcp:
         news:
             admin_module: news
             extra_actions:
-                blocks_update: false                # lecture seule
+                blocks_update: false                # read only
 ```
 
 `blocks_get: false` also removes the reading. `actions: { update: false }` only concerns `news_update`: the blocks are closed separately.

@@ -80,7 +80,7 @@ Import of the articles
 ## Show messages
 
 ```php
-$this->viewMessage('Texte', self::MESSAGE_TYPE_SUCCESS);
+$this->viewMessage('Text', self::MESSAGE_TYPE_SUCCESS);
 ```
 
 Available types: `SECTION` (default), `TITLE`, `TEXT`, `NOTE`, `COMMENT`, `CAUTION`, `ERROR`, `SUCCESS`, all prefixed with `MESSAGE_TYPE_`. `newLine()` skips a line.

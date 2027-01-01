@@ -132,5 +132,5 @@ An error that occurs during a cancelled transaction is kept: it is written throu
 ## Place in Austral
 
 ```
-contracts  ←  tools-bundle, entity-bundle  ←  log-bundle  ←  admin-bundle (facultatif)
+contracts  ←  tools-bundle, entity-bundle  ←  log-bundle  ←  admin-bundle (optional)
 ```

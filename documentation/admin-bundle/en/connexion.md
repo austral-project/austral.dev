@@ -290,7 +290,7 @@ austral_admin:
 
 ```yaml
 austral_admin:
-    path: /gestion
+    path: /manage
 ```
 
 For `admin.example.com`, at the root:

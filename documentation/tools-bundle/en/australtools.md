@@ -12,15 +12,16 @@ use Austral\ToolsBundle\AustralTools;
 
 | Method | Example | Result |
 |---------|---------|----------|
-| `slugger()` | `'Été à Nantes'` | `ete-a-nantes` |
+| `slugger()` | `'Café in Nantes'` | `cafe-in-nantes` |
 | | `'BlogPost'` | `blog-post` |
-| `strip()` | `'Le Blog est très grand !'` | `le-blog-est-tres-grand` |
+| `strip()` | `'The Café is very big!'` | `the-cafe-is-very-big` |
 | `stripFilter()` | `'Le blog et le site sont super'` | `blog-site-sont-super` |
-| `generatorKey()` | `'Été à Nantes, 2026'` | `ete-a-nantes,-2026` |
-| `removeAccents()` | `'été'` | `ete` |
+| `generatorKey()` | `'Café in Nantes, 2026'` | `cafe-in-nantes,-2026` |
+| `removeAccents()` | `'café'` | `cafe` |
 | `random(12)` | | 12 letters and digits |
 
-- For a URL, use **`slugger()`**. `slugger($text, true, true)` keeps the `/`: `blog/Été 2026` becomes `blog/ete-2026`.
+- For a URL, use **`slugger()`**. `slugger($text, true, true)` keeps the `/`: `blog/Café 2026` becomes `blog/cafe-2026`.
+- `stripFilter()` only removes the small words of French (`le`, `et`, `de`…): its example is in French for this reason.
 - `generatorKey()` keeps the punctuation: use it only for simple names.
 - `removeAccents()` also removes the `!`.
 - `random()` accepts a type: `AustralTools::RANDOM_TYPE_LETTERS` or `RANDOM_TYPE_NUMBERS`. The draw is cryptographically secure.

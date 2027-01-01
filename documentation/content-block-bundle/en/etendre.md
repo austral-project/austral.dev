@@ -63,7 +63,7 @@ final class RatingType extends AbstractFieldType
 # translations/austral.en.yaml
 content_block:
   field_types:
-    rating: Note
+    rating: Rating
 field:
   rating:
     max: The rating cannot be more than %max%.

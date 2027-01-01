@@ -24,7 +24,7 @@ austral_entity_file:
             size:       { max: '10M' }
             mimeTypes:  [ application/pdf ]
             errors:                             # messages; those of the bundle by default
-                maxSize:    'Fichier trop lourd'
+                maxSize:    'File too large'
                 mimeTypes:  'Format refused'
             visibility: private                 # public by default
     remote_import:                              # import from an address

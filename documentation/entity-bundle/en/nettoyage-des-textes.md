@@ -30,12 +30,12 @@ Without an argument, the rule is `default`. For a title, always write `text`.
 
 | Input | `text` | `html` and `default` |
 |--------|--------|---------------------|
-| `L'été & co` | `L'été & co` | `L&#039;été &amp; co` |
+| `Anna's café & co` | `Anna's café & co` | `Anna&#039;s café &amp; co` |
 | `<b>Title</b>` | `Title` | `<b>Title</b>` |
 | `A<script>alert(1)</script>` | `A` | `A` |
 | `a < b` | `a < b` | Encoded character |
 
-`text` keeps the characters as they were typed: Twig escapes them when they are displayed. **So never display a `text` field with `|raw`.** Conversely, an `html` field displayed without `|raw` would show `L&#039;été`.
+`text` keeps the characters as they were typed: Twig escapes them when they are displayed. **So never display a `text` field with `|raw`.** Conversely, an `html` field displayed without `|raw` would show `Anna&#039;s café`.
 
 ### Tags of the `html` rule
 
@@ -124,7 +124,7 @@ The cleaning is done by a Doctrine listener when saving, for a new object as wel
 
 ## Convert the texts of Austral 3.1
 
-In 3.1, titles were saved as HTML (`L&#039;été`). After you have moved a field to the `text` rule, convert the existing values. **Back up the database first.**
+In 3.1, titles were saved as HTML (`Anna&#039;s café`). After you have moved a field to the `text` rule, convert the existing values. **Back up the database first.**
 
 ```bash
 php bin/console austral:entity:decode-text --dry-run   # counts, without changing anything

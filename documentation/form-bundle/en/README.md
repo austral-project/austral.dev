@@ -159,7 +159,7 @@ final class RecipeController extends AbstractController
 {# templates/recipe/form.html.twig #}
 {{ form_start(form) }}
   {{ form_widget(form) }}
-  <button>Enregistrer</button>
+  <button>Save</button>
 {{ form_end(form) }}
 ```
 
@@ -172,11 +172,11 @@ final class RecipeController extends AbstractController
 recipe:
   content: The recipe
   publication: Publication
-  easy: Facile
-  hard: Difficile
+  easy: Easy
+  hard: Hard
 fields:
   title:
-    entitled: Titre
+    entitled: Title
   content:
     entitled: Method
   servings:

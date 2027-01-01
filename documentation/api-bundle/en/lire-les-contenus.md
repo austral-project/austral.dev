@@ -140,7 +140,7 @@ With `access: public`, a response without a token is also kept for five minutes 
 ```yaml
 austral_api:
     cache:
-        max_age: 60           # navigateur, en secondes
+        max_age: 60           # browser, in seconds
         shared_max_age: 3600  # CDN or proxy
 ```
 

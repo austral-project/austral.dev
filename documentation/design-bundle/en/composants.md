@@ -5,7 +5,7 @@
 ## Write a component
 
 ```twig
-<twig:Austral:Button entitled="Enregistrer" theme="outline" color="secondary"/>
+<twig:Austral:Button entitled="Save" theme="outline" color="secondary"/>
 ```
 
 - A simple attribute receives a text: `entitled="Save"`.
@@ -14,7 +14,7 @@
 - A block receives content:
 
 ```twig
-<twig:Austral:Button entitled="Voir" href="{{ path('app_recipe_show', {id: recipe.id}) }}">
+<twig:Austral:Button entitled="View" href="{{ path('app_recipe_show', {id: recipe.id}) }}">
   <twig:block name="picto"><twig:Austral:Picto name="austral-picto/eye"/></twig:block>
 </twig:Austral:Button>
 ```
@@ -96,16 +96,16 @@ See [Forms, lists and filters](formulaires-et-listes.md).
 
 ```twig
 {# Submit a form #}
-<twig:Austral:Button htmlTag="button" type="submit" entitled="Enregistrer"/>
+<twig:Austral:Button htmlTag="button" type="submit" entitled="Save"/>
 
 {# New tab: rel="noopener" is added #}
 <twig:Austral:Button entitled="Site" href="https://example.com" target="_blank"/>
 
 {# File to download, another site in the same tab #}
-<twig:Austral:Button entitled="Imprimer" href="{{ path('app_recipe_pdf', {id: recipe.id}) }}" isInternal="{{ false }}"/>
+<twig:Austral:Button entitled="Print" href="{{ path('app_recipe_pdf', {id: recipe.id}) }}" isInternal="{{ false }}"/>
 
 {# Icon alone: entitled is still read by screen readers #}
-<twig:Austral:Button entitled="Modifier" hideEntitled="{{ true }}" theme="ghost" href="{{ path('app_recipe_edit', {id: recipe.id}) }}">
+<twig:Austral:Button entitled="Edit" hideEntitled="{{ true }}" theme="ghost" href="{{ path('app_recipe_edit', {id: recipe.id}) }}">
   <twig:block name="picto"><twig:Austral:Picto name="austral-picto/edit"/></twig:block>
 </twig:Austral:Button>
 ```
@@ -119,15 +119,15 @@ With `isCurrent`, the button becomes a `span` and receives the class `current`, 
 ```twig
 <twig:Austral:Buttons theme="right">
   <twig:block name="buttons">
-    <twig:Austral:Button entitled="Annuler" theme="outline" href="{{ path('app_recipe_list') }}"/>
-    <twig:Austral:Button entitled="Supprimer" color="tertiary" htmlTag="button"/>
+    <twig:Austral:Button entitled="Cancel" theme="outline" href="{{ path('app_recipe_list') }}"/>
+    <twig:Austral:Button entitled="Delete" color="tertiary" htmlTag="button"/>
   </twig:block>
 </twig:Austral:Buttons>
 
 <twig:Austral:Navigation items="{{ [
   {entitled: 'Starters', keyname: 'starters', url: '/starters'},
-  {entitled: 'Plats', keyname: 'mains', url: '/plats', open: true, children: [
-    {entitled: 'Tartes', keyname: 'pies', url: '/tartes', current: true},
+  {entitled: 'Main courses', keyname: 'mains', url: '/mains', open: true, children: [
+    {entitled: 'Pies', keyname: 'pies', url: '/pies', current: true},
   ]},
 ] }}"/>
 
@@ -136,7 +136,7 @@ With `isCurrent`, the button becomes a `span` and receives the class `current`, 
 </twig:Austral:Card>
 
 <twig:Austral:SelectStatus id="recipe-status" method="post" token="{{ csrf_token('recipe_status') }}" choices="{{ [
-  {label: 'Brouillon', value: 'draft', status: 'neutral', current: true},
+  {label: 'Draft', value: 'draft', status: 'neutral', current: true},
   {label: 'Published', value: 'published', status: 'success', url: '/recipes/12/status/published', confirm: true},
 ] }}"/>
 
@@ -150,7 +150,7 @@ With `isCurrent`, the button becomes a `span` and receives the class `current`, 
 </twig:Austral:LabeledStatus>
 
 <twig:Austral:Picture original="/images/pie.webp" alt="Apple pie" sources="{{ [
-  {media: '(max-width: 640px)', srcset: '/images/tarte-640.webp'},
+  {media: '(max-width: 640px)', srcset: '/images/pie-640.webp'},
 ] }}"/>
 ```
 

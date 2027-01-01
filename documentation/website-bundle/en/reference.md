@@ -15,7 +15,7 @@ austral_website:
         default:
             path: '@AustralWebsite/page/page.html.twig'     # empty: give yours
             isChoice: true
-    page_areas: []                                          # nom: { label, containers, max, auto }
+    page_areas: []                                          # name: { label, containers, max, auto }
 ```
 
 An area of `page_areas` has a name made of letters, digits, `_` and `-`, different from `master`. Its options are in [The areas of a page](blocs-et-menus.md#the-areas-of-a-page).

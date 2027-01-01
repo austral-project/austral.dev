@@ -197,7 +197,7 @@ final class PageListener
     $page = $resolved?->isPublished() ? $this->urlResolver->resolveObject($resolved) : null;
     if (null === $page)
     {
-      throw new NotFoundHttpException('Page introuvable.');
+      throw new NotFoundHttpException('Page not found.');
     }
     $this->urlResolver->setRequestUrlParameter($request, $resolved);
     $request->attributes->set('page', $page);
@@ -212,7 +212,7 @@ final class PageListener
     $destination = $redirection->getUrlDestination();
     if (null === $destination)
     {
-      throw new NotFoundHttpException('Page introuvable.');
+      throw new NotFoundHttpException('Page not found.');
     }
     $urlParameter = $redirection->getUrlParameter();
     $url = match (true)

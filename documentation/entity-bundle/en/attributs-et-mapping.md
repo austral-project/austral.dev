@@ -80,7 +80,7 @@ final class Exportable extends AustralEntityAttribute
 ```
 
 ```php
-#[Exportable(label: 'Titre')]
+#[Exportable(label: 'Title')]
 #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: true)]
 protected ?string $title = null;
 ```
@@ -150,7 +150,7 @@ foreach ($this->mapping->getFieldsMappingByClass(Article::class, ExportableMappi
 {
   $row[$field->label] = $field->getObjectValue($article);
 }
-// ['Titre' => 'Bienvenue']
+// ['Title' => 'Welcome']
 ```
 
 ### An attribute on the class

@@ -66,7 +66,7 @@ Do not call `setClass()` on it: the service is shared, and the change would affe
 ```php
 $article = $articles->create([
   'keyname' => 'home',
-  'title' => 'Bienvenue',
+  'title' => 'Welcome',
 ]);
 $articles->update($article);
 ```

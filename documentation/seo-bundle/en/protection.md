@@ -39,8 +39,8 @@ use App\Entity\Austral\SeoBundle\Password;
 use App\Entity\Austral\SeoBundle\PasswordList;
 use Austral\SeoBundle\Enum\UrlAccess;
 
-$list = (new PasswordList())->setName('Presse');
-$list->addPassword((new Password())->setLabel('Printemps')->setPlainPassword($plainPassword));
+$list = (new PasswordList())->setName('Press');
+$list->addPassword((new Password())->setLabel('Spring')->setPlainPassword($plainPassword));
 $entityManager->persist($list);
 
 $urlParameter->setAccess(UrlAccess::Protected)->addPasswordList($list);

@@ -48,7 +48,7 @@ austral_admin:
             batchConfirm:
                 change.status: [archived, draft]    # these values only
                 change.isPublished: true            # all of them; [false] only confirms "no"
-                send: false                         # jamais
+                send: false                         # never
 ```
 
 With the attribute: `batchConfirm: ['change.status' => ['archived']]`.

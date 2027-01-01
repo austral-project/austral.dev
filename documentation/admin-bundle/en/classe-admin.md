@@ -117,7 +117,7 @@ final class RecipeAdmin extends Admin
     $copy = $event->getObject();
     if ($copy instanceof Recipe)
     {
-      $copy->setTitle("{$copy->getTitle()} (copie)")->setIsPublished(false);
+      $copy->setTitle("{$copy->getTitle()} (copy)")->setIsPublished(false);
     }
   }
 }

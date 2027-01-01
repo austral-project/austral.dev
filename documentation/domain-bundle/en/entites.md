@@ -221,7 +221,7 @@ The entity keeps the list of the identifiers itself:
 #[ORM\Entity]
 class Advert extends Entity
 {
-  // $id, constructeur…
+  // $id, constructor…
 
   /**
    * @var list<string>

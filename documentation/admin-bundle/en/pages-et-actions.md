@@ -16,7 +16,7 @@ A page is a module without `entity_manager`. `index` is required, the other acti
 austral_admin:
     modules:
         statistics:
-            name:       Statistiques
+            name:       Statistics
             picto:      austral-picto/bar-chart
             class:      App\Admin\StatisticsAdmin
             actions:
@@ -105,7 +105,7 @@ public function purge(PageAdminEvent $event): void
 ```twig
 <form method="post" action="{{ austral_admin_module_url(module, 'purge') }}">
   <input type="hidden" name="_token" value="{{ austral_admin_csrf_token() }}">
-  <button>Vider</button>
+  <button>Clear</button>
 </form>
 ```
 
@@ -182,12 +182,12 @@ Translate the button, the question and the name of the right:
 # translations/austral.en.yaml
 actions:
   preview: Preview
-  archive: Archiver
+  archive: Archive
 confirm:
   archive: Archive this recipe?
 roles:
   preview: Preview
-  archive: Archiver
+  archive: Archive
 ```
 
 > An action cannot take a name of the back office: `create`, `edit`, `export`…, nor the old names `change`, `download` and `sortable`. The cache is not built, and the error gives the list.

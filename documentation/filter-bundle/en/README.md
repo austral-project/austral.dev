@@ -140,16 +140,16 @@ fields:
   category:
     entitled: Category
 level:
-  easy: Facile
-  hard: Difficile
+  easy: Easy
+  hard: Hard
 filter:
-  title: Filtres
-  submit: Filtrer
-  clear: Tout effacer
+  title: Filters
+  submit: Filter
+  clear: Clear all
   remove: 'Remove the filter %label%: %value%'
   all: All
   search:
-    entitled: Rechercher
+    entitled: Search
 ```
 
 The title of a field is looked for in `fields.<name>.entitled`. The common texts start with `filter.`: see the [complete list](reference.md#texts-to-translate). They are all read in the domain given by `translation_domain`.
@@ -179,7 +179,7 @@ $mapper
   ->filter('recipes')
     ->add(new SearchFilter('search', ['properties' => ['title']]))
     ->end()
-  ->filter('comments', 'Commentaires')
+  ->filter('comments', 'Comments')
     ->add(new DateFilter('createdAt'));
 ```
 

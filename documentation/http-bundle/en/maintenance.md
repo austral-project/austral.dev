@@ -20,7 +20,7 @@ austral_http:
     maintenance:
         enabled: '%env(bool:default::AUSTRAL_MAINTENANCE)%'
         retry_after: 3600                    # expected return, in seconds; 0: not shown
-        except: [ '^/healthcheck$' ]         # chemins toujours ouverts
+        except: [ '^/healthcheck$' ]         # paths always open
 ```
 
 ```bash
@@ -117,7 +117,7 @@ maintenance:
 
 The page is shown in a language of `austral_http.languages`, chosen in this order:
 
-1. the one of the address, such as `/en/recettes`;
+1. the one of the address, such as `/en/recipes`;
 2. the one of the domain, with [domain-bundle](../../domain-bundle/en/administration.md);
 3. those of the browser;
 4. `austral_http.default_language`.

@@ -194,7 +194,7 @@ austral_design:
   "recipe/pan": {
     "keyname": "recipe/pan",
     "category": "recipe",
-    "categoryEntitled": "Cuisine",
+    "categoryEntitled": "Cooking",
     "source": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>"
   }
 }

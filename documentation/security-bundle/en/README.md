@@ -133,7 +133,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class LoginController extends AbstractController
 {
-  #[Route('/connexion', name: 'app_login', methods: ['GET', 'POST'])]
+  #[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]
   public function login(AuthenticationUtils $authenticationUtils): Response
   {
     return $this->render('security/login.html.twig', [
@@ -142,7 +142,7 @@ final class LoginController extends AbstractController
     ]);
   }
 
-  #[Route('/deconnexion', name: 'app_logout', methods: ['GET'])]
+  #[Route('/logout', name: 'app_logout', methods: ['GET'])]
   public function logout(): never
   {
     throw new \LogicException('The logout is done by the firewall.');
@@ -164,7 +164,7 @@ final class LoginController extends AbstractController
   <input id="password" name="_password" type="password" autocomplete="current-password" required>
 
   <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-  <button type="submit">Se connecter</button>
+  <button type="submit">Sign in</button>
 </form>
 ```
 

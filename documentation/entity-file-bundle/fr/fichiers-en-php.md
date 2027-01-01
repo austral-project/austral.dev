@@ -49,9 +49,9 @@ Trois étapes :
 
 > - Le fichier source est **déplacé**, pas copié. Travaillez sur une copie si vous devez le garder.
 > - `test: true` est nécessaire quand le fichier ne vient pas d'un formulaire web.
-> - **Rien n'est contrôlé** : ni la taille, ni le type, ni les SVG. Validez avant tout fichier qui vient d'un visiteur.
+> - **Ni la taille, ni le type, ni les SVG ne sont contrôlés.** Seule une image qui a trop de pixels est refusée (`max_pixels`, 40 millions par défaut). Validez avant tout fichier qui vient d'un visiteur.
 
-`uploadFile()` supprime l'ancien fichier du champ tout de suite, avant l'enregistrement de l'entité.
+`uploadFile()` change le champ tout de suite, mais l'ancien fichier n'est supprimé qu'une fois l'entité enregistrée. Si l'enregistrement échoue, l'ancien fichier reste et le nouveau est supprimé à la fin de la requête ou de la commande.
 
 Depuis un formulaire Symfony, passez à `uploadFile()` le fichier reçu, sans `new UploadedFile()` :
 

@@ -24,7 +24,7 @@ The effect is immediate and only concerns this object.
 
 ```twig
 {{ page.title }}
-{{ page.isPublished ? 'En ligne' : 'Brouillon' }}
+{{ page.isPublished ? 'Online' : 'Draft' }}
 ```
 
 A translated field is written like an ordinary field. The bundle first looks in the master, then in the translation.

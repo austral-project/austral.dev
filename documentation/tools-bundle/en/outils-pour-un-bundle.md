@@ -26,11 +26,11 @@ final class ShopConfiguration extends BaseConfiguration
 ```
 
 ```php
-$configuration = new ShopConfiguration(['mail' => ['from' => 'boutique@example.com'], 'tva' => 20]);
+$configuration = new ShopConfiguration(['mail' => ['from' => 'shop@example.com'], 'vat' => 20]);
 
-$configuration->get('mail.from');          // boutique@example.com
-$configuration->get('mail.reply', 'aucun'); // aucun
-$configuration->all();                     // ['shop.mail.from' => 'boutique@example.com', 'shop.tva' => 20]
+$configuration->get('mail.from');          // shop@example.com
+$configuration->get('mail.reply', 'none');  // none
+$configuration->all();                     // ['shop.mail.from' => 'shop@example.com', 'shop.vat' => 20]
 $configuration->allConfig();               // the original array
 ```
 

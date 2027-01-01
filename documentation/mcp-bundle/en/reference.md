@@ -11,7 +11,7 @@ austral_mcp:
     host: ~                         # domain of the server, all of them by default
     modules: {}                     # see "Open modules"
     #   recipes:
-    #       admin_module: recipes   # obligatoire
+    #       admin_module: recipes   # required
     #       description: ~
     #       actions: { list: true, get: true, update: true }
     #       fields: { exclude: [], descriptions: {} }

@@ -44,7 +44,7 @@ Shorter, with the theme chosen automatically:
 The form is sent in AJAX, thanks to `data-reload-trigger`. The controller does not change: it redirects after a success, and shows the page again in case of an error. The JavaScript then goes to the first field with an error. Without a network or after a 5xx error, [what was typed stays in place](javascript.md#in-case-of-an-error).
 
 ```twig
-{{ form_start(form, {attr: {'data-reload-trigger': false}}) }}   {# envoi classique #}
+{{ form_start(form, {attr: {'data-reload-trigger': false}}) }}   {# ordinary submission #}
 ```
 
 An error of the form itself, such as a refusal of the [antispam](../../form-bundle/en/antispam.md), is shown in a frame and receives the focus.
@@ -55,7 +55,7 @@ An error of the form itself, such as a refusal of the [antispam](../../form-bund
 
 ```twig
 <twig:Austral:Form:Row tag="div" typeField="text" name="q" helperValue="An ingredient or a title">
-  <twig:block name="label_external"><twig:Austral:Form:Label entitled="Rechercher" for="q"/></twig:block>
+  <twig:block name="label_external"><twig:Austral:Form:Label entitled="Search" for="q"/></twig:block>
   <twig:block name="field"><twig:Austral:Form:Fields:Input id="q" name="q"/></twig:block>
 </twig:Austral:Form:Row>
 ```

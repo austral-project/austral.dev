@@ -64,7 +64,7 @@ austral_design:
         layouts:
             newsletter:
                 template: email/layout/newsletter.html.twig
-                label: Lettre d'information
+                label: Newsletter
                 description: Logo and text, without a frame
                 image: images/newsletter.svg      # square thumbnail
 ```

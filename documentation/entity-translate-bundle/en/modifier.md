@@ -109,9 +109,9 @@ if (null !== $translate)
 ## Delete or duplicate the entity
 
 ```php
-$this->pages->delete($page);              // supprime aussi ses traductions
+$this->pages->delete($page);              // deletes its translations too
 
-$copy = $this->pages->duplicate($page);   // copie aussi ses traductions
+$copy = $this->pages->duplicate($page);   // copies its translations too
 $this->pages->update($copy);
 ```
 

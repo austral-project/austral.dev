@@ -149,8 +149,8 @@ Un visiteur envoie `Été à la Plage.jpg` :
 1. le nom devient `ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg` : deux fichiers ne portent jamais le même nom ;
 2. le fichier va dans `public/uploads/photo/image/` ;
 3. l'image est remise à l'endroit si besoin ;
-4. l'ancien fichier du champ et ses miniatures sont supprimés ;
-5. le nouveau nom est écrit dans l'entité.
+4. le nouveau nom est écrit dans l'entité ;
+5. une fois l'entité enregistrée, l'ancien fichier du champ et ses miniatures sont supprimés.
 
 Le visiteur ne voit pas la partie `__UNIQID__…` : l'adresse se termine par `ete-a-la-plage.jpg`.
 

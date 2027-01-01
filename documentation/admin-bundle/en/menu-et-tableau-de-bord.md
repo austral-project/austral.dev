@@ -138,7 +138,7 @@ dashboard:
   tiles:
     recipes: '{0} No recipe|{1} Recipe|]1,Inf[ Recipes'
   statuses:
-    orders: Commandes en ligne
+    orders: Online orders
   actions:
     recipe: Add a recipe
 ```

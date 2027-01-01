@@ -17,7 +17,7 @@ austral_email:
     defaults:                      # addresses of the templates created by themselves
         from: null
         to: null
-        to_cc: null                # copie
+        to_cc: null                # copy
         to_cci: null               # blind copy
         vars: { }                  # values given to all the emails
     template_paths: [ 'email/' ]   # folders allowed for the Twig templates

@@ -211,7 +211,7 @@ fieldset:
   recipe: The recipe
 fields:
   title:
-    entitled: Titre
+    entitled: Title
   content:
     entitled: Method
   updated:

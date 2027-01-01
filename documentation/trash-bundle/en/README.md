@@ -127,5 +127,5 @@ Nothing to configure: each link is enabled when the bundle is installed.
 ## Place in Austral
 
 ```
-contracts  ←  tools-bundle, entity-bundle  ←  trash-bundle  ←  admin-bundle (facultatif)
+contracts  ←  tools-bundle, entity-bundle  ←  trash-bundle  ←  admin-bundle (optional)
 ```

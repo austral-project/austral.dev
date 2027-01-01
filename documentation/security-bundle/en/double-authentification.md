@@ -62,7 +62,7 @@ security:
                 signature_properties: [ password, isActive, trustedTokenVersion ]
 
     access_control:
-        - { path: ^/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }   # en premier
+        - { path: ^/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }   # first
         # ...
 ```
 

@@ -126,5 +126,5 @@ Without this command, the entries are kept without a limit.
 ## Place in Austral
 
 ```
-contracts  ←  tools-bundle, entity-bundle  ←  activity-bundle  ←  admin-bundle, trash-bundle (facultatifs)
+contracts  ←  tools-bundle, entity-bundle  ←  activity-bundle  ←  admin-bundle, trash-bundle (optional)
 ```

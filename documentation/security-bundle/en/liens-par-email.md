@@ -202,7 +202,7 @@ final class PasswordController extends AbstractController
     <label for="password">New password</label>
     <input id="password" name="password" type="password" autocomplete="new-password" required>
     <input type="hidden" name="_token" value="{{ csrf_token('password_reset') }}">
-    <button type="submit">Enregistrer</button>
+    <button type="submit">Save</button>
   </form>
 {% endif %}
 ```
@@ -245,7 +245,7 @@ security:
             login_link:
                 check_route: app_login_link_check
                 signature_properties: [ id, email, password, isActive ]
-                lifetime: 600              # secondes
+                lifetime: 600              # seconds
                 max_uses: 1
                 check_post_only: true
                 login_path: app_login      # return in case of failure
@@ -283,7 +283,7 @@ final class LoginLinkController extends AbstractController
   ) {
   }
 
-  #[Route('/connexion/lien', name: 'app_login_link', methods: ['GET', 'POST'])]
+  #[Route('/login/link', name: 'app_login_link', methods: ['GET', 'POST'])]
   #[IsCsrfTokenValid('login_link', methods: ['POST'])]
   public function ask(Request $request): Response
   {
@@ -296,7 +296,7 @@ final class LoginLinkController extends AbstractController
     return $this->render('security/login-link.html.twig', ['sent' => $sent]);
   }
 
-  #[Route('/connexion/lien/verifier', name: 'app_login_link_check', methods: ['GET', 'POST'])]
+  #[Route('/login/link/check', name: 'app_login_link_check', methods: ['GET', 'POST'])]
   public function check(): Response
   {
     $response = $this->render('security/login-link-check.html.twig');
@@ -326,7 +326,7 @@ final class LoginLinkController extends AbstractController
   {% for name in ['user', 'expires', 'hash'] %}
     <input type="hidden" name="{{ name }}" value="{{ app.request.query.get(name) }}">
   {% endfor %}
-  <button type="submit">Se connecter</button>
+  <button type="submit">Sign in</button>
 </form>
 ```
 

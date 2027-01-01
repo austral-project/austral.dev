@@ -39,7 +39,7 @@ By default, all the modules whose entity implements `TrashableInterface` have a 
 austral_trash:
     modules:
         include: [website/pages]    # only these ones
-        exclude: [blog/tags]        # jamais ceux-ci
+        exclude: [blog/tags]        # never these ones
 ```
 
 These are the paths of the modules, and their children are included. In an excluded module, the deletion is permanent.

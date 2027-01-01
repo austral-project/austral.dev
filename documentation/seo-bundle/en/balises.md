@@ -58,7 +58,7 @@ For a search, a list page or a calculated title, inject `SeoMetadata` in the con
 ```php
 use Austral\SeoBundle\Seo\SeoMetadata;
 
-#[Route('/recherche', name: 'app_search', methods: ['GET'])]
+#[Route('/search', name: 'app_search', methods: ['GET'])]
 public function search(Request $request, SeoMetadata $seoMetadata): Response
 {
   $seoMetadata

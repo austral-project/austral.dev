@@ -118,7 +118,7 @@ Extend the theme and redefine the blocks you want:
   {% endif %}
   <li>
     {{ active.label|trans({}, domain) }} : {{ values|join(', ') }}
-    <a href="{{ active.remove_url }}">Retirer</a>
+    <a href="{{ active.remove_url }}">Remove</a>
   </li>
 {% endblock %}
 ```

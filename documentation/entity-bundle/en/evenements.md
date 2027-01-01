@@ -111,7 +111,7 @@ public function duplicate(EntityManagerEvent $event): void
   $source = $event->getSourceObject();
   if ($copy instanceof Article && $source instanceof Article)
   {
-    $copy->setTitle($source->getTitle().' (copie)');
+    $copy->setTitle($source->getTitle().' (copy)');
   }
 }
 ```

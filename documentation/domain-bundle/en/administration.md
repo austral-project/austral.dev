@@ -168,5 +168,5 @@ fields:
   contactPhone:
     entitled: Phone
   contactAddress:
-    entitled: Adresse
+    entitled: Address
 ```

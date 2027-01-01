@@ -30,7 +30,7 @@ A component without a template for a channel is neither offered nor shown on thi
 # config/packages/austral_content_block.yaml
 austral_content_block:
     categories:
-        slider: { label: Diaporamas }
+        slider: { label: Slideshows }
 ```
 
 The `label` is a text or a key of the translation domain `austral`.
@@ -122,10 +122,10 @@ austral_content_block:
     style_axes:
         theme: { responsive: false, values: [light, dark] }
         color: { values: [primary, secondary, accent] }   # replaces the values
-        visibility: { enabled: false }                    # retire l'axe
+        visibility: { enabled: false }                    # removes the axis
     breakpoints:
-        md: { label: Tablette }
-        lg: { label: Bureau }
+        md: { label: Tablet }
+        lg: { label: Desktop }
         xl: { label: Very large screen }
 ```
 
@@ -136,8 +136,8 @@ content_block:
     theme:
       label: Theme
       values:
-        light: Clair
-        dark: Sombre
+        light: Light
+        dark: Dark
 ```
 
 `breakpoints` only gives names: the widths stay in your CSS. `lg` (Desktop) already exists.

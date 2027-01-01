@@ -12,7 +12,7 @@ austral_api:
     cors:
         origins: []             # protocol, domain and port, without "/" at the end
     cache:
-        max_age: 0              # navigateur, en secondes
+        max_age: 0              # browser, in seconds
         shared_max_age: 300     # CDN or proxy, in seconds, without a token
     webhook:
         url: ~

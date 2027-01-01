@@ -23,7 +23,7 @@ Example:
 | `preprod.recettes.fr` | Virtual, `preprod` environment | `www.recettes.fr` |
 | `www.french-recipes.com` | Language `en` | `www.recettes.fr` |
 | `www.cucina.it` | Site | |
-| `ancien-site.fr` | Redirection to `https://www.recettes.fr` | |
+| `old-site.fr` | Redirection to `https://www.recettes.fr` | |
 
 ## The main site
 

@@ -144,15 +144,15 @@ The first visit creates the thumbnail, 400 pixels wide. The next ones use it aga
 
 ## What happens
 
-A visitor uploads `Été à la Plage.jpg`:
+A visitor uploads `Café by the Sea.jpg`:
 
-1. the name becomes `ete-a-la-plage__UNIQID__9f2c41d07be8a356.jpg`: two files never have the same name;
+1. the name becomes `cafe-by-the-sea__UNIQID__9f2c41d07be8a356.jpg`: two files never have the same name;
 2. the file goes in `public/uploads/photo/image/`;
 3. the image is turned the right way up if needed;
-4. the old file of the field and its thumbnails are deleted;
-5. the new name is written in the entity.
+4. the new name is written in the entity;
+5. once the entity is saved, the old file of the field and its thumbnails are deleted.
 
-The visitor does not see the `__UNIQID__…` part: the address ends with `ete-a-la-plage.jpg`.
+The visitor does not see the `__UNIQID__…` part: the address ends with `cafe-by-the-sea.jpg`.
 
 ## Place in Austral
 

@@ -43,7 +43,7 @@ austral_http:
     content_security_policy:
         default:
             enabled: true
-            report_only: true    # signale, ne bloque rien
+            report_only: true    # reports, blocks nothing
             report: true         # records the problems
 ```
 
@@ -89,7 +89,7 @@ austral_http:
         default:
             directives:
                 script-src: ["'self'", "'nonce'", 'https://www.googletagmanager.com']
-                img-src:    ["'self'", 'data:', 'https://cdn.exemple.fr']
+                img-src:    ["'self'", 'data:', 'https://cdn.example.com']
                 frame-src:  ['https://www.youtube-nocookie.com']
 ```
 
@@ -108,7 +108,7 @@ austral_http:
             enabled: true
         website:
             directives:
-                img-src: ["'self'", 'data:', 'https://cdn.exemple.fr']
+                img-src: ["'self'", 'data:', 'https://cdn.example.com']
         admin:
             report_only: true
 ```
@@ -127,7 +127,7 @@ With the CSP, the browser refuses the code written directly in the page, unless 
 </script>
 
 <style nonce="{{ austral_csp_nonce() }}">
-  .titre { color: red }
+  .title { color: red }
 </style>
 ```
 
